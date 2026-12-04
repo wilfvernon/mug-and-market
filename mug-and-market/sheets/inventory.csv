@@ -626,7 +626,7 @@ Expresso (Potion of Speed),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 Ventissimo (Potion of Growth),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 30x Giant Blood
 5x Ruby",FALSE,,"Ventissimos will greatly increase the customer’s size for a duration anywhere between 1 and 4 hours, as if under the Enlarge effect of the Enlarge/Reduce spell. We do not advise Mechaliths or Goliaths who are enlarged to consume a Ventissimo if they do not wish to become Huge.",TRUE,Uncommon,Cogsta Coffee,Drinks,,,,
-Halberd of Warning,FALSE,FALSE,Weapon,,"1x Halberd
+Halberd of Warning,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 1x Eyes of the Eagle
 10x Invisible Essence",TRUE,,"As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.
 
@@ -634,7 +634,7 @@ Alarm. The weapon magically awakens each subject who is sleeping naturally when 
 
 Supernatural Readiness. Each subject has Advantage on its Initiative rolls.
 
-Damage: 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  Mastery: Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,,,,
+Damage: 1d10 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,,,,
 Berserker Halberd,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 1x Potion of Healing
 13x Infernal Vapour",TRUE,,"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your Hit Point maximum increases by 1 for each level you have attained.
@@ -650,26 +650,23 @@ Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
 15x Fire Flower
 10x Bone
 5x Angelic Mist",FALSE,,"A hearty stew served in a carved wooden bowl. Eating this stew takes 1 minute. For the next 8 hours, you have Advantage on saving throws against extreme cold. When you fail a Strength, Wisdom or Constitution saving throw during that time, you can reroll it and must use the new roll. Once you do, the stew's effects end.",TRUE,Uncommon,Cogsta Coffee,Food,,,,"A Nomadic favourite, perfect for the Ice-Crowned Highlands!"
-Enhancement Tattoo,,,Magical Item,,,,,,,,,,,,,
-Darkened Spot,FALSE,FALSE,Magical Item,,"5x Ink
+Darkened Spot,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
 27x Ooze Gel
-23x Aberrant Extract",TRUE,,"This magical tattoo allows you to temporarily transform into an inky black substance. You can bear only one Darkened Spot or Lightened Spot at a time.
+23x Aberrant Extract",FALSE,,"This magical tattoo allows you to temporarily transform into an inky black substance. You can bear only one Darkened Spot or Lightened Spot at a time.
 
 Inky Form. As a Magic action, you transform into an inky black substance until the end of your turn and immediately take the Dash action. While in this form, you can move through a space as narrow as 1 inch wide, and you can't be Grappled or Restrained. You can't make attacks, cast spells, or manipulate objects while in this form. If the transformation ends while you are occupying a space that isn't large enough to contain you, you are shunted to the nearest unoccupied space that can contain you and take 8d8 Force damage.
 
 Once you use this property, you can't do so again until you finish a Short or Long Rest.
 
-
 Annihilation. When you touch a creature bearing a Lightened Spot, you and that creature each take 8d8 Force damage. This damage can’t be reduced or prevented.
 
-Assimilation. When you touch a creature bearing a Darkened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Spot,,
-Lightened Spot,FALSE,FALSE,Magical Item,,"5x Ink
+Assimilation. When you touch a creature bearing a Darkened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Darkened,,
+Lightened Spot,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
 27x Ooze Gel
 23x Angelic Mist",FALSE,,"This magical tattoo radiates a faint golden light. You can bear only one Darkened Spot or Lightened Spot at a time.
 
 Radiant Revenge. When you are reduced to 0 Hit Points, the tattoo releases a burst of radiant energy. Each creature of your choice within 10 feet of you must make a DC 15 Constitution saving throw. On a failed save, a creature takes 4d6 Radiant damage. On a successful save, it takes half as much damage. Once you use this property, you can't do so again until you finish a Short or Long Rest.
 
-
 Annihilation. When you touch a creature bearing a Darkened Spot, you and that creature each take 8d8 Force damage. This damage can’t be reduced or prevented.
 
-Assimilation. When you touch a creature bearing a Lightened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Spot,,
+Assimilation. When you touch a creature bearing a Lightened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Lightened,,
