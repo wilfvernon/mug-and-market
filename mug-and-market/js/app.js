@@ -101,36 +101,9 @@
     }
     return out.sort((a, b) => byRarity(a.it, b.it) || a.it.name.localeCompare(b.it.name));
   }
-  // ---- elements: worked out from what the sheet already says (no extra column) ----
-  // 1. a damage-tile group label (Potions of Resistance, Absorption Tattoos)
-  // 2. "<element> damage" in the description, including lists like "acid, cold, or fire damage";
-  //    damage the item deals comes first, resistances/immunities only count if nothing is dealt
-  // 3. telltale words in the name (Flame Tongue, Frost Brand, Electric Eel…)
+  // ---- elements: from the sheet's "Element" column (e.g. "Cold, Fire"), in the order written ----
   const ELEMENTS = ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder"];
-  const NAME_HINTS = [[/\bflame|\bfire\b|\bburning/i, "fire"], [/\bfrost|\bice\b|\bfreez/i, "cold"], [/\blightning|\belectric|\bstorm/i, "lightning"], [/\bthunder/i, "thunder"], [/\bacid/i, "acid"], [/\bvenom|\bpoison/i, "poison"]];
-  const elCache = new Map();
-  function elementsOf(it) {
-    if (elCache.has(it)) return elCache.get(it);
-    const dealt = [], resisted = [];
-    const add = (list, e) => { if (!list.includes(e)) list.push(e); };
-    const g = it.group && layout.groups.find((x) => x.title === it.group);
-    if (g && g.layout === "damage" && ELEMENTS.includes((it.groupLabel || "").toLowerCase())) add(dealt, it.groupLabel.toLowerCase());
-    const text = (it.description || "").toLowerCase();
-    const word = `(?:${ELEMENTS.join("|")})`;
-    const re = new RegExp(`\\b${word}(?:\\s*(?:,|\\bor\\b|\\band\\b)\\s*(?:or\\s+|and\\s+)?${word})*\\s+damage`, "g");
-    for (const m of text.matchAll(re)) {
-      const before = text.slice(Math.max(0, m.index - 40), m.index);
-      const target = /(resistance|resistant|immunity|immune|vulnerab)[^.;]*$/.test(before) ? resisted : dealt;
-      for (const e of m[0].match(new RegExp(`\\b${word}\\b`, "g"))) add(target, e);
-    }
-    // "…one of the following damage types: Acid, Cold, Fire…"
-    const re3 = new RegExp(`damage types?\\s*:?\\s*(${word}(?:\\s*(?:,|\\bor\\b|\\band\\b)\\s*(?:or\\s+|and\\s+)?${word})*)`, "g");
-    for (const m of text.matchAll(re3)) for (const e of m[1].match(new RegExp(`\\b${word}\\b`, "g"))) add(dealt, e);
-    for (const [re2, e] of NAME_HINTS) if (re2.test(it.name)) add(dealt, e);
-    const out = dealt.length ? dealt : resisted;
-    elCache.set(it, out);
-    return out;
-  }
+  const elementsOf = (it) => (it.elements || []).filter((e) => ELEMENTS.includes(e));
   // Stacked blocks: equal solid bands, top to bottom (or left to right for the item-page rule)
   const elStrip = (els, dir = "180deg") => `linear-gradient(${dir}, ${els.map((e, i) => `var(--tile-${e}) ${(i * 100 / els.length).toFixed(2)}% ${((i + 1) * 100 / els.length).toFixed(2)}%`).join(", ")})`;
   const elAttr = (it) => { const e = elementsOf(it); return e.length ? ` data-el style="--strip:${elStrip(e)};` : ` style="`; };

@@ -327,6 +327,16 @@ def main():
             display = KEEP_NAME.get(key(raw)) or (hit[0] if hit else raw.title())
             materials.append({"name": display, "qty": qty, "rarity": hit[1] if hit else "Common"})
 
+        elements = []
+        for part in re.split(r"[,;/&+]|\band\b|\bor\b", cell(row, "Element"), flags=re.I):
+            if not part.strip():
+                continue
+            e = pick(part, DAMAGE_TYPES)
+            if not e:
+                report.add("Elements that aren't damage types (left out)", f'{where}: "{part.strip()}".')
+            elif e.lower() not in elements:
+                elements.append(e.lower())
+
         items.append({
             "id": slug(name), "name": name, "shop": shop, "rarity": rarity, "type": typ,
             "crafter": cell(row, "Who can Craft it"),
@@ -335,7 +345,7 @@ def main():
             "inStock": flag(cell(row, "In stock")),
             "description": cell(row, "Description").replace("\r\n", "\n"),
             "materials": materials, "section": sec, "group": group, "groupLabel": label,
-            "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"),
+            "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"), "elements": elements,
         })
     for raw, where in sorted(missing.items()):
         if not re.fullmatch(r"gold pieces?", raw, re.I):

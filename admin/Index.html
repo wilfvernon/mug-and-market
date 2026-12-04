@@ -124,7 +124,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     });
   }
 
-  const blank = { row: null, name: "", shop: "", section: "", rarity: "Common", type: "Magical Item", attuned: false, inStore: true, note: "", description: "", ingredients: "", group: "", groupLabel: "", groupStat: "", quote: "", crafter: "", craftable: false, inStock: false };
+  const blank = { row: null, name: "", shop: "", section: "", rarity: "Common", type: "Magical Item", attuned: false, inStore: true, note: "", description: "", ingredients: "", group: "", groupLabel: "", groupStat: "", quote: "", element: "", crafter: "", craftable: false, inStock: false };
 
   function edit(it) {
     current = { ...it };
@@ -146,6 +146,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
           <label class="check"><input type="checkbox" name="inStore"${it.inStore ? " checked" : ""}> Show in the store</label>
           <label class="check"><input type="checkbox" name="attuned"${it.attuned ? " checked" : ""}> Needs attunement</label>
         </div>
+        <fieldset class="els"><legend>Element <span class="hint">(colours the edge of the item's row on the site)</span></legend><div class="grid two">${(data.elements || []).map((e) => `<label class="check"><input type="checkbox" name="el" value="${esc(e)}"${String(it.element || "").split(",").map((x) => x.trim().toLowerCase()).includes(e.toLowerCase()) ? " checked" : ""}> ${esc(e)}</label>`).join("")}</div></fieldset>
         <label class="f"><span><b>Note under the name</b> (optional)</span><input type="text" name="note" value="${esc(it.note)}" placeholder="e.g. Available as a Handaxe or Greataxe"></label>
         <label class="f"><span><b>Description</b></span><textarea name="description">${esc(it.description)}</textarea>
           <span class="hint">Blank line between paragraphs. Start a paragraph with "Name." to make it bold. Put stats on their own last line, e.g. "Damage: 1d8 Slashing | Mastery: Sap" or "AC: 2 | Category: Shield".</span></label>
@@ -199,6 +200,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     const f = $("f"), out = {};
     for (const k of ["name", "shop", "section", "rarity", "type", "note", "description", "group", "groupLabel", "groupStat", "quote", "crafter"]) out[k] = f[k].value.trim();
     for (const k of ["inStore", "attuned", "craftable", "inStock"]) out[k] = f[k].checked;
+    out.element = [...f.querySelectorAll('input[name="el"]:checked')].map((x) => x.value).join(", ");
     const lines = [], problems = [], unknown = [];
     for (const r of $("ings").querySelectorAll(".ing")) {
       const [q, n] = r.querySelectorAll("input"); const name = n.value.trim(), qty = q.value.trim();
