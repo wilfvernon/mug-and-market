@@ -130,14 +130,17 @@ Tattoo Attunement. To attune to this item, you hold the needle to your skin wher
 If your attunement to the tattoo ends, the tattoo vanishes, and the needle reappears in your space.
 
 Protection. While you aren’t wearing armor, the tattoo grants you an Armor Class of 18. You can use a shield and still gain this benefit.",TRUE,Very Rare,Ink Inc.,Tattoos,Barrier Tattoos,Very Rare,18 (add no Mod.),
-Blood Pact Ring,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring, 50x Giant Blood, 1x Philtre of Love",TRUE,,"When two creatures attune to a pair of Blood Pact Rings, they can form a magical bond that lasts until either creature removes the ring or dies. While bonded, you both gain the following benefits:
+Blood Pact Ring,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
+50x Giant Blood
+1x Philter of Love",TRUE,,"When two creatures attune to a pair of Blood Pact Rings, they can form a magical bond that lasts until either creature removes the ring or dies. While bonded, you both gain the following benefits:
 
-You can communicate telepathically with your bonded partner while within 300 feet of them.
-You always know the direction and distance to your bonded partner.
-Your Speed increases by 10 feet while moving towards your bonded partner.
-You have Advantage on saving throws to avoid or end the Charmed condition.
-When a creature you can see hits your bonded partner with an attack, you can use your Reaction to take the damage from the attack instead of your bonded partner.
-You can’t be bonded to more than one creature at a time.",FALSE,Rare,,,,,,
+- You can communicate telepathically with your bonded partner while within 300 feet of them.
+- You always know the direction and distance to your bonded partner.
+- Your Speed increases by 10 feet while moving towards your bonded partner.
+- You have Advantage on saving throws to avoid or end the Charmed condition.
+- When a creature you can see hits your bonded partner with an attack, you can use your Reaction to take the damage from the attack instead of your bonded partner.
+
+You can’t be bonded to more than one creature at a time.",TRUE,Rare,Mortal Coil,,,,,
 Coiling Grasp,FALSE,FALSE,Magical Item,David / Ta Tow,"3x Ink
 15x Aberrant Extract
 10x Giants blood
@@ -390,10 +393,10 @@ Ring of Feather Falling,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
 Ring of Feather Falling,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
 50x Feather
 10x Air Elemental Essence",TRUE,,"When you fall while wearing this ring, you descend 60 feet per round and take no damage from falling.",TRUE,Rare,Mortal Coil,Rings,,,,
-Ring of Free Action,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
+Ring of Free Action,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Earth Elemental Essence
 20x Animated Greenery
-20x Invisible Essence",TRUE,,"While you wear this ring, Difficult Terrain doesn’t cost you extra movement. In addition, magic can neither reduce any of your Speeds nor cause you to have the Paralyzed or Restrained condition.",FALSE,Rare,,,,,,
+20x Invisible Essence",TRUE,,"While you wear this ring, Difficult Terrain doesn’t cost you extra movement. In addition, magic can neither reduce any of your Speeds nor cause you to have the Paralyzed or Restrained condition.",TRUE,Rare,Mortal Coil,,,,,
 Ring of Jumping,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 15x Air Elemental Essence
 10x Starflower",TRUE,,"While wearing this ring, you can cast Jump from it, but can target only yourself when you do so.",TRUE,Uncommon,Mortal Coil,Rings,,,,
