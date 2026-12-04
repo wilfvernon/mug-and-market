@@ -134,6 +134,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .yy-half.dark { background: #141210; color: var(--cream); }
 .yy-half.light { background: var(--cream); color: #202020; --r-common: #202020; }
 .yy-half.light .tm span { filter: brightness(.62) saturate(1.4); } /* rarity colours, darkened to read on cream */
+/* S-shaped seam between the halves, echoing the yin-yang curve, with a gold line along it */
+.yy::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; z-index: 1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 100' preserveAspectRatio='none'%3E%3Crect width='44' height='100' fill='%23fff6e2'/%3E%3Cpath d='M0 0H22C44 25 0 75 22 100H0Z' fill='%23141210'/%3E%3Cpath d='M22 0C44 25 0 75 22 100' fill='none' stroke='%23e1b05c' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.yy-half.dark { padding-right: 26px; }
+.yy-half.light { padding-left: 26px; }
 .yy-half:hover { box-shadow: inset 0 0 0 2px var(--gold-dark); }
 .menu-sec { margin-top: 6px; }
 .menu-sec ~ .menu-sec { margin-top: 22px; }
