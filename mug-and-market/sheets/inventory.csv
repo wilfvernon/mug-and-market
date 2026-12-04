@@ -390,17 +390,11 @@ Ring of Evasion,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 Ring of Feather Falling,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
 50x Feather
 10x Air Elemental Essence",TRUE,,"When you fall while wearing this ring, you descend 60 feet per round and take no damage from falling.",TRUE,Rare,Mortal Coil,Rings,,,,
-Ring of Feather Falling,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
-50x Feather
-10x Air Elemental Essence",TRUE,,"When you fall while wearing this ring, you descend 60 feet per round and take no damage from falling.",TRUE,Rare,Mortal Coil,Rings,,,,
 Ring of Free Action,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Earth Elemental Essence
 20x Animated Greenery
 20x Invisible Essence",TRUE,,"While you wear this ring, Difficult Terrain doesn’t cost you extra movement. In addition, magic can neither reduce any of your Speeds nor cause you to have the Paralyzed or Restrained condition.",TRUE,Rare,Mortal Coil,Rings,,,,
 Ring of Jumping,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
-15x Air Elemental Essence
-10x Starflower",TRUE,,"While wearing this ring, you can cast Jump from it, but can target only yourself when you do so.",TRUE,Uncommon,Mortal Coil,Rings,,,,
-Ring of Jumping,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
 15x Air Elemental Essence
 10x Starflower",TRUE,,"While wearing this ring, you can cast Jump from it, but can target only yourself when you do so.",TRUE,Uncommon,Mortal Coil,Rings,,,,
 Ring of Mind Shielding,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
@@ -444,7 +438,7 @@ Spellguard Shield,FALSE,FALSE,Armour,William / Hugo,"1 x shield
 50 x dragon hide",TRUE,,"AC: 2
 While holding this shield, you have advantage on saving throws against spells and other magical effects, and spell attacks have disadvantage against you.",TRUE,Very Rare,Bolvard's Anvil,Shields,,,,
 Ring of Water Walking,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring of Swimming
-15x Earth Elemental Essence",TRUE,,"While wearing this ring, you cast Water Walk from it, targeting only yourself.",TRUE,Uncommon,Mortal Coil,,,,,
+15x Earth Elemental Essence",TRUE,,"While wearing this ring, you cast Water Walk from it, targeting only yourself.",TRUE,Uncommon,Mortal Coil,Rings,,,,
 Thundercrack Globe,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Orb
 30x Dragon's Breath 
 25x Air Elemental Essence",FALSE,,"This Globe contains volatile air elemental essence encased in reinforced alchemical glass. A twist of its casing triggers a 6-second countdown.
@@ -632,7 +626,7 @@ Expresso (Potion of Speed),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 Ventissimo (Potion of Growth),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 30x Giant Blood
 5x Ruby",FALSE,,"Ventissimos will greatly increase the customer’s size for a duration anywhere between 1 and 4 hours, as if under the Enlarge effect of the Enlarge/Reduce spell. We do not advise Mechaliths or Goliaths who are enlarged to consume a Ventissimo if they do not wish to become Huge.",TRUE,Uncommon,Cogsta Coffee,Drinks,,,,
-Halberd of Warning,FALSE,FALSE,Magical Item,,"1x Halberd
+Halberd of Warning,FALSE,FALSE,Weapon,,"1x Halberd
 1x Eyes of the Eagle
 10x Invisible Essence",TRUE,,"As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.
 
@@ -641,3 +635,14 @@ Halberd of Warning,FALSE,FALSE,Magical Item,,"1x Halberd
 ""Supernatural Readiness."" Each subject has Advantage on its Initiative rolls.
 
 ""Damage:"" 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  ""Mastery:"" Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,,,,
+Beserker Halberd,FALSE,FALSE,Weapon,,"1x Halberd
+1x Potion of Healing
+13x Infernal Vapour",TRUE,,"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your Hit Point maximum increases by 1 for each level you have attained.
+
+""Curse."" This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have Disadvantage on attack rolls with weapons other than this one.
+
+Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
+
+While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
+
+""Damage:"" 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  ""Mastery:"" Cleave",TRUE,Rare,Slashin' Stevens,Halberds,,,,
