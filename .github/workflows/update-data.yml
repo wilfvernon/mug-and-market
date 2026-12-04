@@ -25,11 +25,11 @@ jobs:
           python-version: "3.12"
 
       - name: Download the sheets and rebuild the data
-        run: python3 scripts/build_data.py --fetch
+        run: python3 mug-and-market/scripts/build_data.py --fetch
 
       - name: Commit if anything changed
         run: |
-          git add data sheets
+          git add mug-and-market/data mug-and-market/sheets
           if git diff --cached --quiet; then
             echo "No changes in the sheets."
           else
