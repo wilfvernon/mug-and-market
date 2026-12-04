@@ -229,6 +229,22 @@ img.shown { animation: fade .35s ease-out; }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 1024px) {
+  /* Top bar: plain text links with a gold underline, matching the shop section tabs */
+  .tabs { padding: 0; gap: 4px; align-self: stretch; }
+  .tabs a { border: 0; border-bottom: 3px solid transparent; margin: 0; min-height: 0; height: 100%; padding: 3px 12px 0; font: 400 18px/1 var(--f-title); }
+  .tabs a + a { margin-left: 0; }
+  .tabs a:hover { border-bottom-color: rgba(195, 156, 79, .5); }
+  .tabs a[aria-current] { background: none; color: var(--gold); border-bottom-color: var(--gold); }
+  .tabs a:nth-child(2) { margin-right: 14px; position: relative; }
+  .tabs a:nth-child(2)::after { content: ""; position: absolute; right: -9px; top: 50%; height: 22px; margin-top: -11px; border-right: 1px solid var(--rule); }
+  .bar-in { padding-top: 0; padding-bottom: 0; }
+  .brand { min-height: 60px; }
+}
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .brand span { display: none; }
+  .tabs a { padding-left: 10px; padding-right: 10px; }
+}
+@media (min-width: 1024px) {
   main { max-width: 1320px; padding-top: 36px; }
   .panel { padding: 36px 44px 40px; }
 
