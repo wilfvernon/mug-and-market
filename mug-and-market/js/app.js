@@ -205,7 +205,7 @@
           ${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : `<img class="logo-only" src="assets/img/${esc(shop.logo)}" alt="">`}
           <p>Pick an item to see its details and materials.</p></div>`;
       app.innerHTML = `<div class="panel">${shopHead(shop)}${tabsHtml}<div class="split"><div class="split-list">${body}</div>
-        <aside class="split-pane" aria-label="Item details"><div class="pane-in${selected ? " enter" : ""}">${pane}</div></aside></div>${NB}</div>`;
+        <aside class="split-pane" aria-label="Item details"><div class="pane-in${selected ? " enter" : ""}">${pane}</div>${NB}</aside></div></div>`;
       if (selected) for (const a of app.querySelectorAll(`.split-list a[href="${itemHref(shop, selected)}"]`)) a.setAttribute("aria-current", "true");
       return;
     }
