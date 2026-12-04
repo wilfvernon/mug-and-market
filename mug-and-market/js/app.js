@@ -104,6 +104,10 @@
     return [...singles, ...groupEntries].sort(byRarity);
   }
 
+  const YINYANG = `<svg class="yy-mark" viewBox="-50 -50 100 100" aria-hidden="true"><g transform="rotate(180)">
+    <circle r="47" fill="#fff6e2"/><path d="M0,-47A47,47 0 0 1 0,47A23.5,23.5 0 0 1 0,0A23.5,23.5 0 0 0 0,-47Z" fill="#141210"/>
+    <circle cy="-23.5" r="7" fill="#141210"/><circle cy="23.5" r="7" fill="#fff6e2"/></g>
+    <circle r="47" fill="none" stroke="var(--gold)" stroke-width="3"/></svg>`;
   function groupBlock(shop, b) {
     const g = b.group;
     const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");
@@ -118,6 +122,12 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
+    } else if (g.layout === "yinyang" && b.members.length === 2) {
+      // A matched pair: first member on a black tile, second on a white one, joined by a yin-yang mark
+      const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
+      const half = (it, tone) => `<a class="yy-half ${tone}" href="${itemHref(shop, it)}">
+          <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
+      body = `<div class="yy">${half(dark, "dark")}${YINYANG}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
       body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
@@ -179,10 +189,15 @@
     const tabsHtml = shop.layout === "menu" ? "" : subtabs(shop, section);
     let body;
     if (shop.layout === "menu") {
-      body = `<div class="menu-layout"><div>` + items.filter((i) => i.shop === shop.name).map((it) => `<div class="bracket drink">
+      // One block per section (Drinks, Food…). Only drinks carry the "Legal Disclaimer" joke.
+      const secs = sectionsOf(shop);
+      body = `<div class="menu-layout"><div>` + secs.map((sec) => {
+        const cards = items.filter((i) => i.shop === shop.name && sectionOf(shop, i) === sec).map((it) => `<div class="bracket drink">
           <a href="${itemHref(shop, it)}"><h3>${esc(it.name)}</h3></a>
           <p class="contains">Contains:</p><ul>${it.materials.map((m) => `<li>${m.qty} ${esc(m.name)}</li>`).join("")}</ul>
-          <p class="disclaimer">Legal Disclaimer: ${esc(it.description)}</p></div>`).join("") + `</div>`;
+          ${/^drinks?$/i.test(sec) ? `<p class="disclaimer">Legal Disclaimer: ${esc(it.description)}</p>` : `<p class="disclaimer plain">${esc(it.description)}</p>`}</div>`).join("");
+        return (secs.length > 1 ? `<h2 class="group-title menu-sec">${esc(sec)}</h2>` : "") + cards;
+      }).join("") + `</div>`;
       const x = shop.extra;
       if (x) body += `<section class="plush"><h2>${esc(x.title)}</h2><p class="lead">${esc(x.lead)}</p>
           <div class="pics">${x.plushies.map((p) => `<figure><img src="assets/img/${esc(p.image)}" alt="${esc(p.name)} plushie in a Cogsta cup" loading="lazy"><figcaption>${esc(p.name)}${p.note ? "*" : ""}</figcaption></figure>`).join("")}</div>

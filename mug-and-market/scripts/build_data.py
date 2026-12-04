@@ -129,7 +129,7 @@ def fetch():
 
 TRUTHY = {"true", "yes", "y", "1", "✓", "✔", "x"}
 TYPES = ["Magical Item", "Weapon", "Armour", "Potion", "Component", "Adventuring kit"]
-LAYOUTS = ["damage", "tiers", "list"]
+LAYOUTS = ["damage", "tiers", "list", "yinyang"]
 DAMAGE_TYPES = ["Acid", "Cold", "Fire", "Force", "Lightning", "Necrotic", "Poison", "Psychic", "Radiant", "Thunder"]
 
 
@@ -241,7 +241,7 @@ def main():
             continue
         layout = pick(cell(row, "Layout"), LAYOUTS, close=0.6)
         if not layout:
-            report.add("Store groups", f'"{title}": layout "{cell(row, "Layout")}" isn\'t damage, tiers or list, so it shows as a plain list.')
+            report.add("Store groups", f'"{title}": layout "{cell(row, "Layout")}" isn\'t damage, tiers, list or yinyang, so it shows as a plain list.')
             layout = "list"
         shop = pick(cell(row, "Shop"), shop_names, close=0.75) or cell(row, "Shop")
         groups.append({

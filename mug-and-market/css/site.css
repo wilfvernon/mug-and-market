@@ -125,6 +125,19 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .tile .tm { padding: 8px 10px; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-content: center; font-size: 14px; font-weight: 700; line-height: 1.45; }
 .tile .tm span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
 .tile:hover { border-color: var(--gold-dark); }
+/* Yin-yang pair: black tile and white tile meeting at a gold-ringed yin-yang mark */
+.yy { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #4a4540; }
+.yy-half { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 120px; text-decoration: none; }
+.yy-half .dt { font: 400 22px/1.15 var(--f-title); }
+.yy-half .tm { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.yy-half .tm span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+.yy-half.dark { background: #141210; color: var(--cream); padding-right: 34px; }
+.yy-half.light { background: var(--cream); color: #202020; padding-left: 34px; }
+.yy-half.light .tm span { filter: brightness(.62) saturate(1.4); } /* rarity colours, darkened to read on cream */
+.yy-mark { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); pointer-events: none; }
+.yy-half:hover { box-shadow: inset 0 0 0 2px var(--gold-dark); }
+.menu-sec { margin-top: 6px; }
+.menu-sec ~ .menu-sec { margin-top: 22px; }
 .tier { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px; margin-bottom: 8px; border: 1px solid #5b5650; background: rgba(20, 18, 16, .55); text-decoration: none; color: var(--cream); }
 .tier .n { font: 400 22px/1.2 var(--f-title); color: var(--rc); }
 .tier .ac { font-size: 18px; font-weight: 700; grid-column: 1; }
