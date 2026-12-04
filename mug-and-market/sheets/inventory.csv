@@ -558,7 +558,7 @@ The drone is a Tiny Construct (AC 15, HP 10, Fly 60 ft., Stealth +6). It has Dar
 
 When activated as an action, the drone flies up to 1 mile away from the user and telepathically transmits visual and auditory information in real time. The drone can be used for up to 10 minutes per Short Rest.",TRUE,Very Rare,Nimbus Niceties,Trinkets,,,,
 Helve,FALSE,FALSE,Component,Lydia / Steven,"2x Oak
-2x Flax",FALSE,,A beautifully crafted handle designed for the production of weapons or tools. This is a Component used for crafting. It serves no mechanical purpose.,TRUE,Common,Slashin' Stevens,Supplies,,,,
+2x Flax",FALSE,,A beautifully crafted handle designed for the production of weapons or tools. This is a Component used for crafting. It serves no mechanical purpose.,TRUE,Common,Slashin' Stevens,Components,,,,
 Greataxe,FALSE,FALSE,Weapon,Lydia / Steven,"2x Helve
 10x Iron",FALSE,,"A heavy two-handed axe.
 
@@ -630,19 +630,19 @@ Halberd of Warning,FALSE,FALSE,Weapon,,"1x Halberd
 1x Eyes of the Eagle
 10x Invisible Essence",TRUE,,"As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.
 
-""Alarm."" The weapon magically awakens each subject who is sleeping naturally when combat begins. This benefit doesn’t wake a subject from magically induced sleep.
+Alarm. The weapon magically awakens each subject who is sleeping naturally when combat begins. This benefit doesn’t wake a subject from magically induced sleep.
 
-""Supernatural Readiness."" Each subject has Advantage on its Initiative rolls.
+Supernatural Readiness. Each subject has Advantage on its Initiative rolls.
 
-""Damage:"" 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  ""Mastery:"" Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,,,,
-Beserker Halberd,FALSE,FALSE,Weapon,,"1x Halberd
+Damage: 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  Mastery: Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,,,,
+Berserker Halberd,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 1x Potion of Healing
 13x Infernal Vapour",TRUE,,"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your Hit Point maximum increases by 1 for each level you have attained.
 
-""Curse."" This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have Disadvantage on attack rolls with weapons other than this one.
+Curse. This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have Disadvantage on attack rolls with weapons other than this one.
 
 Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
 
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
-""Damage:"" 1d10 Slashing  |  Heavy, Reach, Two-Handed  |  ""Mastery:"" Cleave",TRUE,Rare,Slashin' Stevens,Halberds,,,,
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,,,,
