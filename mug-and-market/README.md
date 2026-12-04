@@ -24,6 +24,16 @@ commits it if anything changed; GitHub Pages then republishes. It needs the shee
 viewable by anyone with the link. Everything comes from Mug&Market_Inventory; nothing is read
 from the Crafting sheet.
 
+## Safety checks
+
+Every build (automatic or by hand) checks the sheet and lists anything odd on the GitHub run
+page ("Sheet check"): unknown shops or rarities, unreadable ingredient lines, materials with no
+rarity, groups that aren't set up, and duplicate items. Typing slips are forgiven where it's
+safe: "very rare" reads as Very Rare, "Bolvards anvil" as Bolvard's Anvil, "Ink x5" as 5x Ink,
+and "yes" counts as TRUE. If the store would suddenly lose more than a third of its items
+(say a tab was cleared), the build stops and publishes nothing; run it with `--force` if the
+drop is intended.
+
 ## Updating items by hand
 
 1. Download these tabs as CSV (File > Download > Comma-separated values):

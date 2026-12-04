@@ -19,7 +19,9 @@ Or let it download the tabs itself (the sheets must be viewable by anyone with t
 Only standard-library Python is used, so there is nothing to install.
 """
 import csv
+import difflib
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -34,8 +36,17 @@ RARITIES = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"]
 
 
 def read_csv(name):
+    """Read a CSV export; header names are matched loosely (case and spacing don't matter)."""
     with open(SHEETS / name, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.reader(f))
+    if not rows:
+        return []
+    headers = [key(h) for h in rows[0]]
+    return [{h: v for h, v in zip(headers, r)} for r in rows[1:]]
+
+
+def cell(row, header):
+    return (row.get(key(header)) or "").strip()
 
 
 def key(name):
@@ -106,30 +117,115 @@ def fetch():
         with urllib.request.urlopen(url, timeout=60) as r:
             text = r.read().decode("utf-8")
         header = next(csv.reader([text.splitlines()[0]])) if text.strip() else []
-        cleaned = [h.strip() for h in header]
-        missing = [c for c in REQUIRED.get(name, []) if c not in cleaned]
+        cleaned = [key(h) for h in header]
+        missing = [c for c in REQUIRED.get(name, []) if key(c) not in cleaned]
         if missing:
             sys.exit(f"{src['tab']}: missing column(s) {missing}. Is the sheet still shared by link, and were columns renamed?")
         (SHEETS / name).write_text(text, encoding="utf-8")
         print(f"Downloaded {src['tab']} -> sheets/{name}")
 
 
+# ---- tolerant reading of hand-typed values ----
+
+TRUTHY = {"true", "yes", "y", "1", "✓", "✔", "x"}
+TYPES = ["Magical Item", "Weapon", "Armour", "Potion", "Component", "Adventuring kit"]
+LAYOUTS = ["damage", "tiers", "list"]
+DAMAGE_TYPES = ["Acid", "Cold", "Fire", "Force", "Lightning", "Necrotic", "Poison", "Psychic", "Radiant", "Thunder"]
+
+
+def flag(value):
+    return value.strip().lower() in TRUTHY
+
+
+def squash(text):
+    """For comparing names typed slightly differently: case, spaces, apostrophes, dots."""
+    return re.sub(r"[^a-z0-9]", "", text.lower().replace("&", "and"))
+
+
+def pick(value, options, close=0.0):
+    """Match a typed value to one of the allowed options, ignoring case and punctuation,
+    and (if close > 0) allowing small typos. Returns the option, or None."""
+    if not value:
+        return None
+    sq = squash(value)
+    for o in options:
+        if squash(o) == sq:
+            return o
+    if close:
+        hit = difflib.get_close_matches(sq, [squash(o) for o in options], n=1, cutoff=close)
+        if hit:
+            return next(o for o in options if squash(o) == hit[0])
+    return None
+
+
+INGREDIENT_PATTERNS = [
+    re.compile(r"^(\d+)\s*[x×*]?\s+(.+)$", re.I),     # 5x Ink, 5 x Ink, 5 Ink
+    re.compile(r"^(\d+)\s*[x×*]\s*(.+)$", re.I),       # 5xInk
+    re.compile(r"^[x×*]\s*(\d+)\s+(.+)$", re.I),       # x5 Ink
+    re.compile(r"^(.+?)\s*[x×*]\s*(\d+)$", re.I),      # Ink x5
+    re.compile(r"^(.+?)\s*\(\s*(\d+)\s*\)$", re.I),    # Ink (5)
+]
+
+
+def parse_ingredient(line):
+    line = line.strip().strip("•-–").strip()
+    for i, pat in enumerate(INGREDIENT_PATTERNS):
+        m = pat.match(line)
+        if m:
+            qty, name = (m.group(2), m.group(1)) if i >= 3 else (m.group(1), m.group(2))
+            if qty.isdigit() and int(qty) > 0 and name.strip():
+                return int(qty), name.strip()
+    return None
+
+
+class Report:
+    """Collects problems found in the sheet; shown in the GitHub run summary."""
+    def __init__(self):
+        self.lines = {}
+
+    def add(self, kind, text):
+        self.lines.setdefault(kind, []).append(text)
+
+    def write(self):
+        if not self.lines:
+            out = "No problems found in the sheet."
+        else:
+            out = "\n".join(f"### {kind}\n" + "\n".join(f"- {t}" for t in texts) for kind, texts in self.lines.items())
+        print(out)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("## Sheet check\n\n" + out + "\n")
+
+
 def main():
     if "--fetch" in sys.argv:
         fetch()
+    report = Report()
+    shop_names = [s["name"] for s in json.loads((ROOT / "data" / "shops.json").read_text(encoding="utf-8"))]
+
+    def rarity_of(value, where):
+        r = pick(value, RARITIES)
+        if value and not r:
+            report.add("Unrecognised rarities (shown as Common)", f'{where}: "{value}"')
+        return r
+
     # Material colours: raw materials from the Resources tab, crafted parts (Mace, Vial,
-    # Potion of ... Resistance) from the item's own Rarity column.
+    # Potion of ... Resistance) from the item's own Rarity column, the rest from Other materials.
     inventory = read_csv("inventory.csv")
     lookup = {}  # match key -> (display name, rarity)
     for row in inventory:
-        if row.get("Item") and (row.get("Rarity") or "").strip() in RARITIES:
-            lookup.setdefault(key(row["Item"]), (row["Item"].strip(), row["Rarity"].strip()))
+        r = pick(cell(row, "Rarity"), RARITIES)
+        if cell(row, "Item") and r:
+            lookup.setdefault(key(cell(row, "Item")), (cell(row, "Item"), r))
     for row in read_csv("resources.csv"):
-        if row.get("Resource") and (row.get("Rarity") or "").strip() in RARITIES:
-            lookup[key(row["Resource"])] = (row["Resource"].strip(), row["Rarity"].strip())
-    for row in read_csv("other-materials.csv"):  # magic items and base gear used as ingredients
-        if row.get("Material") and (row.get("Rarity") or "").strip() in RARITIES:
-            lookup.setdefault(key(row["Material"]), (row["Material"].strip(), row["Rarity"].strip()))
+        r = rarity_of(cell(row, "Rarity"), f'Resources, {cell(row, "Resource")}') if cell(row, "Resource") else None
+        if r:
+            lookup[key(cell(row, "Resource"))] = (cell(row, "Resource"), r)
+    for row in read_csv("other-materials.csv"):
+        r = rarity_of(cell(row, "Rarity"), f'Other materials, {cell(row, "Material")}') if cell(row, "Material") else None
+        if r:
+            lookup.setdefault(key(cell(row, "Material")), (cell(row, "Material"), r))
 
     def find(name):
         for v in variants(key(name)):
@@ -137,74 +233,127 @@ def main():
                 return lookup[v]
         return None
 
-    items, missing = [], set()
-    for row in inventory:
-        name = (row.get("Item") or "").strip()
-        if not name or row.get("In store page", "").upper() != "TRUE":
-            continue
-        materials = []
-        for line in re.split(r"[\r\n]+|,\s*(?=\d)", row.get("Ingredients ") or row.get("Ingredients") or ""):
-            m = re.match(r"\s*(\d+)\s*x\s*(.+?)\s*$", line, re.I)
-            if not m:
-                continue
-            qty, raw = int(m.group(1)), m.group(2)
-            hit = find(raw)
-            if not hit:
-                missing.add(raw)
-            display = KEEP_NAME.get(key(raw)) or (hit[0] if hit else raw.strip().title())
-            materials.append({"name": display, "qty": qty, "rarity": hit[1] if hit else "Common"})
-        items.append({
-            "id": slug(name),
-            "name": name,
-            "shop": (row.get("Shop") or "").strip(),
-            "rarity": (row.get("Rarity") or "Common").strip(),
-            "type": (row.get("Type of Item") or "").strip(),
-            "crafter": (row.get("Who can Craft it") or "").strip(),
-            "attuned": (row.get("Attunement") or "").upper() == "TRUE",
-            "note": (row.get("Pre-Requisite") or "").strip(),
-            "inStock": (row.get("In stock") or "").upper() == "TRUE",
-            "description": (row.get("Description") or "").replace("\r\n", "\n").strip(),
-            "materials": materials,
-            "section": (row.get("Section") or "").strip(),
-            "group": (row.get("Group") or "").strip(),
-            "groupLabel": (row.get("Group label") or "").strip(),
-            "groupStat": (row.get("Group stat") or "").strip(),
-            "quote": (row.get("Quote") or "").strip(),
-        })
-
     # Store layout: grouped sets and the order of each shop's sections (subtabs)
     groups = []
     for row in read_csv("store-groups.csv"):
-        if not (row.get("Group") or "").strip():
+        title = re.sub(r"\s+", " ", cell(row, "Group"))
+        if not title:
             continue
+        layout = pick(cell(row, "Layout"), LAYOUTS, close=0.6)
+        if not layout:
+            report.add("Store groups", f'"{title}": layout "{cell(row, "Layout")}" isn\'t damage, tiers or list, so it shows as a plain list.')
+            layout = "list"
+        shop = pick(cell(row, "Shop"), shop_names, close=0.75) or cell(row, "Shop")
         groups.append({
-            "title": row["Group"].strip(),
-            "id": slug(row["Group"]),
-            "shop": (row.get("Shop") or "").strip(),
-            "layout": (row.get("Layout") or "list").strip().lower(),
-            "statLabel": (row.get("Stat label") or "").strip(),
-            "attuned": (row.get("Attuned") or "").upper() == "TRUE",
-            "intro": [p.strip() for p in (row.get("Intro") or "").replace("\r", "").split("\n") if p.strip()],
-            "quote": {"who": row["Quote by"].strip(), "text": row["Quote"].strip()} if (row.get("Quote") or "").strip() else None,
-            "disclaimer": (row.get("Disclaimer") or "").strip(),
-            "aside": {"title": row["Aside title"].strip(), "text": (row.get("Aside text") or "").strip(),
-                      "link": slug(row["Aside link"]) if (row.get("Aside link") or "").strip() else ""}
-                     if (row.get("Aside title") or "").strip() else None,
+            "title": title, "id": slug(title), "shop": shop, "layout": layout,
+            "statLabel": cell(row, "Stat label"),
+            "attuned": flag(cell(row, "Attuned")),
+            "intro": [p.strip() for p in cell(row, "Intro").replace("\r", "").split("\n") if p.strip()],
+            "quote": {"who": cell(row, "Quote by"), "text": cell(row, "Quote")} if cell(row, "Quote") else None,
+            "disclaimer": cell(row, "Disclaimer"),
+            "aside": {"title": cell(row, "Aside title"), "text": cell(row, "Aside text"),
+                      "link": slug(cell(row, "Aside link")) if cell(row, "Aside link") else ""}
+                     if cell(row, "Aside title") else None,
         })
+    group_titles = [g["title"] for g in groups]
+
     sections = {}
-    for row in sorted(read_csv("store-sections.csv"), key=lambda r: float(r.get("Order") or 0)):
-        if (row.get("Shop") or "").strip() and (row.get("Section") or "").strip():
-            sections.setdefault(row["Shop"].strip(), []).append(row["Section"].strip())
-    LAYOUT.write_text(json.dumps({"groups": groups, "sections": sections}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    def order(r):
+        try:
+            return float(cell(r, "Order") or 0)
+        except ValueError:
+            return 999
+    for row in sorted(read_csv("store-sections.csv"), key=order):
+        shop = pick(cell(row, "Shop"), shop_names, close=0.75)
+        sec = re.sub(r"\s+", " ", cell(row, "Section"))
+        if shop and sec and sec.lower() not in [x.lower() for x in sections.get(shop, [])]:
+            sections.setdefault(shop, []).append(sec)
+
+    items, missing, seen = [], {}, set()
+    for n, row in enumerate(inventory, start=2):
+        name = re.sub(r"\s+", " ", cell(row, "Item"))
+        if not name or not flag(cell(row, "In store page")):
+            continue
+        where = f"Row {n} ({name})"
+
+        shop_raw = cell(row, "Shop")
+        shop = pick(shop_raw, shop_names, close=0.75)
+        if not shop:
+            report.add("Items left off the store (no shop)", f'{where}: shop "{shop_raw}" doesn\'t match any shop.' if shop_raw else f"{where}: Shop is blank.")
+            continue
+        if squash(shop) != squash(shop_raw):
+            report.add("Shop names corrected", f'{where}: "{shop_raw}" read as "{shop}".')
+
+        if (shop, key(name)) in seen:
+            report.add("Duplicate items (second copy left off)", f"{where}: already listed in {shop}.")
+            continue
+        seen.add((shop, key(name)))
+
+        rarity = rarity_of(cell(row, "Rarity"), where) or "Common"
+        typ = pick(cell(row, "Type of Item"), TYPES) or cell(row, "Type of Item")
+
+        # Section: reuse the spelling from Store sections when it's the same word
+        sec = re.sub(r"\s+", " ", cell(row, "Section"))
+        sec = next((x for x in sections.get(shop, []) if x.lower() == sec.lower()), sec)
+
+        group = re.sub(r"\s+", " ", cell(row, "Group"))
+        label = cell(row, "Group label")
+        if group:
+            g = pick(group, group_titles)
+            if not g:
+                report.add("Groups not set up in Store groups (shown as normal items)", f'{where}: "{group}".')
+                group = ""
+            else:
+                group = g
+                gl = next(x for x in groups if x["title"] == g)
+                if gl["layout"] == "damage":
+                    dt = pick(label, DAMAGE_TYPES)
+                    if not dt:
+                        report.add("Damage tiles without a damage type", f'{where}: group label "{label}" isn\'t a damage type, so its tile has no colour.')
+                    label = dt or label
+
+        materials = []
+        for line in re.split(r"[\r\n;]+|,\s*(?=\d)", cell(row, "Ingredients")):
+            if not line.strip():
+                continue
+            parsed = parse_ingredient(line)
+            if not parsed:
+                report.add("Ingredient lines that couldn't be read (left out)", f'{where}: "{line.strip()}". Write it like "5x Ink".')
+                continue
+            qty, raw = parsed
+            hit = find(raw)
+            if not hit:
+                missing.setdefault(raw, where)
+            display = KEEP_NAME.get(key(raw)) or (hit[0] if hit else raw.title())
+            materials.append({"name": display, "qty": qty, "rarity": hit[1] if hit else "Common"})
+
+        items.append({
+            "id": slug(name), "name": name, "shop": shop, "rarity": rarity, "type": typ,
+            "crafter": cell(row, "Who can Craft it"),
+            "attuned": flag(cell(row, "Attunement")),
+            "note": cell(row, "Pre-Requisite"),
+            "inStock": flag(cell(row, "In stock")),
+            "description": cell(row, "Description").replace("\r\n", "\n"),
+            "materials": materials, "section": sec, "group": group, "groupLabel": label,
+            "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"),
+        })
+    for raw, where in sorted(missing.items()):
+        if not re.fullmatch(r"gold pieces?", raw, re.I):
+            report.add("Materials with no rarity (shown as Common; add them to Other materials)", f'"{raw}" (first used in {where})')
+
+    # Safety floor: refuse to publish if the store suddenly shrinks (e.g. a tab was cleared)
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+    if len(previous) >= 10 and len(items) < len(previous) * 2 / 3 and "--force" not in sys.argv:
+        report.add("Stopped", f"The store would drop from {len(previous)} to {len(items)} items, so nothing was published. "
+                   "If that's intended, run the build with --force.")
+        report.write()
+        sys.exit(1)
 
     OUT.parent.mkdir(exist_ok=True)
+    LAYOUT.write_text(json.dumps({"groups": groups, "sections": sections}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Wrote {len(items)} items to {OUT.relative_to(ROOT)}")
-    if missing:
-        print("No rarity found for these materials (shown as Common):", file=sys.stderr)
-        for m in sorted(missing):
-            print("  -", m, file=sys.stderr)
-        print("Add them to the Other materials tab (or fix the spelling in the recipe).", file=sys.stderr)
+    report.write()
 
 
 if __name__ == "__main__":

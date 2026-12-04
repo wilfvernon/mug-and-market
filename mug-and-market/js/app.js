@@ -118,7 +118,7 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
-    } else if (g.layout === "list") {
+    } else if (g.layout !== "tiers") { // "list", or anything unrecognised
       body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
       body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}">
