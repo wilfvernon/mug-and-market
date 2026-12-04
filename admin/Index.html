@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Sorts+Mill+Goudy&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6e2;--gold:#e1b05c;--gold-dark:#c39c4f;--ink:#202020;--bg:#141210;--panel:#202020;--rule:#4a4540;--muted:#b9b1a3;--bad:#e46a5f;
+--r-Common:#fff6e2;--r-Uncommon:#72d67f;--r-Rare:#619bc1;--r-Very-Rare:#a387e2;--r-Legendary:#ffc259;--r-Artifact:#e46a5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 "Jost",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold)}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#1a1816;border-bottom:1px solid var(--rule)}
+.bar h1{font-size:22px}.bar h1 b{font-weight:400;color:var(--gold)}
+.bar .who{margin-left:auto;font-size:13px;color:var(--muted)}
+.bar a{font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.layout{display:grid;gap:16px}
+@media(min-width:960px){.layout{grid-template-columns:380px 1fr;align-items:start}.listcol{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}}
+.tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}
+.tools select,.tools input{grid-column:1/-1}
+input[type=text],input[type=search],input[type=number],select,textarea{width:100%;min-height:44px;padding:8px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:200px;resize:vertical;line-height:1.5}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:none;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.check{display:flex;align-items:center;gap:8px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.list{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;padding:8px 12px;background:var(--panel);border:1px solid #33302c;cursor:pointer}
+.row:hover,.row[aria-current]{border-color:var(--gold)}
+.row .n{font-family:"Young Serif",serif;font-size:17px;color:var(--rc)}
+.row .s{grid-column:1;font-size:13px;color:var(--muted)}
+.row .tag{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;color:var(--muted);border:1px solid var(--rule);padding:1px 6px}
+.count{font-size:13px;color:var(--muted);margin:4px 0 8px}
+.form{background:var(--panel);padding:18px;border:1px solid #33302c}
+.form h2{font-size:26px;margin-bottom:12px;color:var(--rc,var(--cream))}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid.two{grid-template-columns:1fr 1fr}}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+label.f>span b{color:var(--cream);font-weight:500}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}
+fieldset{border:1px solid var(--rule);padding:12px;margin:0}
+legend{padding:0 6px;font-family:"Young Serif",serif;font-size:18px}
+.ing{display:grid;grid-template-columns:84px 1fr 44px;gap:6px;margin-bottom:6px}
+.ing .x{min-height:44px;background:none;border:1px solid var(--rule);cursor:pointer}
+.warn{color:var(--gold);font-size:13px}
+.errors{border:1px solid var(--bad);color:var(--bad);padding:10px 12px;white-space:pre-line}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:"Young Serif",serif;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.actions .spacer{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 16px;font-weight:500;z-index:20}
+.empty{color:var(--muted);padding:24px;text-align:center}
+.confirm{border:1px solid var(--bad);padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Mug &amp; <b>Market</b> editor</h1>
+  <a href="https://cogsta.coffee/mug-and-market/">View store</a>
+  <a href="https://github.com/wilfvernon/mug-and-market/actions/workflows/update-data.yml">Publish now</a>
+  <span class="who" id="who"></span>
+</header>
+<main>
+  <p id="loading" class="empty">Loading the sheet…</p>
+  <div class="layout" id="layout" hidden>
+    <section class="listcol" aria-label="Items">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search items" aria-label="Search items">
+        <button class="btn primary" id="new" type="button">+ New item</button>
+        <select id="shopFilter" aria-label="Filter by shop"><option value="">All shops</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="hiddenOnly"> Only items hidden from the store</label>
+      <p class="count" id="count"></p>
+      <div class="list" id="list"></div>
+    </section>
+    <section id="editor" aria-label="Edit item"><div class="form empty">Pick an item to edit, or add a new one.</div></section>
+  </div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rc = (r) => `var(--r-${String(r || "Common").replace(/ /g, "-")}, var(--cream))`;
+  const call = (fn, ...args) => new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  let data = null, current = null, dirty = false;
+
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2600); }
+
+  async function load(selectName) {
+    try { data = await call("getData"); }
+    catch (e) { $("loading").textContent = "Couldn't open the sheet: " + e.message + " You need Editor access to the Mug&Market_Inventory sheet."; return; }
+    $("loading").hidden = true; $("layout").hidden = false;
+    $("who").textContent = (data.user ? "Signed in as " + data.user : "") + (data.canEdit ? "" : " · read only");
+    if (!data.canEdit && !$("ro")) $("layout").insertAdjacentHTML("beforebegin", `<p class="errors" id="ro">You can view items but not change them: you have Viewer access to the sheet. Ask the sheet's owner to add you as an Editor.</p>`);
+    $("new").hidden = !data.canEdit;
+    const sf = $("shopFilter"), keep = sf.value;
+    sf.innerHTML = `<option value="">All shops</option>` + data.shops.map((s) => `<option>${esc(s)}</option>`).join("") + `<option value="__none">No shop</option>`;
+    sf.value = keep;
+    drawList();
+    if (selectName) { const it = data.items.find((i) => i.name === selectName); if (it) edit(it); }
+  }
+
+  function drawList() {
+    const q = $("q").value.trim().toLowerCase(), shop = $("shopFilter").value, hidden = $("hiddenOnly").checked;
+    const rows = data.items.filter((i) =>
+      (!q || [i.name, i.section, i.ingredients, i.group].some((t) => String(t).toLowerCase().includes(q))) &&
+      (!shop || (shop === "__none" ? !i.shop : i.shop === shop)) && (!hidden || !i.inStore))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    $("count").textContent = `${rows.length} of ${data.items.length} items`;
+    $("list").innerHTML = rows.map((i) => `<button type="button" class="row" data-row="${i.row}" style="--rc:${rc(i.rarity)}"${current && current.row === i.row ? " aria-current=\"true\"" : ""}>
+      <span class="n">${esc(i.name)}</span><span class="s">${esc(i.shop || "No shop")}${i.section ? " · " + esc(i.section) : ""}</span>${i.inStore ? "" : `<span class="tag">Hidden</span>`}</button>`).join("") || `<p class="empty">No items match.</p>`;
+  }
+
+  function parseIngredients(text) {
+    return String(text || "").split(/\n|,\s*(?=\d)/).map((l) => l.trim()).filter(Boolean).map((l) => {
+      const m = l.match(/^(\d+)\s*x\s*(.+)$/i);
+      return m ? { qty: m[1], name: m[2].trim() } : { qty: "", name: l };
+    });
+  }
+
+  const blank = { row: null, name: "", shop: "", section: "", rarity: "Common", type: "Magical Item", attuned: false, inStore: true, note: "", description: "", ingredients: "", group: "", groupLabel: "", groupStat: "", quote: "", crafter: "", craftable: false, inStock: false };
+
+  function edit(it) {
+    current = { ...it };
+    dirty = false;
+    const sections = [...new Set(data.items.filter((i) => i.shop === it.shop && i.section).map((i) => i.section))].sort();
+    const ings = parseIngredients(it.ingredients);
+    $("editor").innerHTML = `<form class="form" id="f" style="--rc:${rc(it.rarity)}" novalidate>
+      <h2 id="title">${esc(it.name || "New item")}</h2>
+      <div id="errors"></div>
+      <div class="grid">
+        <label class="f"><span><b>Name</b></span><input type="text" name="name" value="${esc(it.name)}" required></label>
+        <div class="grid two">
+          <label class="f"><span><b>Shop</b></span><select name="shop"><option value="">Choose…</option>${data.shops.map((s) => `<option${s === it.shop ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+          <label class="f"><span><b>Section</b> (subtab)</span><input type="text" name="section" list="secList" value="${esc(it.section)}"><datalist id="secList">${sections.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></label>
+          <label class="f"><span><b>Rarity</b></span><select name="rarity">${data.rarities.map((r) => `<option${r === it.rarity ? " selected" : ""}>${esc(r)}</option>`).join("")}</select></label>
+          <label class="f"><span><b>Type</b></span><select name="type">${[...new Set([...data.types, it.type].filter(Boolean))].map((t) => `<option${t === it.type ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+        </div>
+        <div class="grid two">
+          <label class="check"><input type="checkbox" name="inStore"${it.inStore ? " checked" : ""}> Show in the store</label>
+          <label class="check"><input type="checkbox" name="attuned"${it.attuned ? " checked" : ""}> Needs attunement</label>
+        </div>
+        <label class="f"><span><b>Note under the name</b> (optional)</span><input type="text" name="note" value="${esc(it.note)}" placeholder="e.g. Available as a Handaxe or Greataxe"></label>
+        <label class="f"><span><b>Description</b></span><textarea name="description">${esc(it.description)}</textarea>
+          <span class="hint">Blank line between paragraphs. Start a paragraph with "Name." to make it bold. Put stats on their own last line, e.g. "Damage: 1d8 Slashing | Mastery: Sap" or "AC: 2 | Category: Shield".</span></label>
+        <fieldset><legend>Materials</legend><div id="ings"></div>
+          <button type="button" class="btn" id="addIng">+ Add material</button>
+          <datalist id="matList">${data.materials.map((m) => `<option value="${esc(m)}">`).join("")}</datalist></fieldset>
+        <details${it.group || it.quote ? " open" : ""}><summary>Grouped set and quote</summary><div class="grid">
+          <div class="grid two">
+            <label class="f"><span><b>Group</b></span><input type="text" name="group" list="grpList" value="${esc(it.group)}"><datalist id="grpList">${data.groups.map((g) => `<option value="${esc(g.name)}">`).join("")}</datalist></label>
+            <label class="f"><span><b>Group label</b></span><input type="text" name="groupLabel" value="${esc(it.groupLabel)}" placeholder="e.g. Acid"></label>
+          </div>
+          <label class="f"><span><b>Group stat</b> (tier cards only)</span><input type="text" name="groupStat" value="${esc(it.groupStat)}"></label>
+          <label class="f"><span><b>Partner quote</b></span><input type="text" name="quote" value="${esc(it.quote)}"></label>
+        </div></details>
+        <details><summary>Crafting and stock</summary><div class="grid">
+          <label class="f"><span><b>Who can craft it</b></span><input type="text" name="crafter" value="${esc(it.crafter)}" placeholder="Player / Partner"></label>
+          <div class="grid two">
+            <label class="check"><input type="checkbox" name="craftable"${it.craftable ? " checked" : ""}> Craftable</label>
+            <label class="check"><input type="checkbox" name="inStock"${it.inStock ? " checked" : ""}> In stock</label>
+          </div>
+        </div></details>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="save">${it.row ? "Save changes" : "Add item"}</button>
+        <button type="button" class="btn" id="cancel">Cancel</button>
+        <span class="spacer"></span>
+        ${it.row ? `<button type="button" class="btn danger" id="del">Delete…</button>` : ""}
+      </div>
+      <div id="confirmBox"></div>
+    </form>`;
+    const box = $("ings");
+    const addRow = (q = "", n = "") => {
+      const d = document.createElement("div"); d.className = "ing";
+      d.innerHTML = `<input type="number" min="1" aria-label="Quantity" value="${esc(q)}"><input type="text" list="matList" aria-label="Material" value="${esc(n)}"><button type="button" class="x" aria-label="Remove material">×</button>`;
+      d.querySelector(".x").onclick = () => { d.remove(); dirty = true; };
+      box.append(d);
+    };
+    (ings.length ? ings : [{ qty: "", name: "" }]).forEach((i) => addRow(i.qty, i.name));
+    $("addIng").onclick = () => { addRow(); dirty = true; };
+    const f = $("f");
+    if (!data.canEdit) { for (const el of f.querySelectorAll("input,select,textarea,#save,#del,#addIng,.x")) el.disabled = true; }
+    f.addEventListener("input", () => { dirty = true; $("title").textContent = f.name.value || "New item"; f.style.setProperty("--rc", rc(f.rarity.value)); });
+    f.addEventListener("submit", (e) => { e.preventDefault(); save(); });
+    $("cancel").onclick = () => { current = null; dirty = false; $("editor").innerHTML = `<div class="form empty">Pick an item to edit, or add a new one.</div>`; drawList(); };
+    if ($("del")) $("del").onclick = askDelete;
+    drawList();
+    if (innerWidth < 960) $("editor").scrollIntoView({ block: "start" });
+  }
+
+  function collect() {
+    const f = $("f"), out = {};
+    for (const k of ["name", "shop", "section", "rarity", "type", "note", "description", "group", "groupLabel", "groupStat", "quote", "crafter"]) out[k] = f[k].value.trim();
+    for (const k of ["inStore", "attuned", "craftable", "inStock"]) out[k] = f[k].checked;
+    const lines = [], problems = [], unknown = [];
+    for (const r of $("ings").querySelectorAll(".ing")) {
+      const [q, n] = r.querySelectorAll("input"); const name = n.value.trim(), qty = q.value.trim();
+      if (!name && !qty) continue;
+      if (!name || !/^\d+$/.test(qty) || +qty < 1) { problems.push(`Each material needs a whole-number quantity and a name${name ? ` ("${name}")` : ""}.`); continue; }
+      if (!data.materials.some((m) => m.toLowerCase() === name.toLowerCase())) unknown.push(name);
+      lines.push(`${qty}x ${name}`);
+    }
+    out.ingredients = lines.join("\n");
+    if (!out.name) problems.push("Give the item a name.");
+    if (out.inStore && !out.shop) problems.push("Pick a shop, or untick \"Show in the store\".");
+    if (out.group && !out.groupLabel) problems.push("A grouped item needs a Group label (its name inside the set).");
+    return { out, problems, unknown };
+  }
+
+  async function save() {
+    const { out, problems, unknown } = collect();
+    const errBox = $("errors");
+    if (problems.length) { errBox.innerHTML = `<div class="errors">${esc(problems.join("\n"))}</div>`; errBox.scrollIntoView({ block: "center" }); return; }
+    errBox.innerHTML = unknown.length ? `<p class="warn">Not found in Resources, Other materials or items, so it will show as Common: ${esc(unknown.join(", "))}. Saved anyway.</p>` : "";
+    const btn = $("save"); btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const res = await call("saveItem", out, current.row, current.name);
+      dirty = false;
+      toast(current.row ? "Saved. The store updates within 30 minutes." : "Added. The store updates within 30 minutes.");
+      await load(res.name);
+    } catch (e) {
+      errBox.innerHTML = `<div class="errors">${esc(e.message)}</div>`;
+      btn.disabled = false; btn.textContent = current.row ? "Save changes" : "Add item";
+    }
+  }
+
+  function askDelete() {
+    $("confirmBox").innerHTML = `<div class="confirm"><p>Delete <b>${esc(current.name)}</b> from the sheet? This removes its row. To just take it off the store, untick "Show in the store" instead.</p>
+      <div class="actions"><button type="button" class="btn danger" id="yes">Delete it</button><button type="button" class="btn" id="no">Keep it</button></div></div>`;
+    $("no").onclick = () => { $("confirmBox").innerHTML = ""; };
+    $("yes").onclick = async () => {
+      $("yes").disabled = true;
+      try { await call("deleteItem", current.row, current.name); toast("Deleted."); current = null; $("editor").innerHTML = `<div class="form empty">Deleted. Pick another item, or add a new one.</div>`; await load(); }
+      catch (e) { $("confirmBox").innerHTML = `<div class="errors">${esc(e.message)}</div>`; }
+    };
+  }
+
+  const guard = (fn) => (...a) => { if (dirty && !window.confirm("Discard your unsaved changes?")) return; fn(...a); };
+  $("list").addEventListener("click", guard((e) => { const b = e.target.closest(".row"); if (b) edit(data.items.find((i) => i.row === +b.dataset.row)); }));
+  $("new").addEventListener("click", guard(() => edit({ ...blank, shop: $("shopFilter").value.startsWith("__") ? "" : $("shopFilter").value })));
+  for (const id of ["q", "shopFilter", "hiddenOnly"]) $(id).addEventListener("input", drawList);
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  load();
+}
+</script>
+</body>
+</html>
