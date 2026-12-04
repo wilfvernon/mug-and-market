@@ -1,0 +1,40 @@
+# Pulls the latest store data from the Google Sheets and publishes it.
+# Runs every 30 minutes, or straight away from Actions > Update store data > Run workflow.
+name: Update store data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the sheets and rebuild the data
+        run: python3 scripts/build_data.py --fetch
+
+      - name: Commit if anything changed
+        run: |
+          git add data sheets
+          if git diff --cached --quiet; then
+            echo "No changes in the sheets."
+          else
+            git config user.name "store-data-bot"
+            git config user.email "store-data-bot@users.noreply.github.com"
+            git commit -m "Update store data from the sheets"
+            git push
+          fi

@@ -1,0 +1,105 @@
+[
+ {
+  "id": "ink-inc",
+  "name": "Ink Inc.",
+  "partner": [
+   "Ta",
+   "Tow"
+  ],
+  "category": [
+   "Tinctures &",
+   "Tattoos"
+  ],
+  "colour": "#41647b",
+  "logo": "logo-ink-inc.webp",
+  "portrait": "partner-ta-tow.webp"
+ },
+ {
+  "id": "mortal-coil",
+  "name": "Mortal Coil",
+  "partner": [
+   "Hugo",
+   "The Diviner"
+  ],
+  "category": [
+   "Rings to",
+   "Remember"
+  ],
+  "colour": "#44674d",
+  "logo": "logo-mortal-coil.webp",
+  "portrait": "partner-hugo-the-diviner.webp"
+ },
+ {
+  "id": "bolvards-anvil",
+  "name": "Bolvard's Anvil",
+  "partner": [
+   "Bolvard",
+   "Danville"
+  ],
+  "category": [
+   "Great Swords &",
+   "Armour"
+  ],
+  "colour": "#622b2b",
+  "logo": "logo-bolvards-anvil.webp",
+  "portrait": "partner-bolvard-danville.webp"
+ },
+ {
+  "id": "nimbus-niceties",
+  "name": "Nimbus Niceties",
+  "partner": [
+   "Ozmeros",
+   "Fulmorath"
+  ],
+  "category": [
+   "Zap &",
+   "Boom"
+  ],
+  "colour": "#744a95",
+  "logo": "logo-nimbus-niceties.webp",
+  "portrait": "partner-ozmeros-fulmorath.webp"
+ },
+ {
+  "id": "slashin-stevens",
+  "name": "Slashin' Stevens",
+  "partner": [
+   "Steven",
+   "!"
+  ],
+  "category": [
+   "Hack &",
+   "Slash"
+  ],
+  "colour": "#625e5e",
+  "logo": "logo-slashin-stevens.webp",
+  "portrait": "partner-steven.webp"
+ },
+ {
+  "id": "cogsta-coffee",
+  "name": "Cogsta Coffee",
+  "partner": null,
+  "category": [
+   "Drinks &",
+   "Merch"
+  ],
+  "colour": "#3b2f24",
+  "logo": "logo-cogsta-gold.webp",
+  "layout": "menu",
+  "extra": {
+   "title": "Moka & Chino",
+   "lead": "One plushie of your choice free with every purchase:",
+   "plushies": [
+    {
+     "name": "Moka",
+     "image": "mascot-moka.webp"
+    },
+    {
+     "name": "Chino",
+     "image": "mascot-chino.webp",
+     "note": "Every Chino has an entirely unique pattern, making yours one of a kind!"
+    }
+   ],
+   "footer": "Moka and Chino Plushies are Trinkets with no Mechanical benefit!"
+  }
+ }
+]

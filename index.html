@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mug &amp; Market">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<title>Mug &amp; Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Sorts+Mill+Goudy&amp;family=Jost:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#141210;transition:opacity .4s ease,visibility .4s}
+.splash svg{width:96px;height:96px}
+.splash.gone{opacity:0;visibility:hidden}
+</style>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="splash" id="splash"><svg viewBox="0 0 100 100" role="img" aria-label="Loading">
+<style>.cog{transform-origin:50px 50px;animation:tick 1.8s cubic-bezier(.45,0,.25,1) infinite}@keyframes tick{0%,30%{transform:rotate(0) scale(1)}42%{transform:rotate(-6deg) scale(1.07)}72%{transform:rotate(76deg) scale(1.04)}84%,100%{transform:rotate(72deg) scale(1)}}@media (prefers-reduced-motion:reduce){.cog{animation-duration:6s}}</style>
+<mask id="cogsta-bean-cut"><rect width="100" height="100" fill="#fff"/><path d="M53 28.5C45 37.5 57 49 50.5 60C47.5 65.5 46.5 69 47 71.5" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round"/></mask>
+<path class="cog" fill="#c39c4f" stroke="#c39c4f" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd" d="M41.95 16.45 C44.91 15.42 45.42 11.72 45.08 6.78 A43.5 43.5 0 0 1 54.92 6.78 C54.58 11.72 55.09 15.42 58.05 16.45 A34.5 34.5 0 0 1 63.20 18.13 L63.20 18.13 C66.21 19.04 68.79 16.34 71.42 12.14 A43.5 43.5 0 0 1 79.39 17.93 C76.20 21.73 74.44 25.02 76.23 27.59 A34.5 34.5 0 0 1 79.42 31.97 L79.42 31.97 C81.31 34.48 84.99 33.81 89.58 31.96 A43.5 43.5 0 0 1 92.63 41.33 C87.82 42.53 84.46 44.15 84.39 47.29 A34.5 34.5 0 0 1 84.39 52.71 L84.39 52.71 C84.46 55.85 87.82 57.47 92.63 58.67 A43.5 43.5 0 0 1 89.58 68.04 C84.99 66.19 81.31 65.52 79.42 68.03 A34.5 34.5 0 0 1 76.23 72.41 L76.23 72.41 C74.44 74.98 76.20 78.27 79.39 82.07 A43.5 43.5 0 0 1 71.42 87.86 C68.79 83.66 66.21 80.96 63.20 81.87 A34.5 34.5 0 0 1 58.05 83.55 L58.05 83.55 C55.09 84.58 54.58 88.28 54.92 93.22 A43.5 43.5 0 0 1 45.08 93.22 C45.42 88.28 44.91 84.58 41.95 83.55 A34.5 34.5 0 0 1 36.80 81.87 L36.80 81.87 C33.79 80.96 31.21 83.66 28.58 87.86 A43.5 43.5 0 0 1 20.61 82.07 C23.80 78.27 25.56 74.98 23.77 72.41 A34.5 34.5 0 0 1 20.58 68.03 L20.58 68.03 C18.69 65.52 15.01 66.19 10.42 68.04 A43.5 43.5 0 0 1 7.37 58.67 C12.18 57.47 15.54 55.85 15.61 52.71 A34.5 34.5 0 0 1 15.61 47.29 L15.61 47.29 C15.54 44.15 12.18 42.53 7.37 41.33 A43.5 43.5 0 0 1 10.42 31.96 C15.01 33.81 18.69 34.48 20.58 31.97 A34.5 34.5 0 0 1 23.77 27.59 L23.77 27.59 C25.56 25.02 23.80 21.73 20.61 17.93 A43.5 43.5 0 0 1 28.58 12.14 C31.21 16.34 33.79 19.04 36.80 18.13 A34.5 34.5 0 0 1 41.95 16.45 Z M50 21.5A28.5 28.5 0 1 0 50 78.5A28.5 28.5 0 1 0 50 21.5Z"/>
+<ellipse cx="50" cy="50" rx="20.5" ry="22.5" fill="#c39c4f" mask="url(#cogsta-bean-cut)"/>
+</svg></div>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home"><img src="assets/img/logo-cogsta-gold.webp" alt=""><span>Mug &amp; <b>Market</b></span></a>
+    <nav class="tabs" id="tabs" aria-label="Shops"></nav>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="panel"><p>Loading the shops…</p></div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

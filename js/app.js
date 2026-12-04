@@ -1,0 +1,429 @@
+{
+  // Mug & Market store page (phone first).
+  // Data: data/shops.json (shops, grouped sets, quotes) and data/items.json
+  // (built from the Google Sheets by scripts/build_data.py).
+  // Addresses: #home, #<shop id>, #<shop id>--<item id>
+
+  const RARITY_ORDER = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"];
+  const RARITY_VAR = { "Common": "--r-common", "Uncommon": "--r-uncommon", "Rare": "--r-rare", "Very Rare": "--r-very-rare", "Legendary": "--r-legendary", "Artifact": "--r-artifact" };
+  const DAMAGE = ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder", "bludgeoning", "piercing", "slashing"];
+  const PHYSICAL = ["bludgeoning", "piercing", "slashing"];
+  const LIGHT_TILES = ["acid", "cold", "radiant"]; // these tiles take dark text, as in the deck
+  const CONDITIONS = ["blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "incapacitated", "invisible", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"];
+  const COND_VARS = new Set(["blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "invisible", "paralyzed", "poisoned", "restrained", "stunned"]);
+  const STAT_LABELS = /^(damage type|damage|ac|category|mastery|properties|str\.? req|stealth)\s*:\s*(.*)$/i;
+  const NB = `<p class="nb">N.B. Mug &amp; Market does not charge Crafting Fees - Tips Welcome at Customer Discretion</p>`;
+
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const wideQuery = matchMedia("(min-width: 1024px)");
+  const wide = () => wideQuery.matches;
+  const app = document.getElementById("app");
+  const tabs = document.getElementById("tabs");
+  let shops = [], items = [];
+  const scrollMemory = {};
+  let lastView = "";
+  let cameFromIndex = false;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); // **bold** in shops.json text
+  const rarityVar = (r) => `var(${RARITY_VAR[r] || "--r-common"})`;
+  const byRarity = (a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) || a.name.localeCompare(b.name);
+  const two = (pair, tag = "h1", cls = "two") => `<${tag} class="${cls}"><span>${esc(pair[0])}</span>${pair[1] ? `<span>${esc(pair[1])}</span>` : ""}</${tag}>`;
+  const meta = (it) => `<span class="rar">${esc(it.rarity)}</span>${it.attuned ? " · (Attuned)" : ""}`;
+  const itemHref = (shop, it) => `#${shop.id}--${it.id}`;
+
+  // ---- description formatting ----
+  function keywords(html) {
+    const dmg = new RegExp(`(\\b\\d+d\\d+(?:\\s*[+-]\\s*\\d+)?\\s+)?\\b(${DAMAGE.join("|")})\\b(\\s+damage)?`, "gi");
+    html = html.replace(dmg, (all, dice, type, word) => {
+      if (!dice && !word) return all;
+      const t = type.toLowerCase();
+      return `<span class="kw" style="--k:var(${PHYSICAL.includes(t) ? "--dmg-physical" : "--dmg-" + t})">${dice || ""}${type}</span>${word || ""}`;
+    });
+    const cond = new RegExp(`\\b(${CONDITIONS.join("|")})\\b(\\s+condition)?`, "gi");
+    return html.replace(cond, (all, name, word, offset, str) => {
+      if (name[0] !== name[0].toUpperCase() && !word) return all;
+      if (str.slice(Math.max(0, offset - 30), offset).includes("--k:")) return all;
+      const t = name.toLowerCase();
+      return `<span class="kw" style="--k:var(${COND_VARS.has(t) ? "--cond-" + t : "--cond-other"})">${name}</span>${word || ""}`;
+    });
+  }
+  const featureLabel = (html) => html.replace(/^((?:[A-Z][\w'’-]*)(?: (?:of|the|and|a|[A-Z][\w'’-]*)){0,4})([.:])(\s)/, "<b>$1$2</b>$3");
+
+  function description(text) {
+    const stats = [], body = [];
+    let damage = null;
+    for (const line of text.split("\n")) {
+      const m = line.trim().match(STAT_LABELS);
+      if (!m) { body.push(line); continue; }
+      const label = m[1].toLowerCase();
+      if (label === "damage type") { if (damage) damage.value = `${damage.value.trim()} ${m[2].trim()}`; else stats.push(damage = { label: "Damage", value: m[2] }); continue; }
+      for (const [i, part] of m[2].split("|").entries()) {
+        const p = part.trim();
+        if (!p) continue;
+        if (i === 0) { const s = { label: m[1].replace(/^./, (c) => c.toUpperCase()), value: p }; stats.push(s); if (label === "damage") damage = s; continue; }
+        const inner = p.match(/^([^:]{1,20}):\s*(.*)$/);
+        stats.push(inner ? { label: inner[1], value: inner[2] } : { label: "", value: p });
+      }
+    }
+    const paras = body.join("\n").trim().split(/\n\s*\n+/).filter((p) => p.trim());
+    let html = paras.map((p) => `<p>${featureLabel(keywords(esc(p.trim()).replace(/\n/g, "<br>")))}</p>`).join("");
+    if (stats.length) html += `<p class="stat">${stats.map((s) => (s.label ? `<b>${esc(s.label)}:</b> ` : "") + keywords(esc(s.value.trim()))).join(" &nbsp;|&nbsp; ")}</p>`;
+    return html;
+  }
+
+  function matColour(m) {
+    const gold = /^gold pieces?$/i.test(m.name);
+    return { name: gold ? (m.qty === 1 ? "Gold Piece" : "Gold Pieces") : m.name, c: gold ? "var(--gold-pieces)" : rarityVar(m.rarity) };
+  }
+  const matSpans = (list) => list.map((m) => { const x = matColour(m); return `<span style="color:${x.c}">${esc(x.name)}:</span><span style="color:${x.c}">${m.qty}</span>`; }).join("");
+
+  // ---- sections (subtabs) and groups: both come from the sheet ----
+  // Each item's "Section" column picks its subtab; the "Store sections" tab orders them.
+  // Items sharing a "Group" are shown as one block, set up in the "Store groups" tab.
+  let layout = { groups: [], sections: {} };
+  const sectionOf = (shop, it) => it.section || "Other";
+  const secId = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function sectionsOf(shop) {
+    const used = [...new Set(items.filter((i) => i.shop === shop.name).map((i) => sectionOf(shop, i)))];
+    const order = layout.sections[shop.name] || [];
+    return [...order.filter((n) => used.includes(n)), ...used.filter((n) => !order.includes(n)).sort()];
+  }
+  const tabHref = (shop, sec) => `#${shop.id}--tab-${secId(sec)}`;
+
+  function entries(shop, section) {
+    const own = items.filter((i) => i.shop === shop.name && (!section || sectionOf(shop, i) === section));
+    const singles = [], blocks = new Map();
+    for (const it of own) {
+      const g = it.group && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === shop.name));
+      if (!g) { singles.push(it); continue; }
+      if (!blocks.has(g)) blocks.set(g, []);
+      blocks.get(g).push({ ...it, label: it.groupLabel || it.name });
+    }
+    const groupEntries = [...blocks].map(([group, members]) => ({ group, members, rarity: members.slice().sort(byRarity)[0].rarity, name: group.title }));
+    return [...singles, ...groupEntries].sort(byRarity);
+  }
+
+  function groupBlock(shop, b) {
+    const g = b.group;
+    const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");
+    const quote = g.quote ? `<div class="quote"><b>${esc(g.quote.who)} says:</b>“${esc(g.quote.text)}”</div>` : "";
+    const disc = g.disclaimer ? `<p class="disclaimer">Legal Disclaimer: ${esc(g.disclaimer)}</p>` : "";
+    let body = "";
+    if (g.layout === "damage") {
+      const tiles = b.members.slice().sort((a, c) => a.label.localeCompare(c.label)).map((it) => {
+        const t = it.label.toLowerCase();
+        const ink = LIGHT_TILES.includes(t) ? "--tile-ink:#202020;" : "";
+        return `<a class="tile" href="${itemHref(shop, it)}" style="--tile:var(--tile-${esc(t)});${ink}">
+          <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
+      }).join("");
+      body = `<div class="tiles">${tiles}</div>`;
+    } else if (g.layout === "list") {
+      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
+    } else if (g.layout === "tiers") {
+      body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}">
+          <span class="n">${esc(it.label)}</span>
+          <span class="ac"><small>${esc(g.statLabel || "")}</small>${esc(it.groupStat || "")}</span>
+          <span class="tm">${matSpans(it.materials)}</span></a>`).join("");
+    }
+    const aside = g.aside ? `<div class="bracket"><h3>${esc(g.aside.title)}</h3><p>${rich(g.aside.text)}</p>${g.aside.link ? `<p><a href="#${shop.id}--${esc(g.aside.link)}">See the ${esc(g.aside.title.replace(/^Need an? |\?$/g, ""))}</a></p>` : ""}</div>` : "";
+    return `<section class="group" id="${esc(shop.id)}-${esc(g.id)}">
+      <h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>
+      <div class="bracket">${intro}${quote}${disc}</div>
+      ${body}${aside}</section>`;
+  }
+
+  // ---- views ----
+  function renderHome() {
+    document.title = "Mug & Market";
+    const cards = shops.map((s) => {
+      const n = items.filter((i) => i.shop === s.name).length;
+      const nameLines = s.partner || s.category;
+      const pic = s.portrait
+        ? `<div class="card-pic"><img src="assets/img/${esc(s.portrait)}" alt="" loading="lazy"></div>`
+        : `<div class="card-pic logo-only"><img src="assets/img/${esc(s.logo)}" alt="" loading="lazy"></div>`;
+      const foot = s.portrait
+        ? `<div class="card-foot"><img src="assets/img/${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy"><div class="cat"><span>${esc(s.category[0])}</span><span>${esc(s.category[1])}</span></div></div>`
+        : `<div class="card-foot"><div class="cat"><span>${esc(s.name)}</span></div></div>`;
+      return `<a class="card" href="#${esc(s.id)}" style="--shop:${esc(s.colour)}" aria-label="${esc(s.name)}: ${n} items">
+        <span class="card-count">${n}</span>
+        <div class="card-name"><span>${esc(nameLines[0])}</span>${nameLines[1] ? `<span>${esc(nameLines[1])}</span>` : ""}</div>
+        ${pic}${foot}</a>`;
+    }).join("");
+    app.innerHTML = `<div class="panel enter">
+      <div class="hero"><div class="hero-title"><img src="assets/img/logo-cogsta-gold.webp" alt="Cogsta Coffee">${two(["Mug &", "Market"])}</div>
+        <a class="art-link" href="#index"><img class="art" src="assets/img/cafe-painting.webp" alt="The Cogsta Coffee café"><span>Browse every item ›</span></a></div>
+      ${two(["Our", "Partners"], "h2", "two h2")}
+      <div class="cards">${cards}</div>${NB}</div>`;
+  }
+
+  function shopHead(shop) {
+    if (!shop.partner) return `<div class="shop-head no-partner">${two(shop.category)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}"></div>`;
+    return `<div class="shop-head">${two(shop.partner)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}">
+      <p class="cat"><span>${esc(shop.category[0])}</span> <span>${esc(shop.category[1])}</span></p></div>`;
+  }
+
+  function subtabs(shop, active) {
+    const secs = sectionsOf(shop);
+    if (secs.length < 2) return "";
+    return `<nav class="subtabs" aria-label="${esc(shop.name)} sections">${secs.map((sec) => {
+      const n = items.filter((i) => i.shop === shop.name && sectionOf(shop, i) === sec).length;
+      return `<a href="${tabHref(shop, sec)}"${sec === active ? ' aria-current="page"' : ""}>${esc(sec)} <small>${n}</small></a>`;
+    }).join("")}</nav>`;
+  }
+  const firstSection = (shop) => sectionsOf(shop)[0] || null;
+
+  function renderShop(shop, section, selected) {
+    document.title = selected ? `${selected.name} · ${shop.name}` : `${shop.name} · Mug & Market`;
+    section = sectionsOf(shop).find((n) => secId(n) === section) || firstSection(shop);
+    const tabsHtml = shop.layout === "menu" ? "" : subtabs(shop, section);
+    let body;
+    if (shop.layout === "menu") {
+      body = `<div class="menu-layout"><div>` + items.filter((i) => i.shop === shop.name).map((it) => `<div class="bracket drink">
+          <a href="${itemHref(shop, it)}"><h3>${esc(it.name)}</h3></a>
+          <p class="contains">Contains:</p><ul>${it.materials.map((m) => `<li>${m.qty} ${esc(m.name)}</li>`).join("")}</ul>
+          <p class="disclaimer">Legal Disclaimer: ${esc(it.description)}</p></div>`).join("") + `</div>`;
+      const x = shop.extra;
+      if (x) body += `<section class="plush"><h2>${esc(x.title)}</h2><p class="lead">${esc(x.lead)}</p>
+          <div class="pics">${x.plushies.map((p) => `<figure><img src="assets/img/${esc(p.image)}" alt="${esc(p.name)} plushie in a Cogsta cup" loading="lazy"><figcaption>${esc(p.name)}${p.note ? "*" : ""}</figcaption></figure>`).join("")}</div>
+          ${x.plushies.filter((p) => p.note).map((p) => `<p class="pnote">* ${esc(p.note)}</p>`).join("")}
+          <p class="foot">${esc(x.footer)}</p></section>`;
+      body += `</div>`;
+    } else {
+      const list = entries(shop, section);
+      let html = "", run = [];
+      const flush = () => { if (run.length) { html += `<div class="list">${run.join("")}</div>`; run = []; } };
+      for (const e of list) {
+        if (e.group) { flush(); html += groupBlock(shop, e); continue; }
+        run.push(`<a class="li" href="${itemHref(shop, e)}" style="--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span><span class="meta" style="display:block">${meta(e)}</span></span></a>`);
+      }
+      flush();
+      body = html || "<p>No items in this shop yet.</p>";
+    }
+    if (wide() && shop.layout !== "menu") {
+      const pane = selected ? itemDetail(shop, selected) : `<div class="pane-empty" style="--shop:${esc(shop.colour)}">
+          ${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : `<img class="logo-only" src="assets/img/${esc(shop.logo)}" alt="">`}
+          <p>Pick an item to see its details and materials.</p></div>`;
+      app.innerHTML = `<div class="panel">${shopHead(shop)}${tabsHtml}<div class="split"><div class="split-list">${body}</div>
+        <aside class="split-pane" aria-label="Item details"><div class="pane-in${selected ? " enter" : ""}">${pane}</div></aside></div>${NB}</div>`;
+      if (selected) for (const a of app.querySelectorAll(`.split-list a[href="${itemHref(shop, selected)}"]`)) a.setAttribute("aria-current", "true");
+      return;
+    }
+    app.innerHTML = `<div class="panel enter">${shopHead(shop)}${tabsHtml}${body}${NB}</div>`;
+  }
+
+  // The item's details, used as its own page on phones and as the right-hand pane on desktop.
+  function itemDetail(shop, it, back) {
+    const section = sectionOf(shop, it);
+    const list = entries(shop, section).flatMap((e) => e.group ? e.members.slice().sort((a, b) => e.group.layout === "damage" ? a.label.localeCompare(b.label) : byRarity(a, b)) : [e]);
+    const i = list.findIndex((x) => x.id === it.id);
+    const prev = list[i - 1], next = list[i + 1];
+    const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
+    const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}">${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : ""}<div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
+    return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
+      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
+      ${says}
+      <div class="desc">${description(it.description)}</div>
+      <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => { const x = matColour(m); return `<div class="m" style="--mc:${x.c}">${esc(x.name)}:</div><div class="q" style="--mc:${x.c}">${m.qty}</div>`; }).join("")}</div></section>
+      <nav class="pager" aria-label="More from ${esc(shop.name)}">
+        ${prev ? `<a href="${itemHref(shop, prev)}" rel="prev"><span>‹ ${esc(prev.name)}</span></a>` : "<span></span>"}
+        ${next ? `<a href="${itemHref(shop, next)}" rel="next"><span>${esc(next.name)} ›</span></a>` : ""}
+      </nav></div>`;
+  }
+
+  function renderItem(shop, it, fromIndex) {
+    document.title = `${it.name} · ${shop.name}`;
+    const section = sectionOf(shop, it);
+    const back = fromIndex ? `<a class="back" href="#index">‹ Index</a>` : sectionsOf(shop).length > 1 ? `<a class="back" href="${tabHref(shop, section)}">‹ ${esc(shop.name)}: ${esc(section)}</a>` : `<a class="back" href="#${esc(shop.id)}">‹ ${esc(shop.name)}</a>`;
+    app.innerHTML = `<div class="panel enter">${itemDetail(shop, it, back)}${NB}</div>`;
+  }
+
+  // ---- Index: A–Z list with search and filters ----
+  const ixState = { q: "", letter: "", f: { type: new Set(), rarity: new Set(), shop: new Set(), attuned: new Set() } };
+  function renderIndex() {
+    document.title = "Index · Mug & Market";
+    const shopLabel = (s) => s.partner ? s.name : s.category.join(" ");
+    const all = items.map((it) => ({ it, shop: shops.find((s) => s.name === it.shop) })).filter((x) => x.shop)
+      .sort((a, b) => a.it.name.localeCompare(b.it.name));
+    const facetValue = {
+      type: (x) => x.it.type || "Other",
+      rarity: (x) => x.it.rarity,
+      shop: (x) => shopLabel(x.shop),
+      attuned: (x) => x.it.attuned ? "Needs attunement" : "No attunement",
+    };
+    const facets = [
+      ["type", "Type", [...new Set(all.map(facetValue.type))].sort()],
+      ["rarity", "Rarity", RARITY_ORDER.filter((r) => all.some((x) => x.it.rarity === r))],
+      ["shop", "Shop", shops.map(shopLabel)],
+      ["attuned", "Attunement", ["Needs attunement", "No attunement"]],
+    ];
+    const chip = (key, v) => {
+      const style = key === "rarity" ? ` style="--rc:${rarityVar(v)}"` : "";
+      return `<button type="button" class="chip${key === "rarity" ? " rar" : ""}" data-k="${key}" data-v="${esc(v)}" aria-pressed="${ixState.f[key].has(v)}"${style}>${esc(v)}</button>`;
+    };
+    app.innerHTML = `<div class="panel enter">
+      ${two(["Item", "Index"])}
+      <div class="ix-layout"><div class="ix-side">
+      <label class="find">Find an item, shop or material
+        <input id="find" type="search" autocomplete="off" placeholder="e.g. Fire, Mithral, Tattoo" value="${esc(ixState.q)}"></label>
+      <details class="filters" id="filters"${wide() || [...Object.values(ixState.f)].some((x) => x.size) ? " open" : ""}>
+        <summary>Filters <span id="fcount"></span></summary>
+        ${facets.map(([k, title, vals]) => `<fieldset><legend>${title}</legend><div class="chips">${vals.map((v) => chip(k, v)).join("")}</div></fieldset>`).join("")}
+        <button type="button" class="clear" id="clear">Clear filters</button>
+      </details></div><div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="letters" id="letters" role="group" aria-label="First letter"></div>
+      <div id="ix"></div></div></div>${NB}</div>`;
+    const box = document.getElementById("ix");
+    const draw = () => {
+      const q = ixState.q.trim().toLowerCase();
+      const base = all.filter((x) => {
+        for (const k of Object.keys(ixState.f)) if (ixState.f[k].size && !ixState.f[k].has(facetValue[k](x))) return false;
+        return !q || [x.it.name, x.shop.name, x.it.rarity, x.it.type, ...x.it.materials.map((m) => m.name)].some((t) => (t || "").toLowerCase().includes(q));
+      });
+      const first = (x) => x.it.name[0].toUpperCase();
+      const available = new Set(base.map(first));
+      if (ixState.letter && !available.has(ixState.letter)) ixState.letter = "";
+      const hits = ixState.letter ? base.filter((x) => first(x) === ixState.letter) : base;
+      let html = "", cur = "";
+      for (const { it, shop } of hits) {
+        const l = it.name[0].toUpperCase();
+        if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
+        html += `<a class="ix" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</span></a>`;
+      }
+      box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
+      document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
+        `<button type="button" data-l="${l}" aria-pressed="${ixState.letter === l}"${available.has(l) ? "" : " disabled"}>${l}</button>`).join("");
+      const n = Object.values(ixState.f).reduce((a, x) => a + x.size, 0) + (ixState.letter ? 1 : 0);
+      document.getElementById("fcount").textContent = n ? `(${n})` : "";
+      document.getElementById("clear").hidden = !n;
+      document.getElementById("count").textContent = `${hits.length} of ${all.length} items`;
+    };
+    document.getElementById("find").addEventListener("input", (e) => { ixState.q = e.target.value; draw(); });
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "clear") {
+        for (const x of Object.values(ixState.f)) x.clear();
+        ixState.letter = "";
+        for (const c of app.querySelectorAll(".chip")) c.setAttribute("aria-pressed", "false");
+      } else {
+        const set = ixState.f[b.dataset.k];
+        set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
+        b.setAttribute("aria-pressed", set.has(b.dataset.v));
+      }
+      draw();
+    });
+    document.getElementById("letters").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      ixState.letter = ixState.letter === b.dataset.l ? "" : b.dataset.l; // tap again to clear
+      draw();
+    });
+    draw();
+  }
+
+  // Show the cog on each picture until it has loaded, then fade it in.
+  function watchImages() {
+    for (const img of app.querySelectorAll("img")) {
+      if (img.complete && img.naturalWidth) continue;
+      img.classList.add("pending");
+      const done = () => { img.classList.remove("pending"); img.classList.add("shown"); };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", () => img.classList.remove("pending"), { once: true });
+    }
+  }
+
+  // Hide the splash once the first screen's pictures are ready (or after 3 seconds at most).
+  function lift() {
+    const splash = document.getElementById("splash");
+    if (!splash) return;
+    const visible = [...app.querySelectorAll("img")].filter((i) => i.getBoundingClientRect().top < innerHeight);
+    const ready = Promise.all(visible.map((i) => i.complete ? null : new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })));
+    Promise.race([ready, new Promise((r) => setTimeout(r, 3000))]).then(() => {
+      splash.classList.add("gone");
+      setTimeout(() => splash.remove(), 500);
+    });
+  }
+
+  // Fetch every shop picture in the background so later pages open without waiting.
+  function preload() {
+    const files = new Set(["cafe-painting.webp", "logo-cogsta-gold.webp"]);
+    for (const s of shops) { files.add(s.logo); if (s.portrait) files.add(s.portrait); for (const p of (s.extra?.plushies || [])) files.add(p.image); }
+    const conn = navigator.connection || {};
+    if (conn.saveData || /2g/.test(conn.effectiveType || "")) return; // don't spend a phone's data saver or a slow link
+    let i = 0;
+    const list = [...files];
+    const next = () => { if (i < list.length) { const im = new Image(); im.onload = im.onerror = next; im.src = "assets/img/" + list[i++]; } };
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => { next(); next(); });
+  }
+
+  // On phones, slide the top bar away while scrolling down and bring it back on the way up.
+  function autoHideBar() {
+    const small = matchMedia("(max-width: 700px)");
+    let lastY = window.scrollY, ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, dy = y - lastY;
+        if (!small.matches || y < 80 || dy < -6) document.body.classList.remove("bar-hidden");
+        else if (dy > 6) document.body.classList.add("bar-hidden");
+        if (Math.abs(dy) > 6) lastY = y;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  function route() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const shop = shops.find((s) => hash === s.id || hash.startsWith(s.id + "--"));
+    const rest = shop && hash.startsWith(shop.id + "--") ? hash.slice(shop.id.length + 2) : "";
+    const section = rest.startsWith("tab-") ? rest.slice(4) : null;
+    const it = rest && !section && items.find((x) => x.shop === shop.name && x.id === rest);
+    if (lastView) scrollMemory[lastView] = window.scrollY;
+    for (const a of tabs.querySelectorAll("a")) {
+      const on = shop ? a.dataset.id === shop.id : a.dataset.id === (hash === "index" ? "index" : "home");
+      if (on) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
+    }
+    let view;
+    cameFromIndex = !!it && (lastView === "index" || (lastView.startsWith("item:") && cameFromIndex));
+    const keepScroll = it && wide() && !cameFromIndex && lastView.startsWith(`shop:${shop.id}:`) || (it && wide() && !cameFromIndex && lastView.startsWith("item:" + shop.id + "--"));
+    if (it && wide() && !cameFromIndex) { const y = window.scrollY; renderShop(shop, secId(sectionOf(shop, it)), it); view = "item:" + hash; if (keepScroll) { lastView = view; window.scrollTo(0, y); watchImages(); return; } }
+    else if (it) { renderItem(shop, it, cameFromIndex); view = "item:" + hash; }
+    else if (shop) { const sec = section || secId(firstSection(shop) || ""); renderShop(shop, sec); view = `shop:${shop.id}:${sec}`; }
+    else if (hash === "index") { renderIndex(); view = "index"; }
+    else { renderHome(); view = "home"; }
+    // Back to a list: return to where you were. Switching subtab: keep the tabs in view.
+    // Anything else starts at the top.
+    const switchedTab = shop && !it && lastView.startsWith(`shop:${shop.id}:`) && lastView !== view;
+    const head = app.querySelector(".shop-head");
+    if (switchedTab && head && scrollMemory[view] == null) {
+      const below = head.getBoundingClientRect().bottom + window.scrollY - 61;
+      window.scrollTo(0, Math.min(scrollMemory[lastView] || 0, below));
+    } else window.scrollTo(0, it ? 0 : scrollMemory[view] || 0);
+    if (!it && !scrollMemory[view] && !switchedTab) app.focus({ preventScroll: true });
+    lastView = view;
+    const active = app.querySelector(".subtabs [aria-current]");
+    if (active) active.parentElement.scrollLeft = active.offsetLeft - (active.parentElement.clientWidth - active.clientWidth) / 2;
+    watchImages();
+  }
+
+  async function start() {
+    try {
+      [shops, items, layout] = await Promise.all(["shops", "items", "layout"].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+    } catch (e) {
+      app.innerHTML = `<div class="panel"><p>The shop list didn't load. Refresh the page to try again.</p></div>`;
+      document.getElementById("splash")?.remove();
+      return;
+    }
+    tabs.innerHTML = `<a href="#home" data-id="home">All shops</a><a href="#index" data-id="index">Index</a>` + shops.map((s) => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.partner ? s.name : s.category.join(" "))}</a>`).join("");
+    window.addEventListener("hashchange", route);
+    route();
+    lift();
+    preload();
+    autoHideBar();
+    wideQuery.addEventListener("change", route);
+  }
+
+  start();
+}

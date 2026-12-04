@@ -1,0 +1,7 @@
+Group,Shop,Layout,Stat label,Attuned,Intro,Quote by,Quote,Disclaimer,Aside title,Aside text,Aside link
+Potions of Resistance,Ink Inc.,damage,,FALSE,"All Potions of Resistance have the following effect:
+**When you drink this potion you gain resistance to** the relevant element’s **damage for 1 hour.**",,,,Need a Vial?,**Vials** available from Ink Inc for only **1 Quartz** apiece. These handcrafted containers can hold up to 4 ounces of liquid - perfect for storing any potion you might need!,Vial
+Barrier Tattoos,Ink Inc.,tiers,Armour Class,TRUE,"Barrier Tattoos function as a replacement for your AC. You have to take your armour off to gain the benefit, but they work perfectly alongside Shields!",Ta Tow,"I don’t know how to use normal armour, so I made this instead!","Barrier Tattoos do not augment the natural defenses of Monks, Barbarians or other warriors with similar traits. Customers should double-check their abilities before purchase.",,,
+Absorption Tattoos,Ink Inc.,damage,,TRUE,"All Absorption Tattoos have the following effects, depending on the element:
+**Damage Resistance:** While the tattoo is on your skin, you have resistance to damage of the same type as the tattoo’s element.
+**Damage Absorption:** When you take damage of the same type as the tattoo’s element, you can use your reaction to gain immunity against that instance of the damage, and you regain a number of hit points equal to half the damage you would have taken. Once this reaction is used, it can’t be used again until the next dawn.",,,,,,

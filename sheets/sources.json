@@ -1,0 +1,28 @@
+{
+ "_note": "Where scripts/build_data.py --fetch downloads each CSV from. The sheet must be viewable by anyone with the link. gid is the number after #gid= in the tab's URL.",
+ "inventory.csv": {
+  "sheet": "1InZZ3CclLxHYDzU63voKMVTmfT095qNs3q-O4SI_p4s",
+  "gid": 1447329161,
+  "tab": "Craftable items"
+ },
+ "store-groups.csv": {
+  "sheet": "1InZZ3CclLxHYDzU63voKMVTmfT095qNs3q-O4SI_p4s",
+  "gid": 797038957,
+  "tab": "Store groups"
+ },
+ "store-sections.csv": {
+  "sheet": "1InZZ3CclLxHYDzU63voKMVTmfT095qNs3q-O4SI_p4s",
+  "gid": 229133201,
+  "tab": "Store sections"
+ },
+ "resources.csv": {
+  "sheet": "1InZZ3CclLxHYDzU63voKMVTmfT095qNs3q-O4SI_p4s",
+  "gid": 200416060,
+  "tab": "Resources"
+ },
+ "other-materials.csv": {
+  "sheet": "1InZZ3CclLxHYDzU63voKMVTmfT095qNs3q-O4SI_p4s",
+  "gid": 312675252,
+  "tab": "Other materials"
+ }
+}
