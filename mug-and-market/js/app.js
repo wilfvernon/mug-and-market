@@ -143,7 +143,7 @@
         ? `<div class="card-pic"><img src="assets/img/${esc(s.portrait)}" alt="" loading="lazy"></div>`
         : `<div class="card-pic logo-only"><img src="assets/img/${esc(s.logo)}" alt="" loading="lazy"></div>`;
       const foot = s.portrait
-        ? `<div class="card-foot"><img src="assets/img/${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy"><div class="cat"><span>${esc(s.category[0])}</span><span>${esc(s.category[1])}</span></div></div>`
+        ? `<div class="card-foot"><img class="card-logo" src="assets/img/${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy"><div class="cat"><span>${esc(s.category[0])}</span><span>${esc(s.category[1])}</span></div></div>`
         : `<div class="card-foot"><div class="cat"><span>${esc(s.name)}</span></div></div>`;
       return `<a class="card" href="#${esc(s.id)}" style="--shop:${esc(s.colour)}" aria-label="${esc(s.name)}: ${n} items">
         <span class="card-count">${n}</span>

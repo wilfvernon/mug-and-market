@@ -86,16 +86,20 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .card-pic.logo-only { align-items: center; justify-content: center; padding: 16px; }
 .card-pic.logo-only::before { display: none; }
 .card-pic.logo-only img { position: static; width: 72%; height: auto; }
-.card-foot { background: #202020; padding: 10px 12px 12px; display: grid; gap: 6px; }
-.card-foot img { height: 56px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
-.card-foot .cat { font: 400 16px/1.15 var(--f-title); }
+/* The shop logo straddles the line between portrait and nameplate, as in the deck.
+   Sizes use the card's own width (cqw) so it scales the same at every column count. */
+.card { container-type: inline-size; }
+.card-foot { position: relative; background: #202020; padding: 10px 12px 12px; display: grid; gap: 6px; }
+.card-foot:has(.card-logo) { padding-top: calc(26cqw + 4px); }
+.card-logo { position: absolute; left: 4cqw; top: 0; width: 66cqw; height: 46cqw; transform: translateY(-44%); object-fit: contain; object-position: left center; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55)); z-index: 1; }
+.card-foot .cat { font: 400 clamp(15px, 9cqw, 22px)/1.12 var(--f-title); text-align: right; }
 .card-foot .cat span { display: block; }
 .card-foot .cat span + span { color: var(--gold); }
 .card-count { position: absolute; top: 8px; right: 8px; font-size: 12px; background: rgba(20, 18, 16, .78); padding: 1px 7px; }
 
 /* Shop header */
 .shop-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
-.shop-head .logo { width: clamp(110px, 30vw, 240px); }
+.shop-head .logo { width: clamp(150px, 46vw, 300px); height: clamp(110px, 32vw, 210px); object-fit: contain; object-position: right center; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
 .shop-head .cat { grid-column: 1 / -1; margin: 0; font: 400 26px/1.1 var(--f-title); }
 .shop-head .cat span + span { color: var(--gold); }
 .shop-head.no-partner .two { grid-column: 1; }
@@ -231,7 +235,7 @@ img.shown { animation: fade .35s ease-out; }
   /* Shop header laid out like the deck: partner left, logo centre, category right */
   .shop-head { grid-template-columns: 1fr auto 1fr; gap: 24px; margin-bottom: 24px; }
   .shop-head .two { font-size: 64px; }
-  .shop-head .logo { width: 260px; grid-column: 2; grid-row: 1; }
+  .shop-head .logo { width: 400px; height: 250px; object-position: center; grid-column: 2; grid-row: 1; margin: -28px 0 -16px; }
   .shop-head .cat { grid-column: 3; grid-row: 1; text-align: right; font-size: 40px; line-height: 1.1; }
   .shop-head .cat span { display: block; }
   .shop-head.no-partner { grid-template-columns: 1fr auto; }
