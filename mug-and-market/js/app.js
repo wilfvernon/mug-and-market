@@ -104,10 +104,6 @@
     return [...singles, ...groupEntries].sort(byRarity);
   }
 
-  const YINYANG = `<svg class="yy-mark" viewBox="-50 -50 100 100" aria-hidden="true"><g transform="rotate(180)">
-    <circle r="47" fill="#fff6e2"/><path d="M0,-47A47,47 0 0 1 0,47A23.5,23.5 0 0 1 0,0A23.5,23.5 0 0 0 0,-47Z" fill="#141210"/>
-    <circle cy="-23.5" r="7" fill="#141210"/><circle cy="23.5" r="7" fill="#fff6e2"/></g>
-    <circle r="47" fill="none" stroke="var(--gold)" stroke-width="3"/></svg>`;
   function groupBlock(shop, b) {
     const g = b.group;
     const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");
@@ -123,11 +119,11 @@
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
-      // A matched pair: first member on a black tile, second on a white one, joined by a yin-yang mark
+      // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
       const half = (it, tone) => `<a class="yy-half ${tone}" href="${itemHref(shop, it)}">
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
-      body = `<div class="yy">${half(dark, "dark")}${YINYANG}${half(light, "light")}</div>`;
+      body = `<div class="yy">${half(dark, "dark")}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
       body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {

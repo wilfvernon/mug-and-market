@@ -24,7 +24,7 @@ PORTRAITS = {
     "partner-ta-tow":            dict(top=0.065, chin=0.42, cx=0.48, nudge=0.12),
     "partner-hugo-the-diviner":  dict(top=0.05, chin=0.54, cx=0.49, nudge=0.05),
     "partner-bolvard-danville":  dict(top=0.10, chin=0.47, cx=0.50, nudge=-0.08),
-    "partner-ozmeros-fulmorath": dict(top=0.055, chin=0.195, cx=0.41, nudge=0.04),
+    "partner-ozmeros-fulmorath": dict(top=0.064, chin=0.191, cx=0.49, nudge=-0.09),  # 2026 full-body art (EM), background removed
     "partner-steven":            dict(top=0.13, chin=0.66, cx=0.50, nudge=0.06),
 }
 
