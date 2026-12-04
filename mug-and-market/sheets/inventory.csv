@@ -646,3 +646,7 @@ Whenever another creature damages you while the weapon is in your possession, yo
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
 Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,,,,
+Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
+15x Fire Flower
+10x Bone
+5x Angelic Mist",FALSE,,"A hearty stew served in a carved wooden bowl. Eating this stew takes 1 minute. For the next 8 hours, you have Advantage on saving throws against extreme cold. When you fail a Strength, Wisdom or Constitution saving throw during that time, you can reroll it and must use the new roll. Once you do, the stew's effects end.",TRUE,Uncommon,Cogsta Coffee,Food,,,,"A Nomadic favourite, perfect for the Ice-Crowned Highlands!"
