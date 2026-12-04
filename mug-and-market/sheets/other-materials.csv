@@ -1,22 +1,22 @@
 Material,Rarity,Note
-Eyes of the Eagle,Uncommon,
-Eyes of Minute Seeing,Uncommon,
-Potion of Flying,Very Rare,
-Potion of Superior Healing,Rare,
+Eyes of the Eagle,Uncommon,Magic item used as an ingredient
+Eyes of Minute Seeing,Uncommon,Magic item used as an ingredient
+Potion of Flying,Very Rare,Magic item used as an ingredient
+Potion of Superior Healing,Rare,Magic item used as an ingredient
 Potion of Healing,Common,
-Amulet,Common,
-Arrow,Common,
-Breastplate,Common,
-Crystal,Common,
-Flail,Common,
-Greatsword,Common,
-Helm,Common,
-Horn,Common,
-Javelin,Common,
-Melodistone,Common,
-Orb,Common,
-Pole,Common,
-Spear,Common,
-Toolbox,Common,
-Viol,Common,
-Gold Piece,Common,
+Amulet,Common,Base item
+Arrow,Common,Base item
+Breastplate,Common,Base item
+Crystal,Common,Base item
+Flail,Common,Base item
+Greatsword,Common,Base item
+Helm,Common,Base item
+Horn,Common,Base item
+Javelin,Common,Base item
+Melodistone,Common,Base item
+Orb,Common,Base item
+Pole,Common,Base item
+Spear,Common,Base item
+Toolbox,Common,Base item
+Viol,Common,Base item
+Gold Piece,Common,Shown in gold on the site

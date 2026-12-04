@@ -1,51 +1,61 @@
-Resource,Quantity,Type of resource,Rarity
-Aberrant Extract,,,Very Rare
-Adamantine,,,Very Rare
-Air Elemental Essence,,,Very Rare
-Amber,,,Common
-Angelic Mist,,,Very Rare
-Animated Greenery,,,Very Rare
-Bestial Venom,,,Very Rare
-Boltwood,,,Rare
-Bone,,,Rare
-Bronze,,,Uncommon
-Claw,,,Rare
-Copper,,,Common
-Dragon Hide,,,Very Rare
-Dragon's Breath,,,Very Rare
-Earth Elemental Essence,,,Very Rare
-Emerald,,,Uncommon
-Fairy Dust,,,Very Rare
-Feather,,,Rare
-Fire Elemental Essence,,,Very Rare
-Fire Flower,,,Rare
-Flax,,,Common
-Fur,,,Rare
-Giant Blood,,,Very Rare
-Gold,,,Rare
-Infernal Vapour,,,Very Rare
-Invisible Essence,,,Very Rare
-Iron,,,Common
-Ivy,,,Common
-Mandrake,,,Uncommon
-Mithral,,,Very Rare
-Moonstone,,,Very Rare
-Nightshade,,,Very Rare
-Oak,,,Common
-Ooze Gel,,,Very Rare
-Pearl,,,Rare
-Quartz,,,Rare
-Ruby,,,Common
-Sapphire,,,Uncommon
-Scale,,,Rare
-Silver,,,Rare
-Starflower,,,Very Rare
-Sunstone,,,Very Rare
-Tin,,,Uncommon
-Undying Energy,,,Very Rare
-Water Elemental Essence,,,Very Rare
-Water Lily,,,Rare
-Willow,,,Uncommon
-Wolfsbane,,,Uncommon
-Money,,,
-Vial,,,
+Resource,Quantity,Type of resource,Rarity,Price,In Stock,
+Aberrant Extract,429,QUARRY,Very Rare,14 Gold +,,
+Adamantine,,MINERAL,Very Rare,14 Gold +,,
+Air Elemental Essence,83,QUARRY,Very Rare,14 Gold +,,
+Amber,,MINERAL,Common,6-8 Gold,,
+Angelic Mist,19,QUARRY,Very Rare,14 Gold +,,
+Animated Greenery,10,QUARRY,Very Rare,14 Gold +,,
+Bestial Venom,63,QUARRY,Very Rare,14 Gold +,,
+Boltwood,,HERB,Rare,10-12 Gold,,
+Bone,87,QUARRY,Rare,10-12 Gold,,
+Bronze,,MINERAL,Uncommon,8-10 Gold,,
+Claw,80,QUARRY,Rare,10-12 Gold,,
+Copper,5,MINERAL,Common,6-8 Gold,,
+Dragon Hide,,QUARRY,Very Rare,14 Gold +,,
+Dragon's Breath,26,HERB,Very Rare,14 Gold +,,
+Earth Elemental Essence,,QUARRY,Very Rare,14 Gold +,,
+Emerald,68,MINERAL,Uncommon,8-10 Gold,,
+Fairy Dust,62,QUARRY,Very Rare,14 Gold +,,
+Feather,,QUARRY,Rare,10-12 Gold,,
+Fire Elemental Essence,,QUARRY,Very Rare,14 Gold +,,
+Fire Flower,,HERB,Rare,10-12 Gold,,
+Flax,,HERB,Common,6-8 Gold,,
+Fur,12,QUARRY,Rare,10-12 Gold,,
+Giant Blood,31,QUARRY,Very Rare,14 Gold +,,
+Gold,16,MINERAL,Rare,10-12 Gold,,
+Infernal Vapour,87,QUARRY,Very Rare,14 Gold +,,
+Invisible Essence,48,QUARRY,Very Rare,14 Gold +,,
+Iron,66,MINERAL,Common,6-8 Gold,,
+Ivy,106,HERB,Common,6-8 Gold,,
+Mandrake,,HERB,Uncommon,8-10 Gold,,
+Mithral,,MINERAL,Very Rare,14 Gold +,,
+Moonstone,36,MINERAL,Very Rare,14 Gold +,,
+Nightshade,39,HERB,Very Rare,14 Gold +,,
+Oak,5,HERB,Common,6-8 Gold,,
+Ooze Gel,30,QUARRY,Very Rare,14 Gold +,,
+Pearl,,MINERAL,Rare,10-12 Gold,,
+Quartz,,MINERAL,Rare,10-12 Gold,,
+Ruby,,MINERAL,Common,6-8 Gold,,
+Sapphire,,MINERAL,Uncommon,8-10 Gold,,
+Scale,60,QUARRY,Rare,10-12 Gold,,
+Silver,22,MINERAL,Rare,10-12 Gold,,
+Starflower,,HERB,Very Rare,14 Gold +,,
+Sunstone,,MINERAL,Very Rare,14 Gold +,,
+Tin,,MINERAL,Uncommon,8-10 Gold,,
+Undying Energy,37,QUARRY,Very Rare,14 Gold +,,
+Water Elemental Essence,4,QUARRY,Very Rare,14 Gold +,,
+Water Lily,20,HERB,Rare,10-12 Gold,,
+Willow,28,HERB,Uncommon,8-10 Gold,,
+Wolfsbane,50,HERB,Uncommon,8-10 Gold,,
+Money,8100,,,,,
+Vial,80,,,,,Crafted by Ta Tow if needed
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,Rarity,Cost,,
+,,,Common,6-8 Gold,,
+,,,Uncommon,8-10 Gold,,
+,,,Rare,10-12 Gold,,
+,,,Very Rare,14 Gold +,,
