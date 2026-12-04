@@ -76,6 +76,31 @@
     const gold = /^gold pieces?$/i.test(m.name);
     return { name: gold ? (m.qty === 1 ? "Gold Piece" : "Gold Pieces") : m.name, c: gold ? "var(--gold-pieces)" : rarityVar(m.rarity) };
   }
+  // ---- crafting links: materials that are themselves store items, and what an item is used to make ----
+  const normName = (s) => s.toLowerCase().replace(/[’`]/g, "'").replace(/,\s*\+/, " +").replace(/\s+/g, " ").trim();
+  let byName = null;
+  function storeItemsNamed(name) {
+    if (!byName) {
+      byName = new Map();
+      for (const it of items) if (shops.some((s) => s.name === it.shop)) byName.set(normName(it.name), it);
+    }
+    const k = normName(name);
+    // "Axe" in Steven's recipes means either axe
+    if (k === "axe") return ["handaxe", "greataxe"].map((n) => byName.get(n)).filter(Boolean);
+    const hit = byName.get(k);
+    return hit ? [hit] : [];
+  }
+  const shopOf = (it) => shops.find((s) => s.name === it.shop);
+  const linkTo = (it) => `<a href="${itemHref(shopOf(it), it)}">${esc(it.name)}</a>`;
+  function usedIn(it) {
+    const out = [];
+    for (const o of items) {
+      if (o === it || !shopOf(o)) continue;
+      const m = o.materials.find((m) => storeItemsNamed(m.name).includes(it));
+      if (m) out.push({ it: o, qty: m.qty });
+    }
+    return out.sort((a, b) => byRarity(a.it, b.it) || a.it.name.localeCompare(b.it.name));
+  }
   const matSpans = (list) => list.map((m) => { const x = matColour(m); return `<span style="color:${x.c}">${esc(x.name)}:</span><span style="color:${x.c}">${m.qty}</span>`; }).join("");
 
   // ---- sections (subtabs) and groups: both come from the sheet ----
@@ -235,7 +260,12 @@
       <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
       ${says}
       <div class="desc">${description(it.description)}</div>
-      <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => { const x = matColour(m); return `<div class="m" style="--mc:${x.c}">${esc(x.name)}:</div><div class="q" style="--mc:${x.c}">${m.qty}</div>`; }).join("")}</div></section>
+      <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => {
+        const x = matColour(m), links = storeItemsNamed(m.name).filter((o) => o !== it);
+        const label = links.length ? links.map(linkTo).join(" or ") : esc(x.name);
+        return `<div class="m" style="--mc:${x.c}">${label}${links.length ? "" : ":"}</div><div class="q" style="--mc:${x.c}">${m.qty}</div>`; }).join("")}</div></section>
+      ${(() => { const u = usedIn(it); return u.length ? `<section class="mats used"><h2>Used to make</h2><div class="rows">${u.map(({ it: o, qty }) =>
+        `<div class="m" style="--mc:${rarityVar(o.rarity)}">${linkTo(o)}${o.shop !== it.shop ? ` <small>${esc(shopOf(o).name)}</small>` : ""}</div><div class="q" style="--mc:${rarityVar(o.rarity)}">${qty}</div>`).join("")}</div></section>` : ""; })()}
       <nav class="pager" aria-label="More from ${esc(shop.name)}">
         ${prev ? `<a href="${itemHref(shop, prev)}" rel="prev"><span>‹ ${esc(prev.name)}</span></a>` : "<span></span>"}
         ${next ? `<a href="${itemHref(shop, next)}" rel="next"><span>${esc(next.name)} ›</span></a>` : ""}
