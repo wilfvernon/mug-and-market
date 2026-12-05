@@ -151,6 +151,13 @@
     const main = String(v || "").replace(new RegExp(`\\s*\\+\\s*(\\d+d\\d+)\\s+(${ELEMENTS.join("|")})\\b`, "gi"), (_, dice, el) => { extra.push({ dice: dice.toLowerCase(), el: el.toLowerCase() }); return ""; }).trim();
     return { main, extra };
   }
+  // Dice stack without a label: "1d10" over "+1", extra elemental dice below in their colour.
+  // Plain numbers (AC) keep the small label above.
+  function statHtml(st, label) {
+    const d = st.main.match(/^(\d+d\d+)\s*(\+\s*\d+)?$/i);
+    if (!d) return `<span class="stat"><small>${esc(label || "")}</small>${esc(st.main)}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)} ${esc(cap(x.el))}</span>`).join("")}</span>`;
+    return `<span class="stat dice" title="${esc(label || "")}">${esc(d[1].toLowerCase())}${d[2] ? `<span class="plus">${esc(d[2].replace(/\s+/g, ""))}</span>` : ""}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)}</span>`).join("")}</span>`;
+  }
   // Sort key: average damage including any extra elemental dice (1d6 +2d6 Fire → 10.5), otherwise the leading number
   function statValue(v) {
     const { main, extra } = splitStat(v);
@@ -178,7 +185,7 @@
       body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
         const st = splitStat(it.groupStat);
         return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
-          <span class="stat"><small>${esc(g.statLabel || "")}</small>${esc(st.main)}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)} ${esc(cap(x.el))}</span>`).join("")}</span></a>`; }).join("")}</div>`;
+          ${statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
