@@ -134,7 +134,7 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Magical Strikes. While the tattoo is on your skin, your unarmed strikes are considered magical for the purpose of overcoming immunity and resistance to nonmagical attacks, and you gain a +1 bonus to attack and damage rolls with unarmed strikes.
 
-Eldritch Maul. As a bonus action, you can empower the tattoo for 1 minute. For the duration, each of your melee attacks with a weapon or an unarmed strike can reach a target up to 15 feet away from you, as inky tendrils launch toward the target. In addition, your melee attacks deal an extra 1d6 force damage on a hit. Once used, this bonus action can’t be used again until the next dawn.",TRUE,Uncommon,Ink Inc.,Tattoos,,,,,Force,#ERROR!
+Eldritch Maul. As a bonus action, you can empower the tattoo for 1 minute. For the duration, each of your melee attacks with a weapon or an unarmed strike can reach a target up to 15 feet away from you, as inky tendrils launch toward the target. In addition, your melee attacks deal an extra 1d6 force damage on a hit. Once used, this bonus action can’t be used again until the next dawn.",TRUE,Uncommon,Ink Inc.,Tattoos,,,,,Force,+1 unarmed strikes · 15 ft reach
 Forgery Kit,FALSE,FALSE,Adventuring kit,David / Ta Tow,"1x Toolbox
 1x Ink",FALSE,,"If you have proficiency with a tool, add your Proficiency Bonus to any ability check you make that uses the tool. If you have proficiency in a skill that’s used with that check, you have Advantage on the check too.",TRUE,Common,Ink Inc.,Supplies,,,,,,Fake documents and seals
 Ghost Step Tattoo,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
@@ -266,7 +266,7 @@ You can take a Magic action to cause the ring to become imperceptible until you 
 If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.",TRUE,Uncommon,Mortal Coil,Rings,,,,,,Thoughts and lies can't be read
 Ring of Protection,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 50x Earth Elemental Essence
-30x Starflower",TRUE,,You gain a +1 bonus to Armor Class and saving throws while wearing this ring.,TRUE,Rare,Mortal Coil,Rings,,,,,,#ERROR!
+30x Starflower",TRUE,,You gain a +1 bonus to Armor Class and saving throws while wearing this ring.,TRUE,Rare,Mortal Coil,Rings,,,,,,+1 AC and saving throws
 Ring of Swimming,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 15x Water Elemental Essence
 15x Water Lily",FALSE,,You have a Swim Speed of 40 feet while wearing this ring.,TRUE,Uncommon,Mortal Coil,Rings,,,,,,40 ft swim speed
@@ -327,7 +327,7 @@ Properties: Heavy, Two-Handed
 When you hit a creature with an attack using this magic weapon, the target takes an extra 2d6 Necrotic damage and must succeed on a DC 15 Constitution saving throw or be unable to regain Hit Points for 1 hour. The target repeats the save at the end of each of its turns, ending the effect on itself on a success.",TRUE,Rare,Bolvard's Anvil,Swords,Swords,,2d6 +2d6 Necrotic,,Necrotic,Stops the target healing
 Ioun Stone of Agility,FALSE,FALSE,Magical Item,Karl / Bolvard,"21 x Quartz
 60x Feather
-50x Air Elemental Essence",TRUE,,"Your Dexterity score increases by 2, to a maximum of 20, whilst this deep red sphere orbits your head. ",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,#ERROR!
+50x Air Elemental Essence",TRUE,,"Your Dexterity score increases by 2, to a maximum of 20, whilst this deep red sphere orbits your head. ",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,+2 Dexterity
 Mace,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x helve
 1 x orb
 3 x iron",FALSE,,"Damage: 1d6 
@@ -410,17 +410,17 @@ While wearing this armor, you gain a +1 bonus to AC, and you can understand and 
 Curse. Once you don this cursed armor, you can’t doff it unless you are targeted by the remove curse spell or similar magic. While wearing the armor, you have disadvantage on attack rolls against demons and on saving throws against their spells and special abilities.
 
 
-Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,#ERROR!
+Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,+1 AC · clawed gauntlets · cursed
 Elven Chain (Shirt),FALSE,FALSE,Armour,William / Hugo,"1 x chain shirt
 25 x fairy dust
 25 x starflower",FALSE,,"AC: 13 + Dex (max 2) +1
 Made of interlocking metal rings, a chain shirt is worn between layers of clothing or leather. This armor offers modest protection to the wearer's upper body and allows the sound of the rings rubbing against one another to be muffled by outer layers.
-You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",TRUE,Rare,Bolvard's Anvil,Armour,Medium Armour,,14,,,#ERROR!
+You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",TRUE,Rare,Bolvard's Anvil,Armour,Medium Armour,,14,,,+1 AC · always proficient
 Mace +1,FALSE,FALSE,Weapon,William / Hugo,"1 x mace
 20 x mithral
 22 x claw",FALSE,,"Damage: 1d6 +1
 Damage type: Bludgeoning
-It's a better mace",TRUE,Uncommon,Bolvard's Anvil,Maces,Maces,,1d6+1,,,#ERROR!
+It's a better mace",TRUE,Uncommon,Bolvard's Anvil,Maces,Maces,,1d6+1,,,+1 to hit and damage
 Mithral Plate,FALSE,FALSE,Armour,William / Hugo,"1 x plate
 40 x mithral",FALSE,,"AC: 18
 Mithral is a light, flexible metal. If the armor normally imposes disadvantage on Dexterity (Stealth) checks or has a Strength requirement, the mithral version of the armor doesn't.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,,18,,,No Strength need · no Stealth penalty
@@ -542,7 +542,7 @@ Spear +1,FALSE,FALSE,Weapon,Harry / Ozmeros,"1x Spear
 27x Air Elemental Essence
 29x Amber",FALSE,,"You have a +1 bonus to attack and damage rolls made with this magic weapon.
 
-Damage: 1d6+1 Piercing | Thrown (20/60), Versatile (1d8) | Mastery: Sap",TRUE,Uncommon,Nimbus Niceties,Weapons,Weapons,,1d6+1,,,#ERROR!
+Damage: 1d6+1 Piercing | Thrown (20/60), Versatile (1d8) | Mastery: Sap",TRUE,Uncommon,Nimbus Niceties,Weapons,Weapons,,1d6+1,,,+1 · thrown or two-handed (1d8)
 Javelin of Lightning,FALSE,FALSE,Weapon,Harry / Ozmeros,"1x Javelin
 17x Boltwood
 23x Air Elemental Essence",FALSE,,"Each time you make an attack roll with this magic weapon and hit, you can have it deal Lightning damage instead of Piercing damage.
@@ -573,7 +573,7 @@ Halberd,FALSE,FALSE,Weapon,Lydia / Steven,"1x Handaxe
 Damage: 1d10 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Common,Slashin' Stevens,Halberds,Halberds,,1d10,,,An axe on a stick
 Axe +1,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 29x Sapphire
-29x Claw",FALSE,Available as a Handaxe or Greataxe,You have a +1 bonus to attack and damage rolls made with this magic weapon.,TRUE,Uncommon,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,#ERROR!
+29x Claw",FALSE,Available as a Handaxe or Greataxe,You have a +1 bonus to attack and damage rolls made with this magic weapon.,TRUE,Uncommon,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,+1 to hit and damage
 Adamantine Axe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 30x Adamantine",FALSE,Available as a Handaxe or Greataxe,"This weapon is made of adamantine, one of the hardest substances in existence. Whenever this weapon hits an object, the hit is a Critical Hit.",TRUE,Uncommon,Slashin' Stevens,Axes,Axes,,1d6/1d12,,,Every hit on an object is a crit
 Axe of Warning,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
@@ -594,7 +594,7 @@ Curse. This weapon is cursed, and becoming attuned to it extends the curse to yo
 
 Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
 
-While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,#ERROR!
+While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,+1 · more HP · cursed
 Timewarped Axe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 30x Aberrant Extract
 20x Undying Energy
@@ -606,7 +606,7 @@ Halberd +1,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 28x Bone
 28x Sapphire",FALSE,,"You have a +1 bonus to attack and damage rolls made with this magic weapon.
 
-Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,#ERROR!
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Uncommon,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,+1 to hit and damage
 Adamantine Halberd,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 30x Adamantine",FALSE,,"This weapon is made of adamantine, one of the hardest substances in existence. Whenever this weapon hits an object, the hit is a Critical Hit.
 
@@ -645,7 +645,7 @@ Whenever another creature damages you while the weapon is in your possession, yo
 
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
-Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,#ERROR!
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,+1 · more HP · cursed
 Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
 15x Fire Flower
 10x Bone
