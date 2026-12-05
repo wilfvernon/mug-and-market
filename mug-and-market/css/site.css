@@ -110,6 +110,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .li:hover { border-color: var(--gold-dark); }
 .li .n { font: 400 20px/1.2 var(--f-title); color: var(--rc); }
 .li .meta { margin-top: 2px; }
+/* Row sub-lines, shared by shop lists, stat rows and the Index */
+.li .att, .ix .att { display: block; margin-top: 2px; font: 400 15px/1.2 var(--f-label); color: var(--cream); }
+.li .perk, .ix .perk { display: block; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.item-head .lede { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
 .li::after { content: "›"; font: 400 28px/1 var(--f-title); color: var(--gold); }
 .meta { font: var(--t-label)/1.35 var(--f-label); color: var(--cream); }
 .meta .rar { color: var(--rc); }
@@ -125,6 +129,16 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .tile .tm { padding: 8px 10px; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-content: center; font-size: 14px; font-weight: 700; line-height: 1.45; }
 .tile .tm span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
 .tile:hover { border-color: var(--gold-dark); }
+/* Stat rows: a list row with the group's stat (e.g. Armour Class) in a small badge on the right */
+.stat-row { grid-template-columns: 1fr auto auto; padding-top: 8px; padding-bottom: 8px; }
+.stat-row .stat { min-width: 40px; text-align: right; font: 400 22px/1 var(--f-title); color: var(--cream); white-space: nowrap; }
+.stat-row .stat .plus { display: block; margin-top: 3px; font: 700 12px/1 var(--f-body); }
+.stat-row .stat.dice { font-size: 21px; }
+.stat-row .stat.dice .plus { margin-top: 2px; font: inherit; }
+.stat-row .stat small { display: block; margin-bottom: 3px; font: 600 10px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.group-note { margin: 2px 0 10px; padding-left: 10px; border-left: 2px solid var(--gold-dark); font-size: 14px; line-height: 1.45; color: var(--muted); }
+.group-note p { margin: 0; }
+.group-note b, .group-note strong { color: var(--cream); font-weight: 600; }
 /* Yin-yang pair: a black tile and a white tile side by side */
 .yy { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #4a4540; }
 .yy-half { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 120px; text-decoration: none; }
@@ -220,6 +234,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .ix .n { font: 400 19px/1.25 var(--f-title); color: var(--rc); }
 .ix .shop { font-size: 13px; color: var(--muted); text-align: right; }
 .ix .meta { grid-column: 1 / -1; font-size: 15px; }
+.ix .sub { grid-column: 1 / -1; }
+.ix .sub:empty { display: none; }
 .empty { color: var(--muted); padding: 16px 0; }
 
 /* Image loading: a spinning Cogsta cog until each picture arrives, then a short fade */
@@ -317,6 +333,8 @@ img.shown { animation: fade .35s ease-out; }
   .ix-side .filters summary::after { display: none; }
   .ix { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto; align-items: center; padding: 10px 6px; }
   .ix .meta { grid-column: 2; grid-row: 1; }
+  .ix .sub { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; }
+  .ix .sub .att, .ix .sub .perk { margin-top: 0; }
   .ix .shop { grid-column: 3; font-size: 14px; }
 
   /* Drinks page: menu and plushies side by side */

@@ -30,6 +30,8 @@
   const byRarity = (a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) || a.name.localeCompare(b.name);
   const two = (pair, tag = "h1", cls = "two") => `<${tag} class="${cls}"><span>${esc(pair[0])}</span>${pair[1] ? `<span>${esc(pair[1])}</span>` : ""}</${tag}>`;
   const meta = (it) => `<span class="rar">${esc(it.rarity)}</span>${it.attuned ? " · (Attuned)" : ""}`;
+  // Second and third lines of a list row: "(Attuned)" then the short perk. Rarity is carried by the name's colour.
+  const rowSub = (it, hideAtt) => `${it.attuned && !hideAtt ? `<span class="att">(Attuned)</span>` : ""}${it.perk ? `<span class="perk">${esc(it.perk)}</span>` : ""}`;
   const itemHref = (shop, it) => `#${shop.id}--${it.id}`;
 
   // ---- description formatting ----
@@ -139,9 +141,33 @@
       blocks.get(g).push({ ...it, label: it.groupLabel || it.name });
     }
     const groupEntries = [...blocks].map(([group, members]) => ({ group, members, rarity: members.slice().sort(byRarity)[0].rarity, name: group.title }));
-    return [...singles, ...groupEntries].sort(byRarity);
+    // Rarity order, but two groups that tie keep the order of the "Store groups" tab
+    const gi = (e) => e.group ? layout.groups.indexOf(e.group) : -1;
+    return [...singles, ...groupEntries].sort((a, b) =>
+      (a.group && b.group && RARITY_ORDER.indexOf(a.rarity) === RARITY_ORDER.indexOf(b.rarity)) ? gi(a) - gi(b) : byRarity(a, b));
   }
 
+  // Stat values: "18", "14 + Dex", "1d6+1", "2d6 +2d6 Fire". Extra elemental dice are split off and coloured.
+  function splitStat(v) {
+    const extra = [];
+    const main = String(v || "").replace(new RegExp(`\\s*\\+\\s*(\\d+d\\d+)\\s+(${ELEMENTS.join("|")})\\b`, "gi"), (_, dice, el) => { extra.push({ dice: dice.toLowerCase(), el: el.toLowerCase() }); return ""; }).trim();
+    return { main, extra };
+  }
+  // Dice stack without a label: "1d10" over "+1", extra elemental dice below in their colour.
+  // Plain numbers (AC) keep the small label above.
+  function statHtml(st, label) {
+    const d = st.main.match(/^(\d+d\d+(?:\s*\/\s*\d+d\d+)?)\s*(\+\s*\d+)?$/i); // "1d6/1d12" for Handaxe-or-Greataxe
+    if (!d) return `<span class="stat"><small>${esc(label || "")}</small>${esc(st.main)}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)} ${esc(cap(x.el))}</span>`).join("")}</span>`;
+    return `<span class="stat dice" title="${esc(label || "")}">${esc(d[1].toLowerCase().replace(/\s+/g, ""))}${d[2] ? `<span class="plus">${esc(d[2].replace(/\s+/g, ""))}</span>` : ""}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)}</span>`).join("")}</span>`;
+  }
+  // Sort key: average damage including any extra elemental dice (1d6 +2d6 Fire → 10.5), otherwise the leading number
+  function statValue(v) {
+    const { main, extra } = splitStat(v);
+    const avg = (dice) => { const d = dice.match(/(\d+)d(\d+)\s*(?:\+\s*(\d+))?/i); return d ? d[1] * (+d[2] + 1) / 2 + (+d[3] || 0) : null; };
+    const base = avg(main);
+    if (base === null) return parseFloat(main) || 0;
+    return base + extra.reduce((t, x) => t + avg(x.dice), 0);
+  }
   function groupBlock(shop, b) {
     const g = b.group;
     const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");
@@ -156,6 +182,13 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
+    } else if (g.layout === "stat") {
+      const same = new Set(b.members.map((m) => m.groupStat)).size === 1; // e.g. every shield is +2: say it once in the note instead
+      // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
+      body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
+        const st = splitStat(it.groupStat);
+        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${rowSub(it, g.attuned)}</span>
+          ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
@@ -163,7 +196,7 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       body = `<div class="yy">${half(dark, "dark")}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
-      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
+      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span>${rowSub(it, g.attuned)}</span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
       body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}">
           <span class="n">${esc(it.label)}</span>
@@ -172,8 +205,8 @@
     }
     const aside = g.aside ? `<div class="bracket"><h3>${esc(g.aside.title)}</h3><p>${rich(g.aside.text)}</p>${g.aside.link ? `<p><a href="#${shop.id}--${esc(g.aside.link)}">See the ${esc(g.aside.title.replace(/^Need an? |\?$/g, ""))}</a></p>` : ""}</div>` : "";
     return `<section class="group" id="${esc(shop.id)}-${esc(g.id)}">
-      <h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>
-      <div class="bracket">${intro}${quote}${disc}</div>
+      ${b.members.every((m) => sectionOf(shop, m) === g.title) ? "" : `<h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>`}
+      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : `<div class="bracket">${intro}${quote}${disc}</div>`}
       ${body}${aside}</section>`;
   }
 
@@ -244,7 +277,7 @@
       const flush = () => { if (run.length) { html += `<div class="list">${run.join("")}</div>`; run = []; } };
       for (const e of list) {
         if (e.group) { flush(); html += groupBlock(shop, e); continue; }
-        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span><span class="meta" style="display:block">${meta(e)}</span></span></a>`);
+        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span>${rowSub(e)}</span></a>`);
       }
       flush();
       body = html || "<p>No items in this shop yet.</p>";
@@ -270,7 +303,7 @@
     const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
     const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}">${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : ""}<div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
     return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
-      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
+      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.perk ? `<p class="lede">${esc(it.perk)}</p>` : ""}${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
       ${says}
       <div class="desc">${description(it.description)}</div>
       <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => {
@@ -345,7 +378,7 @@
       for (const { it, shop } of hits) {
         const l = it.name[0].toUpperCase();
         if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
-        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</span></a>`;
+        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span></a>`;
       }
       box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
       document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>

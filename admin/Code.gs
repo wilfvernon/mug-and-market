@@ -25,7 +25,7 @@ const FIELDS = {
   crafter: 'Who can Craft it', ingredients: 'Ingredients', attuned: 'Attunement',
   note: 'Pre-Requisite', description: 'Description', inStore: 'In store page',
   rarity: 'Rarity', shop: 'Shop', section: 'Section', group: 'Group',
-  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote', element: 'Element'
+  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote', element: 'Element', perk: 'Perk'
 };
 const BOOLEAN_FIELDS = ['craftable', 'inStock', 'attuned', 'inStore'];
 
