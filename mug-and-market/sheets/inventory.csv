@@ -178,7 +178,7 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Necrotic Resistance. You have resistance to necrotic damage.
 
-Life Ward. When you would be reduced to 0 hit points, you drop to 1 hit point instead. Once used, this property can’t be used again until the next dawn.",TRUE,Very Rare,Ink Inc.,Tattoos,,,,,Necrotic,"One last stand against death, daily",FALSE,FALSE
+Life Ward. When you would be reduced to 0 hit points, you drop to 1 hit point instead. Once used, this property can’t be used again until the next dawn.",TRUE,Very Rare,Ink Inc.,Tattoos,,,,,Necrotic,Cheats death once a day,FALSE,FALSE
 Masquerade Tattoo,FALSE,FALSE,Magical Item,David / Ta Tow,"1 x Ink
 1 x Nightshade
 2 x Fairy Dust
@@ -190,7 +190,7 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Fluid Ink. As a bonus action, you can shape the tattoo into any color or pattern and move it to any area of your skin. Whatever form it takes, it is always obviously a tattoo. It can range in size from no smaller than a copper piece to an intricate work of art that covers all your skin.
 
-Disguise Self. As an action, you can use the tattoo to cast the disguise self spell (DC 13 to discern the disguise). Once the spell is cast from the tattoo, it can’t be cast from the tattoo again until the next dawn.",TRUE,Common,Ink Inc.,Tattoos,,,,,,"Any design, anywhere, any time",FALSE,FALSE
+Disguise Self. As an action, you can use the tattoo to cast the disguise self spell (DC 13 to discern the disguise). Once the spell is cast from the tattoo, it can’t be cast from the tattoo again until the next dawn.",TRUE,Common,Ink Inc.,Tattoos,,,,,,Reshape it whenever you like,FALSE,FALSE
 Potion of Acid Resistance,FALSE,FALSE,Potion,David / Ta Tow,"1x Vial
 25x Mandrake
 30x Ooze Gel",FALSE,,"When you drink this potion, you gain resistance to Acid damage for 1 hour.",TRUE,Uncommon,Ink Inc.,Potions,Potions of Resistance,Acid,,,Acid,,FALSE,FALSE
@@ -238,10 +238,10 @@ Devil's Due,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Viol
 20x Nightshade
 10x Boltwood",TRUE,,"While playing this viol, you can cast Hold Person once without expending a spell slot. While a creature is Paralyzed by this casting of the spell, it takes 2d6 Necrotic damage at the start of each of its turns as music crescendos around it.
 
-You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,"Hold Person, with a painful encore",FALSE,FALSE
+You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,Hold Person with a painful encore,FALSE,FALSE
 Ear Horn of Hearing,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Horn
 2x Air Elemental Essence",FALSE,,"While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.",TRUE,Common,Nimbus Niceties,Wearables,,,,,,"Pardon? Ah, much better",FALSE,FALSE
-Ring,FALSE,FALSE,Component,Harry / Ozmeros,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,"Your mark, in gold",FALSE,FALSE
+Ring,FALSE,FALSE,Component,Harry / Ozmeros,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,A gold band for sealing letters,FALSE,FALSE
 Ring of Animal Influence,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 18x Fur
 18x Feather
@@ -249,7 +249,7 @@ Ring of Animal Influence,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 18x Claw",FALSE,,"This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. While wearing the ring, you can expend 1 charge to cast one of the following spells (save DC 13) from it: 
 Animal Friendship 
 Fear (affects Beasts only) 
-Speak with Animals",TRUE,Rare,Mortal Coil,Rings,,,,,,"Friend, foe or conversation, for beasts",FALSE,FALSE
+Speak with Animals",TRUE,Rare,Mortal Coil,Rings,,,,,,"Charm, frighten or chat with animals",FALSE,FALSE
 Ring of Evasion,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 20x Feather
 20x Invisible Essence
@@ -266,7 +266,7 @@ You can take a Magic action to cause the ring to become imperceptible until you 
 If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.",TRUE,Uncommon,Mortal Coil,Rings,,,,,,No one reads your mind,FALSE,FALSE
 Ring of Protection,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 50x Earth Elemental Essence
-30x Starflower",TRUE,,You gain a +1 bonus to Armor Class and saving throws while wearing this ring.,TRUE,Rare,Mortal Coil,Rings,,,,,,"+1 to AC and saves, always welcome",FALSE,FALSE
+30x Starflower",TRUE,,You gain a +1 bonus to Armor Class and saving throws while wearing this ring.,TRUE,Rare,Mortal Coil,Rings,,,,,,+1 to AC and saving throws,FALSE,FALSE
 Ring of Swimming,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 15x Water Elemental Essence
 15x Water Lily",FALSE,,You have a Swim Speed of 40 feet while wearing this ring.,TRUE,Uncommon,Mortal Coil,Rings,,,,,,Cheaper than swimming lessons,FALSE,FALSE
@@ -294,7 +294,7 @@ You can speak another command word as an action to make the illuminated globe ri
 "Elemental Essence Shard, Air",FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Crystal
 55x Air Elemental Essence ",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, you can immediately fly up to 60 feet without provoking opportunity attacks.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,,Metamagic with a tailwind,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, you can immediately fly up to 60 feet without provoking opportunity attacks.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,,Flies you up when you use Metamagic,FALSE,FALSE
 Flame Tongue Greatsword,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x great sword
 33 x fire elemental
 33 x fire flower",TRUE,,"Damage: 2d6 (+2d6 Fire)
@@ -317,7 +317,7 @@ When you hit with an attack using this magic sword, the target takes an extra 1d
 
 In freezing temperatures, the blade sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
 
-When you draw this weapon, you can extinguish all non-magical flames within 30 feet of you. This property can be used no more than once per hour.",TRUE,Very Rare,Bolvard's Anvil,Swords,Swords,,2d6 +1d6 Cold,,Cold,"Cold bite, fireproof wielder",FALSE,FALSE
+When you draw this weapon, you can extinguish all non-magical flames within 30 feet of you. This property can be used no more than once per hour.",TRUE,Very Rare,Bolvard's Anvil,Swords,Swords,,2d6 +1d6 Cold,,Cold,Freezing cold and fireproof,FALSE,FALSE
 Greatsword of Wounding,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x great sword
 22 x undying energy
 22 x bestial venom
@@ -327,7 +327,7 @@ Properties: Heavy, Two-Handed
 When you hit a creature with an attack using this magic weapon, the target takes an extra 2d6 Necrotic damage and must succeed on a DC 15 Constitution saving throw or be unable to regain Hit Points for 1 hour. The target repeats the save at the end of each of its turns, ending the effect on itself on a success.",TRUE,Rare,Bolvard's Anvil,Swords,Swords,,2d6 +2d6 Necrotic,,Necrotic,Wounds that refuse to heal,FALSE,FALSE
 Ioun Stone of Agility,FALSE,FALSE,Magical Item,Karl / Bolvard,"21 x Quartz
 60x Feather
-50x Air Elemental Essence",TRUE,,"Your Dexterity score increases by 2, to a maximum of 20, whilst this deep red sphere orbits your head. ",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,"+2 Dex, in orbit",FALSE,FALSE
+50x Air Elemental Essence",TRUE,,"Your Dexterity score increases by 2, to a maximum of 20, whilst this deep red sphere orbits your head. ",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,A circling stone for quicker hands,FALSE,FALSE
 Mace,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x helve
 1 x orb
 3 x iron",FALSE,,"Damage: 1d6 
@@ -402,7 +402,7 @@ Blood Pact Ring,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 - You have Advantage on saving throws to avoid or end the Charmed condition.
 - When a creature you can see hits your bonded partner with an attack, you can use your Reaction to take the damage from the attack instead of your bonded partner.
 
-You can’t be bonded to more than one creature at a time.",TRUE,Rare,Mortal Coil,Rings,,,,,,Half of a bonded pair,FALSE,FALSE
+You can’t be bonded to more than one creature at a time.",TRUE,Rare,Mortal Coil,Rings,,,,,,Shared thoughts for two bonded partners,FALSE,FALSE
 Demon Armour (Plate),FALSE,FALSE,Armour,William / Hugo,"1 x plate
 66 x infernal vapour",TRUE,,"AC: 18 (+1)
 While wearing this armor, you gain a +1 bonus to AC, and you can understand and speak Abyssal. In addition, the armor’s clawed gauntlets turn unarmed strikes with your hands into magic weapons that deal slashing damage, with a +1 bonus to attack rolls and damage rolls and a damage die of 1d8.
@@ -410,7 +410,7 @@ While wearing this armor, you gain a +1 bonus to AC, and you can understand and 
 Curse. Once you don this cursed armor, you can’t doff it unless you are targeted by the remove curse spell or similar magic. While wearing the armor, you have disadvantage on attack rolls against demons and on saving throws against their spells and special abilities.
 
 
-Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,"Claws included, curse included",FALSE,FALSE
+Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,Comes with claws and a curse,FALSE,FALSE
 Elven Chain (Shirt),FALSE,FALSE,Armour,William / Hugo,"1 x chain shirt
 25 x fairy dust
 25 x starflower",FALSE,,"AC: 13 + Dex (max 2) +1
@@ -511,7 +511,7 @@ When a creature you can see within 30 feet of you is targeted by an attack roll,
 
 The shield orbits the target, granting them a +2 bonus to AC, until the start of your next turn. While the shield is not in your possession, you do not gain its AC bonus.
 
-AC: 2 | Category: Shield",TRUE,Rare,Bolvard's Anvil,Shields,Shields,,+2,,,"Blocks for a friend, through time",FALSE,FALSE
+AC: 2 | Category: Shield",TRUE,Rare,Bolvard's Anvil,Shields,Shields,,+2,,,Jumps through time to guard a friend,FALSE,FALSE
 Shield of Spell Stealing,FALSE,FALSE,Armour,Karl / Bolvard,"1x Shield
 33x Invisible Essence
 33x Angelic Mist
@@ -521,7 +521,7 @@ While holding this Shield, you can use it to cast Counterspell (save DC 15) as a
 
 If the Counterspell successfully negates a spell of 3rd level or lower, that spell is absorbed into the Shield for 1 minute. While holding the Shield, you can use it to cast the stored spell (save DC 15 or +7 to hit, as applicable). Once the spell is cast or after 1 minute passes, the stored spell dissipates. This property can’t be used again until the next dawn.
 
-AC: 2 | Category: Shield",TRUE,Very Rare,Bolvard's Anvil,Shields,Shields,,+2,,,"Counterspell, then keep the spell",FALSE,FALSE
+AC: 2 | Category: Shield",TRUE,Very Rare,Bolvard's Anvil,Shields,Shields,,+2,,,Counter a spell and keep it,FALSE,FALSE
 Shield of the Concord,FALSE,FALSE,Armour,Karl / Bolvard,"1x Shield
 30x Infernal Vapour
 30x Sunstone
@@ -537,7 +537,7 @@ Bloodcoin,FALSE,FALSE,Magical Item,Harry / Ozmeros,"500x Gold Piece
 13x Undying Energy",FALSE,,"While holding a Bloodcoin, you can use a Bonus Action to sacrifice up to half of your remaining Hit Points. Choose one creature within 150 feet that is not Unconscious and is also holding a Bloodcoin. That creature regains Hit Points equal to half the damage you take from this feature.",TRUE,Uncommon,Nimbus Niceties,Trinkets,,,,I got bit so you don’t have to!,,Pay a partner in Hit Points,FALSE,FALSE
 Wind Fan,FALSE,FALSE,Magical Item,Harry / Ozmeros,"7x Bone
 7x Animated Greenery
-33x Air Elemental Essence",FALSE,,"While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.",TRUE,Uncommon,Nimbus Niceties,Trinkets,,,,,,"A gust of wind, until it tears",FALSE,FALSE
+33x Air Elemental Essence",FALSE,,"While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.",TRUE,Uncommon,Nimbus Niceties,Trinkets,,,,,,Gust of Wind until it tears,FALSE,FALSE
 Spear +1,FALSE,FALSE,Weapon,Harry / Ozmeros,"1x Spear
 27x Air Elemental Essence
 29x Amber",FALSE,,"You have a +1 bonus to attack and damage rolls made with this magic weapon.
@@ -562,7 +562,7 @@ Helve,FALSE,FALSE,Component,Lydia / Steven,"2x Oak
 Greataxe,FALSE,FALSE,Weapon,Lydia / Steven,"2x Helve
 10x Iron",FALSE,,"A heavy two-handed axe.
 
-Damage: 1d12 Slashing | Heavy, Two-Handed | Mastery: Cleave",TRUE,Common,Slashin' Stevens,Axes,Axes,,1d12,,,"Big, heavy, two-handed",FALSE,FALSE
+Damage: 1d12 Slashing | Heavy, Two-Handed | Mastery: Cleave",TRUE,Common,Slashin' Stevens,Axes,Axes,,1d12,,,A big two-handed axe,FALSE,FALSE
 Handaxe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Helve
 3x Bronze",FALSE,,"A light axe for throwing.
 
@@ -594,7 +594,7 @@ Curse. This weapon is cursed, and becoming attuned to it extends the curse to yo
 
 Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
 
-While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,"More HP, less self-control",FALSE,FALSE
+While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,More HP and less self-control,FALSE,FALSE
 Timewarped Axe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 30x Aberrant Extract
 20x Undying Energy
@@ -622,7 +622,7 @@ Damage: 1d10 Slashing + 1d8 Lightning | Heavy, Reach, Two-Handed | Mastery: Clea
 Expresso (Potion of Speed),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 40x Undying Energy
 30x Aberrant Extract
-30x Animated Greenery",FALSE,,"Expressos will grant the customer the effect of the Haste spell for one minute after consumption. Do not consume in abundance. Side effects may include post-mania lethargy, delusions of grandeur, and a desire to purchase more Expressos.",TRUE,Very Rare,Cogsta Coffee,Drinks,,,,,,"Haste, by the cup",FALSE,FALSE
+30x Animated Greenery",FALSE,,"Expressos will grant the customer the effect of the Haste spell for one minute after consumption. Do not consume in abundance. Side effects may include post-mania lethargy, delusions of grandeur, and a desire to purchase more Expressos.",TRUE,Very Rare,Cogsta Coffee,Drinks,,,,,,Haste in a cup,FALSE,FALSE
 Ventissimo (Potion of Growth),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 30x Giant Blood
 5x Ruby",FALSE,,"Ventissimos will greatly increase the customer’s size for a duration anywhere between 1 and 4 hours, as if under the Enlarge effect of the Enlarge/Reduce spell. We do not advise Mechaliths or Goliaths who are enlarged to consume a Ventissimo if they do not wish to become Huge.",TRUE,Uncommon,Cogsta Coffee,Drinks,,,,,,"Our biggest size, literally",FALSE,FALSE
@@ -645,7 +645,7 @@ Whenever another creature damages you while the weapon is in your possession, yo
 
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
-Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,"More HP, less self-control",FALSE,FALSE
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,More HP and less self-control,FALSE,FALSE
 Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
 15x Fire Flower
 10x Bone
