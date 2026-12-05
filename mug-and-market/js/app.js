@@ -166,6 +166,9 @@
   // Dice stack without a label: "1d10" over "+1", extra elemental dice below in their colour.
   // Plain numbers (AC) keep the small label above.
   function statHtml(st, label) {
+    // Armour that adds Dex: "14+ Dex Modifier (Max 2)", "15+Dex (max 2)", "13 + Dex" all read as 14 / +Dex / max 2
+    const dex = st.main.match(/^(\d+)\s*\+\s*dex(?:terity)?(?:\s*mod(?:ifier)?)?\s*(?:\(\s*max\.?\s*\+?\s*(\d+)\s*\))?$/i);
+    if (dex) return `<span class="stat ac-dex"><small>${esc(label || "")}</small>${esc(dex[1])}<span class="plus">+Dex</span>${dex[2] ? `<span class="dex-max">max ${esc(dex[2])}</span>` : ""}</span>`;
     const d = st.main.match(/^(\d+d\d+(?:\s*\/\s*\d+d\d+)?)\s*(\+\s*\d+)?$/i); // "1d6/1d12" for Handaxe-or-Greataxe
     if (!d) return `<span class="stat"><small>${esc(label || "")}</small>${esc(st.main)}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)} ${esc(cap(x.el))}</span>`).join("")}</span>`;
     return `<span class="stat dice" title="${esc(label || "")}">${esc(d[1].toLowerCase().replace(/\s+/g, ""))}${d[2] ? `<span class="plus">${esc(d[2].replace(/\s+/g, ""))}</span>` : ""}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)}</span>`).join("")}</span>`;
