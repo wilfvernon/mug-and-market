@@ -139,7 +139,10 @@
       blocks.get(g).push({ ...it, label: it.groupLabel || it.name });
     }
     const groupEntries = [...blocks].map(([group, members]) => ({ group, members, rarity: members.slice().sort(byRarity)[0].rarity, name: group.title }));
-    return [...singles, ...groupEntries].sort(byRarity);
+    // Rarity order, but two groups that tie keep the order of the "Store groups" tab
+    const gi = (e) => e.group ? layout.groups.indexOf(e.group) : -1;
+    return [...singles, ...groupEntries].sort((a, b) =>
+      (a.group && b.group && RARITY_ORDER.indexOf(a.rarity) === RARITY_ORDER.indexOf(b.rarity)) ? gi(a) - gi(b) : byRarity(a, b));
   }
 
   function groupBlock(shop, b) {
@@ -156,6 +159,11 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
+    } else if (g.layout === "stat") {
+      // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
+      body = `<div class="list">${b.members.slice().sort((a, c) => (parseInt(a.groupStat) || 0) - (parseInt(c.groupStat) || 0) || byRarity(a, c)).map((it) =>
+        `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
+          <span class="stat"><small>${esc(g.statLabel || "")}</small>${esc(it.groupStat || "")}</span></a>`).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
@@ -173,7 +181,7 @@
     const aside = g.aside ? `<div class="bracket"><h3>${esc(g.aside.title)}</h3><p>${rich(g.aside.text)}</p>${g.aside.link ? `<p><a href="#${shop.id}--${esc(g.aside.link)}">See the ${esc(g.aside.title.replace(/^Need an? |\?$/g, ""))}</a></p>` : ""}</div>` : "";
     return `<section class="group" id="${esc(shop.id)}-${esc(g.id)}">
       <h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>
-      <div class="bracket">${intro}${quote}${disc}</div>
+      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : `<div class="bracket">${intro}${quote}${disc}</div>`}
       ${body}${aside}</section>`;
   }
 
