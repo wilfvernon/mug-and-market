@@ -171,6 +171,25 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .feat .att { display: block; margin-top: 3px; font: 400 15px/1.2 var(--f-label); }
 .feat .perk { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .feat:hover .n { text-decoration: underline; text-underline-offset: 3px; }
+/* Quad: four tiles in a 2×2, each in its element's or alignment's colours, meeting at a gold diamond */
+.quad { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--gold-dark); border: 1px solid var(--gold-dark); }
+.quad:not(.full) { background: none; border: 0; gap: 8px; }
+.quad-tile { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 140px; text-decoration: none; background: var(--qb); color: var(--qt); }
+.quad-tile .glyph { width: 26px; height: 26px; opacity: .85; }
+.quad-tile .dt { font: 400 24px/1.1 var(--f-title); }
+.quad-tile .tm { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.quad-tile .tm span { color: inherit !important; }
+.quad-tile .tm span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+.quad-tile:hover { filter: brightness(1.08); }
+.quad-gem { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 3px #141210, 0 0 12px rgba(225, 176, 92, .6); pointer-events: none; }
+.q-air { --qb: #dfe9ea; --qt: #24323a; }
+.q-fire { --qb: #eb6b34; --qt: #fff6e2; }
+.q-water { --qb: #2f6f9f; --qt: #fff6e2; }
+.q-earth { --qb: #6e5a3a; --qt: #fff6e2; }
+.q-lawful { --qb: #d9cfae; --qt: #2a2620; }
+.q-chaotic { --qb: #6b2f7e; --qt: #fff6e2; }
+.q-good { --qb: #f1e2a0; --qt: #3a2f12; }
+.q-evil { --qb: #2b1820; --qt: #e9c9c9; }
 /* Yin-yang pair: a black tile and a white tile side by side */
 .yy { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #4a4540; }
 .yy-half { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 120px; text-decoration: none; }
