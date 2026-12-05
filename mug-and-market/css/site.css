@@ -147,7 +147,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .showcase { position: relative; margin: 4px 0 26px; border: 2px solid var(--gold-dark); background: #141210; }
 .showcase .art-link .art { display: block; border: 0; aspect-ratio: 3 / 2; }
 .showcase .art-link span { top: 10px; right: 10px; bottom: auto; }
-.feat-wrap { position: relative; margin-top: -34%; padding: 0 0 12px; background: linear-gradient(to bottom, rgba(20, 18, 16, 0), rgba(20, 18, 16, .78) 30%, #141210 70%); }
+/* The band under the painting: the same painting, blurred and dimmed, so it reads as part of the picture */
+.feat-wrap { position: relative; overflow: hidden; padding: 12px 0 12px; border-top: 1px solid var(--gold-dark); }
+.feat-wrap::before { content: ""; position: absolute; inset: -30px; background: url("../assets/img/cafe-painting.webp") center 85% / cover no-repeat; filter: blur(16px) brightness(.42) saturate(1.3); }
+.feat-wrap > * { position: relative; }
 .feat-label { display: inline-block; margin: 0 0 0 14px; padding: 5px 10px 4px; background: var(--gold); color: var(--ink); font: 400 15px/1 var(--f-title); letter-spacing: .12em; text-transform: uppercase; }
 .featured { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; margin: 0; padding: 10px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
 .featured > .feat { scroll-snap-align: start; }
@@ -155,8 +158,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .feat-dots span { width: 7px; height: 7px; border: 1px solid var(--gold-dark); transform: rotate(45deg); }
 .feat-dots span.on { background: var(--gold); border-color: var(--gold); }
 @media (min-width: 760px) {
-  .showcase .art-link .art { aspect-ratio: 21 / 8; }
-  .feat-wrap { margin-top: -118px; padding: 0 18px 18px; background: linear-gradient(to bottom, rgba(20, 18, 16, 0), rgba(20, 18, 16, .8) 45%); }
+  .showcase .art-link .art { aspect-ratio: 21 / 7; }
+  .feat-wrap { padding: 14px 18px 18px; }
   .feat-label { margin: 0 0 4px; }
   .featured { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); grid-auto-columns: auto; padding: 4px 0 0; overflow: visible; }
   .feat-dots { display: none; }
