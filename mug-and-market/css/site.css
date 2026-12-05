@@ -430,3 +430,31 @@ img.shown { animation: fade .35s ease-out; }
   .cs-board { padding: 8px 16px 9px; }
   .cs-board span { font-size: 11px; max-width: none; white-space: nowrap; }
 }
+
+/* ---- Tide (Mariner's Armour): a panel of sea, lightest armour at the surface, heaviest at the bottom ---- */
+.tide { position: relative; margin-top: 26px; padding: 22px 0 10px; color: #e8f3f2;
+  background: linear-gradient(180deg, #1f7a8a 0%, #12566a 30%, #0b3a4d 65%, #06212e 100%); }
+.tide::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 9px; background: #1f7a8a;
+  -webkit-mask: radial-gradient(16px 9px at 50% 100%, #000 98%, transparent) 0 0 / 30px 9px repeat-x;
+          mask: radial-gradient(16px 9px at 50% 100%, #000 98%, transparent) 0 0 / 30px 9px repeat-x; }
+.tide-bubbles { position: absolute; right: 3px; top: 10px; bottom: 10px; width: 12px; pointer-events: none; opacity: .55; background:
+  radial-gradient(circle at 50% 6%, transparent 2.5px, #bfe7ea 3px, transparent 4px),
+  radial-gradient(circle at 30% 19%, transparent 1.5px, #bfe7ea 2px, transparent 3px),
+  radial-gradient(circle at 60% 41%, transparent 3px, #bfe7ea 3.5px, transparent 4.5px),
+  radial-gradient(circle at 35% 63%, transparent 2px, #bfe7ea 2.5px, transparent 3.5px),
+  radial-gradient(circle at 55% 86%, transparent 2.5px, #bfe7ea 3px, transparent 4px); }
+.tide-note { position: relative; margin: 0 22px 8px 16px; font-size: 15px; line-height: 1.45; color: #d6ecec; }
+.tide-note p { margin: 0 0 6px; }
+.tide-note b, .tide-note strong { color: #fff; }
+.tide-row { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 12px 24px 12px 16px; text-decoration: none; color: inherit; }
+.tide-row + .tide-row::before { content: ""; position: absolute; left: 16px; right: 24px; top: 0; height: 5px; opacity: .4; background:
+  radial-gradient(6px 3px at 6px 0, transparent 2px, #9fd9dd 2.5px, transparent 3.5px) 0 0 / 12px 5px repeat-x; }
+.tide-row .n { display: block; font: 400 21px/1.2 var(--f-title); color: #f3fbfa; }
+.tide-row .wt { display: block; margin-top: 3px; font: 600 11px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--rc); }
+.tide-row .stat { min-width: 40px; text-align: right; font: 400 24px/1 var(--f-title); color: #fff; }
+.tide-row .stat small { display: none; }
+.tide-row .stat .plus { display: block; margin-top: 3px; font: 700 12px/1 var(--f-body); color: #fff; }
+.tide-row .stat .dex-max { color: #8fd3d8; }
+.tide-row:hover .n { text-decoration: underline; text-underline-offset: 3px; }
+.tide-row:active { background: rgba(255, 255, 255, .06); }
+.tide-row[aria-current] { background: rgba(255, 255, 255, .1); }
