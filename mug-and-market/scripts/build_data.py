@@ -19,7 +19,9 @@ Or let it download the tabs itself (the sheets must be viewable by anyone with t
 Only standard-library Python is used, so there is nothing to install.
 """
 import csv
+import datetime
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -31,6 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SHEETS = ROOT / "sheets"
 OUT = ROOT / "data" / "items.json"
 LAYOUT = ROOT / "data" / "layout.json"
+FIRST_SEEN = SHEETS / "first-seen.json"   # when each item first appeared, for the "New" tag
+NEW_DAYS = 30                             # how long an item counts as new
+FEATURED_MAX = 5                          # the home page shows this many featured items
 
 RARITIES = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"]
 
@@ -356,12 +361,44 @@ def main():
             "materials": materials, "section": sec, "group": group, "groupLabel": label,
             "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"), "elements": elements,
             "perk": cell(row, "Perk"),
+            "featured": flag(cell(row, "Featured")),
         })
     for name, header, v in dict.fromkeys(SHEET_ERROR_CELLS):
         report.add("Cells showing a sheet error (left blank; start the text with ' if it begins with + or =)", f'{name}, {header}: {v}')
     for raw, where in sorted(missing.items()):
         if not re.fullmatch(r"gold pieces?", raw, re.I):
             report.add("Materials with no rarity (shown as Common; add them to Other materials)", f'"{raw}" (first used in {where})')
+
+    # New: an item is new for NEW_DAYS after it first appears in the store.
+    # The first run records everything already in the store as old, so only later additions count.
+    today = datetime.date.today()
+    seen = json.loads(FIRST_SEEN.read_text(encoding="utf-8")) if FIRST_SEEN.exists() else None
+    if seen is None:
+        seen = {it["id"]: "2000-01-01" for it in items}
+    for it in items:
+        it["firstSeen"] = seen.setdefault(it["id"], today.isoformat())
+        it["isNew"] = (today - datetime.date.fromisoformat(it["firstSeen"])).days < NEW_DAYS
+    FIRST_SEEN.write_text(json.dumps(dict(sorted(seen.items())), indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Featured (home page, at most FEATURED_MAX), filled in this order:
+    #   1. rows ticked "Featured" in the sheet, in sheet order
+    #   2. new items, newest first
+    #   3. a weekly pick of Rare-or-better items, so the slot is never empty
+    ticked = [it for it in items if it["featured"]]
+    for it in ticked[FEATURED_MAX:]:
+        report.add(f"Featured items over the limit of {FEATURED_MAX} (not shown)", f'{it["name"]}: untick another, or this one.')
+    newest = sorted((it for it in items if it["isNew"]), key=lambda it: it["firstSeen"], reverse=True)
+    week = today.isocalendar()
+    pool = sorted((it for it in items if it["rarity"] in ("Rare", "Very Rare", "Legendary", "Artifact")),
+                  key=lambda it: hashlib.md5(f'{week[0]}-{week[1]}-{it["id"]}'.encode()).hexdigest())  # same order all week
+    chosen = []
+    for it in ticked + newest + pool:
+        if it not in chosen and len(chosen) < FEATURED_MAX:
+            chosen.append(it)
+    for it in items:
+        it["featured"] = it in chosen
+        it["featuredRank"] = chosen.index(it) if it in chosen else None
+        it.pop("firstSeen")
 
     # Safety floor: refuse to publish if the store suddenly shrinks (e.g. a tab was cleared)
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []

@@ -139,6 +139,24 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .group-note { margin: 2px 0 10px; padding-left: 10px; border-left: 2px solid var(--gold-dark); font-size: 14px; line-height: 1.45; color: var(--muted); }
 .group-note p { margin: 0; }
 .group-note b, .group-note strong { color: var(--cream); font-weight: 600; }
+/* "New" tag after an item's name */
+.new-tag { display: inline-block; vertical-align: 0.2em; margin-left: 6px; padding: 2px 6px 1px; background: var(--gold); color: var(--ink); font: 700 10px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
+.item-head h1 .new-tag { font-size: 12px; vertical-align: 0.5em; }
+/* Featured items on the home page */
+.featured { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; margin: 4px -18px 0; padding: 8px 18px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; scrollbar-width: none; }
+.featured::-webkit-scrollbar { display: none; }
+.featured > .feat { scroll-snap-align: start; }
+.feat-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0 22px; }
+.feat-dots span { width: 7px; height: 7px; border: 1px solid var(--gold-dark); transform: rotate(45deg); }
+.feat-dots span.on { background: var(--gold); border-color: var(--gold); }
+@media (min-width: 760px) { .featured { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-columns: auto; margin: 4px 0 24px; padding: 8px 6px; overflow: visible; } .feat-dots { display: none; } }
+.feat { position: relative; display: block; margin: 0; padding: 12px 14px 13px 18px; background: rgba(20, 18, 16, .6); border: 1px solid #5b5650; text-decoration: none; color: var(--cream); }
+.feat-strip { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+.feat-shop { display: block; margin-bottom: 4px; font: 600 11px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.feat .n { display: block; font: 400 21px/1.15 var(--f-title); color: var(--rc); }
+.feat .att { display: block; margin-top: 3px; font: 400 15px/1.2 var(--f-label); }
+.feat .perk { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.feat:hover .n { text-decoration: underline; text-underline-offset: 3px; }
 /* Yin-yang pair: a black tile and a white tile side by side */
 .yy { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #4a4540; }
 .yy-half { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 120px; text-decoration: none; }
