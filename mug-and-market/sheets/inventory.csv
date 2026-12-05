@@ -672,21 +672,21 @@ Annihilation. When you touch a creature bearing a Darkened Spot, you and that cr
 Assimilation. When you touch a creature bearing a Lightened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Lightened,,,"Radiant, Force",Bursts with light when you fall,FALSE,FALSE
 "Outer Essence Shard, Lawful",,,Magical Item,Harry / Ozmeros,"1x Crystal
 10x Antitoxin
-4x Keoghtom's Ointment",TRUE,,"This orderly, faceted crystal holds the essence of a lawful Outer Plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
+4x Keoghtom's Ointment",TRUE,,"This flickering crystal holds the essence of an Outer Plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, you can end one of the following conditions on yourself or on one creature you can see within 30 feet of you: Blinded, Charmed, Deafened, Frightened, Poisoned or Stunned.",TRUE,Rare,Nimbus Niceties,Shards,Outer Essence Shards,Lawful,,,,Clears away harmful conditions,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, you can end one of the following conditions affecting yourself or one creature you can see within 30 feet of you: Charmed, Blinded, Deafened, Frightened, Poisoned or Stunned.",TRUE,Rare,Nimbus Niceties,Shards,Outer Essence Shards,Lawful,,,,Clears away harmful conditions,FALSE,FALSE
 "Elemental Essence Shard, Fire",,,Magical Item,Harry / Ozmeros,"1x Crystal
-55x Fire Elemental Essence",TRUE,,"This flickering crystal holds the essence of the Elemental Plane of Fire. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
+55x Fire Elemental Essence",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, one creature the spell targets that you can see catches fire. It takes 2d10 Fire damage at the start of its next turn unless it spends its action putting out the flames.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Fire,,,Fire,Sets a spell's target alight,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, one target of the spell that you can see catches fire. The burning target takes 2d10 Fire damage at the start of its next turn, and then the flames go out.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Fire,,,Fire,Sets a spell's target alight,FALSE,FALSE
 "Elemental Essence Shard, Water",,,Magical Item,Harry / Ozmeros,"1x Crystal
-55x Water Elemental Essence",TRUE,,"This cool, glistening crystal holds the essence of the Elemental Plane of Water. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
+55x Water Elemental Essence",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, a wave bursts out from you in a 10-foot radius. Each creature of your choice that you can see in the area takes 2d6 Cold damage and must succeed on a Strength saving throw against your spell save DC or be pushed 10 feet away and knocked Prone.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Water,,,Cold,A wave that knocks foes flat,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, you create a wave of water that bursts out from you in a 10-foot radius. Each creature of your choice that you can see in that area takes 2d6 Cold damage and must succeed on a Strength saving throw against your spell save DC or be pushed 10 feet away from you and fall Prone.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Water,,,Cold,A wave that knocks foes flat,FALSE,FALSE
 "Elemental Essence Shard, Earth",,,Magical Item,Harry / Ozmeros,"1x Crystal
-55x Earth Elemental Essence",TRUE,,"This heavy, gritty crystal holds the essence of the Elemental Plane of Earth. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
+55x Earth Elemental Essence",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, you gain Resistance to one damage type of your choice until the start of your next turn.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Earth,,,,Shrug off one kind of damage,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, you gain Resistance to a damage type of your choice until the start of your next turn.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Earth,,,,Shrug off one kind of damage,FALSE,FALSE
 Trident of the Electric Eel,,,Weapon,Harry / Ozmeros,"1x Trident
 33x Air Elemental Essence
 22x Water Elemental Essence
@@ -705,9 +705,9 @@ The weapon has 3 charges and regains all expended charges daily at dawn. Once pe
 Damage: 1d6 Piercing + 1d8 Lightning | Thrown (20/60), Versatile (1d8) | Mastery: Sap",TRUE,Rare,Nimbus Niceties,Weapons,Weapons,,1d6 +1d8 Lightning,,Lightning,Shocks and stuns on a hit,FALSE,FALSE
 Broom of Flying,,,Magical Item,Harry / Ozmeros,"10x Willow
 25x Flax
-1x Potion of Flying",TRUE,,"This wooden broom works like any other until you speak its command word while holding it. It then hovers beneath you, and you can ride it through the air with a Fly speed of 50 feet. It can carry up to 400 pounds, but its Fly speed drops to 30 feet if it carries more than 200 pounds. It stops hovering when you land.
+1x Potion of Flying",TRUE,,"This wooden broom functions like a mundane broom until you stand astride it and take a Magic action to make it hover beneath you, at which time it can be ridden in the air. It has a Fly Speed of 50 feet. It can carry up to 400 pounds, but its Fly Speed becomes 30 feet while carrying over 200 pounds. The broom stops hovering when you land or when you're no longer riding it.
 
-You can also send it, riderless, to a place up to 1 mile away by speaking the command word and naming somewhere you know. It returns when you speak another command word, as long as it is still within 1 mile of you.",TRUE,Uncommon,Nimbus Niceties,Curios,,,,,,A broom you can ride,FALSE,FALSE
+As a Magic action, you can send the broom to travel alone to a destination within 1 mile of you if you name the location and are familiar with it. The broom comes back to you when you take a Magic action and use a command word if the broom is still within 1 mile of you.",TRUE,Uncommon,Nimbus Niceties,Curios,,,,,,A broom you can ride,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
