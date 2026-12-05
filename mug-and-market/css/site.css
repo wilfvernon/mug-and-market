@@ -397,3 +397,35 @@ img.shown { animation: fade .35s ease-out; }
   .menu-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
   .menu-layout .plush { margin-top: 16px; }
 }
+
+/* ---- Deaths: closed shops and recipes no one can make right now ---- */
+[data-off] { opacity: .45; filter: saturate(.3); }
+[data-off] .n, [data-off] .dt, [data-off] .tm, [data-off] h3 { text-decoration: line-through; text-decoration-thickness: 2px; }
+[data-off] .n s, [data-off] h3 s { text-decoration: none; }
+.off-tag { display: inline-block; vertical-align: 0.2em; margin-left: 6px; padding: 2px 6px 1px; background: #8e2f2a; color: var(--cream); font: 700 10px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.item-head h1 s { text-decoration-thickness: 3px; }
+.item-head h1 .off-tag { font-size: 12px; vertical-align: 0.5em; }
+.off-note { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid #b23b33; background: rgba(178, 59, 51, .16); font-size: 15px; line-height: 1.4; }
+.off-note b { color: #f0a49c; }
+.is-closed { position: relative; }
+.is-closed .shop-head .logo { filter: grayscale(1) brightness(.7) drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
+.is-closed .shop-head .two, .is-closed .shop-head .cat { opacity: .55; }
+.closed-sign .cs-board { position: absolute; top: 34px; right: 6%; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 9px; background: #8e2f2a; border: 3px solid var(--gold-dark); box-shadow: 0 8px 18px rgba(0, 0, 0, .55); transform: rotate(-5deg); transform-origin: 50% -26px; color: var(--cream); pointer-events: none; }
+.closed-sign .cs-board::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 100%; height: 26px; background:
+  linear-gradient(to top right, transparent calc(50% - 1px), var(--gold) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+  linear-gradient(to top left, transparent calc(50% - 1px), var(--gold) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat; margin-bottom: 3px; }
+.closed-sign .cs-board::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + 26px); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--gold); }
+.closed-sign b { font: 400 30px/1 var(--f-title); letter-spacing: .12em; text-transform: uppercase; }
+.closed-sign .cs-board span { margin-top: 3px; font: 600 11px/1.2 var(--f-body); letter-spacing: .04em; white-space: nowrap; }
+.closed-sign .cs-note { margin: -4px 0 18px; padding: 10px 12px; border-left: 4px solid #b23b33; background: rgba(178, 59, 51, .16); font-size: 15px; line-height: 1.4; }
+.closed-sign .cs-note a { color: var(--gold); }
+.moved-note p { margin: 0; }
+.card.is-closed .card-pic img, .card.is-closed .card-logo { filter: grayscale(1) brightness(.65); }
+.card.is-closed .card-count { display: none; }
+.card-closed { position: absolute; z-index: 3; top: 38%; left: 50%; padding: 4px 14px 3px; transform: translateX(-50%) rotate(-8deg); background: #8e2f2a; border: 2px solid var(--gold-dark); color: var(--cream); font: 400 22px/1 var(--f-title); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(0, 0, 0, .5); }
+.tabs a.is-closed { text-decoration: line-through; text-decoration-color: #d0574e; text-decoration-thickness: 2px; color: var(--muted); }
+.panel:has(.is-closed) .pane-empty img { filter: grayscale(1) brightness(.6); }
+@media (min-width: 900px) {
+  .closed-sign .cs-board { right: auto; left: 50%; top: 44px; transform: translateX(-50%) rotate(-4deg); }
+  .closed-sign b { font-size: 40px; }
+}

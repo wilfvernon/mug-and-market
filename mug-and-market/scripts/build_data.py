@@ -119,6 +119,7 @@ REQUIRED = {
     "store-sections.csv": ["Shop", "Section", "Order"],
     "resources.csv": ["Resource", "Rarity"],
     "other-materials.csv": ["Material", "Rarity"],
+    "crafters.csv": ["Character", "Dead"],
 }
 
 
@@ -369,6 +370,50 @@ def main():
         if not re.fullmatch(r"gold pieces?", raw, re.I):
             report.add("Materials with no rarity (shown as Common; add them to Other materials)", f'"{raw}" (first used in {where})')
 
+    # Deaths (the "Crafters" tab). Death is temporary here, so nothing in the sheet is changed:
+    #   - an item no living character can craft is struck through ("unavailable")
+    #   - a shop whose owner is dead closes; recipes it holds for other living crafters
+    #     move to that crafter's own shop until the owner is back
+    crafters = []
+    if (SHEETS / "crafters.csv").exists():
+        for row in read_csv("crafters.csv"):
+            name = cell(row, "Character")
+            if name:
+                crafters.append({"name": name, "shop": pick(cell(row, "Owns shop"), shop_names, close=0.75) or "",
+                                 "dead": flag(cell(row, "Dead"))})
+    char_names = [c["name"] for c in crafters]
+    by_name = {c["name"]: c for c in crafters}
+
+    def characters(text):
+        """'Karl / Bolvard' -> ['Bolvard']; several crafters can be split by , ; & or 'and'."""
+        out = []
+        for part in re.split(r"[,;&]|\band\b", text):
+            if not part.strip():
+                continue
+            who = part.split("/")[-1].strip()
+            hit = pick(who, char_names, close=0.8) if char_names else None
+            if hit:
+                out.append(hit)
+            elif char_names:
+                report.add("Crafters not on the Crafters tab (treated as alive)", f'"{who}" (in "{text}")')
+        return out
+
+    closed = {c["shop"]: c["name"] for c in crafters if c["dead"] and c["shop"]}
+    open_shop_of = {c["name"]: c["shop"] for c in crafters if c["shop"] and c["shop"] not in closed}
+    for it in items:
+        chars = characters(it["crafter"])
+        dead = [c for c in chars if by_name[c]["dead"]]
+        alive = [c for c in chars if not by_name[c]["dead"]]
+        if chars and not alive:
+            it["unavailable"] = {"why": "dead", "who": dead}
+        elif it["shop"] in closed:
+            home = next((open_shop_of[c] for c in alive if c in open_shop_of), None)
+            if home and home != it["shop"]:
+                it["movedFrom"] = it["shop"]
+                it["shop"] = home
+            else:
+                it["unavailable"] = {"why": "closed", "who": [closed[it["shop"]]]}
+
     # New: an item is new for NEW_DAYS after it first appears in the store.
     # The first run records everything already in the store as old, so only later additions count.
     today = datetime.date.today()
@@ -384,12 +429,12 @@ def main():
     #   1. rows ticked "Featured" in the sheet, in sheet order
     #   2. new items, newest first
     #   3. a weekly pick of Rare-or-better items, so the slot is never empty
-    ticked = [it for it in items if it["featured"]]
+    ticked = [it for it in items if it["featured"] and not it.get("unavailable")]
     for it in ticked[FEATURED_MAX:]:
         report.add(f"Featured items over the limit of {FEATURED_MAX} (not shown)", f'{it["name"]}: untick another, or this one.')
-    newest = sorted((it for it in items if it["isNew"]), key=lambda it: it["firstSeen"], reverse=True)
+    newest = sorted((it for it in items if it["isNew"] and not it.get("unavailable")), key=lambda it: it["firstSeen"], reverse=True)
     week = today.isocalendar()
-    pool = sorted((it for it in items if it["rarity"] in ("Rare", "Very Rare", "Legendary", "Artifact")),
+    pool = sorted((it for it in items if it["rarity"] in ("Rare", "Very Rare", "Legendary", "Artifact") and not it.get("unavailable")),
                   key=lambda it: hashlib.md5(f'{week[0]}-{week[1]}-{it["id"]}'.encode()).hexdigest())  # same order all week
     chosen = []
     for it in ticked + newest + pool:
@@ -409,7 +454,7 @@ def main():
         sys.exit(1)
 
     OUT.parent.mkdir(exist_ok=True)
-    LAYOUT.write_text(json.dumps({"groups": groups, "sections": sections}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    LAYOUT.write_text(json.dumps({"groups": groups, "sections": sections, "closed": closed}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Wrote {len(items)} items to {OUT.relative_to(ROOT)}")
     report.write()

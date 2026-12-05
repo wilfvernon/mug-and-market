@@ -31,7 +31,13 @@
   const two = (pair, tag = "h1", cls = "two") => `<${tag} class="${cls}"><span>${esc(pair[0])}</span>${pair[1] ? `<span>${esc(pair[1])}</span>` : ""}</${tag}>`;
   const meta = (it) => `<span class="rar">${esc(it.rarity)}</span>${it.attuned ? " · (Attuned)" : ""}`;
   // Item name with a small "New" tag when the item is new
-  const nameOf = (it, label) => `${esc(label || it.name)}${it.isNew ? ` <span class="new-tag">New</span>` : ""}`;
+  const nameOf = (it, label) => it.unavailable ? `<s>${esc(label || it.name)}</s> <span class="off-tag">Unavailable</span>` : `${esc(label || it.name)}${it.isNew ? ` <span class="new-tag">New</span>` : ""}`;
+  // Rows for items nobody can make right now (crafter dead, or the shop is closed) are struck through and faded
+  const off = (it) => it.unavailable ? " data-off" : "";
+  const listNames = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
+  const offWhy = (it) => !it.unavailable ? "" : it.unavailable.why === "dead"
+    ? `${listNames(it.unavailable.who)} ${it.unavailable.who.length > 1 ? "are" : "is"} dead, so no one can make this right now.`
+    : `${esc(it.shop)} is closed while ${listNames(it.unavailable.who)} is dead.`;
   // Second and third lines of a list row: "(Attuned)" then the short perk. Rarity is carried by the name's colour.
   const rowSub = (it, hideAtt) => `${it.attuned && !hideAtt ? `<span class="att">(Attuned)</span>` : ""}${it.perk ? `<span class="perk">${esc(it.perk)}</span>` : ""}`;
   const itemHref = (shop, it) => `#${shop.id}--${it.id}`;
@@ -124,12 +130,14 @@
   // Each item's "Section" column picks its subtab; the "Store sections" tab orders them.
   // Items sharing a "Group" are shown as one block, set up in the "Store groups" tab.
   let layout = { groups: [], sections: {} };
-  const sectionOf = (shop, it) => it.section || "Other";
+  const sectionOf = (shop, it) => it.movedFrom ? `From ${it.movedFrom}` : it.section || "Other";
   const secId = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function sectionsOf(shop) {
     const used = [...new Set(items.filter((i) => i.shop === shop.name).map((i) => sectionOf(shop, i)))];
     const order = layout.sections[shop.name] || [];
-    return [...order.filter((n) => used.includes(n)), ...used.filter((n) => !order.includes(n)).sort()];
+    const moved = used.filter((n) => items.some((i) => i.shop === shop.name && i.movedFrom && sectionOf(shop, i) === n));
+    const own = used.filter((n) => !moved.includes(n));
+    return [...order.filter((n) => own.includes(n)), ...own.filter((n) => !order.includes(n)).sort(), ...moved];
   }
   const tabHref = (shop, sec) => `#${shop.id}--tab-${secId(sec)}`;
 
@@ -137,7 +145,7 @@
     const own = items.filter((i) => i.shop === shop.name && (!section || sectionOf(shop, i) === section));
     const singles = [], blocks = new Map();
     for (const it of own) {
-      const g = it.group && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === shop.name));
+      const g = it.group && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === (it.movedFrom || shop.name)));
       if (!g) { singles.push(it); continue; }
       if (!blocks.has(g)) blocks.set(g, []);
       blocks.get(g).push({ ...it, label: it.groupLabel || it.name });
@@ -187,7 +195,7 @@
       const tiles = b.members.slice().sort((a, c) => a.label.localeCompare(c.label)).map((it) => {
         const t = it.label.toLowerCase();
         const ink = LIGHT_TILES.includes(t) ? "--tile-ink:#202020;" : "";
-        return `<a class="tile" href="${itemHref(shop, it)}" style="--tile:var(--tile-${esc(t)});${ink}">
+        return `<a class="tile" href="${itemHref(shop, it)}"${off(it)} style="--tile:var(--tile-${esc(t)});${ink}">
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
@@ -196,24 +204,24 @@
       // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
       body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
         const st = splitStat(it.groupStat);
-        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it)}</span>${rowSub(it, g.attuned)}</span>
+        return `<a class="li stat-row" href="${itemHref(shop, it)}"${off(it)}${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it)}</span>${rowSub(it, g.attuned)}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "quad") {
       // Four of a kind (the classical elements): a 2×2 of coloured tiles split by a thin gold cross
       const order = (it) => { const i = QUAD_ORDER.indexOf((it.label || "").toLowerCase()); return i < 0 ? 99 : i; };
       const tiles = b.members.slice().sort((a, c) => order(a) - order(c) || a.label.localeCompare(c.label));
       body = `<div class="quad${tiles.length === 4 ? " full" : ""}">${tiles.map((it) => { const k = (it.label || "").toLowerCase();
-        return `<a class="quad-tile q-${esc(k)}" href="${itemHref(shop, it)}">${QUAD_GLYPH[k] || ""}<span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`; }).join("")}${tiles.length === 4 ? `<span class="quad-ring" aria-hidden="true"></span>` : ""}</div>`;
+        return `<a class="quad-tile q-${esc(k)}" href="${itemHref(shop, it)}"${off(it)}>${QUAD_GLYPH[k] || ""}<span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`; }).join("")}${tiles.length === 4 ? `<span class="quad-ring" aria-hidden="true"></span>` : ""}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
-      const half = (it, tone) => `<a class="yy-half ${tone}" href="${itemHref(shop, it)}">
+      const half = (it, tone) => `<a class="yy-half ${tone}" href="${itemHref(shop, it)}"${off(it)}>
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       body = `<div class="yy">${half(dark, "dark")}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
-      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it, it.label)}</span>${rowSub(it, g.attuned)}</span></a>`).join("")}</div>`;
+      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${off(it)}${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it, it.label)}</span>${rowSub(it, g.attuned)}</span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
-      body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}">
+      body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}"${off(it)}${elAttr(it)}--rc:${rarityVar(it.rarity)}">
           <span class="n">${esc(it.label)}</span>
           <span class="ac"><small>${esc(g.statLabel || "")}</small>${esc(it.groupStat || "")}</span>
           <span class="tm">${matSpans(it.materials)}</span></a>`).join("");
@@ -237,7 +245,7 @@
       const foot = s.portrait
         ? `<div class="card-foot"><img class="card-logo" src="assets/img/${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy"><div class="cat"><span>${esc(s.category[0])}</span><span>${esc(s.category[1])}</span></div></div>`
         : `<div class="card-foot"><div class="cat"><span>${esc(s.name)}</span></div></div>`;
-      return `<a class="card" href="#${esc(s.id)}" style="--shop:${esc(s.colour)}" aria-label="${esc(s.name)}: ${n} items">
+      return `<a class="card${isClosed(s) ? " is-closed" : ""}" href="#${esc(s.id)}" style="--shop:${esc(s.colour)}" aria-label="${esc(s.name)}: ${isClosed(s) ? "closed" : `${n} items`}">${isClosed(s) ? `<span class="card-closed">Closed</span>` : ""}
         <span class="card-count">${n}</span>
         <div class="card-name"><span>${esc(nameLines[0])}</span>${nameLines[1] ? `<span>${esc(nameLines[1])}</span>` : ""}</div>
         ${pic}${foot}</a>`;
@@ -287,7 +295,19 @@
     }, 6000);
   }
 
+  // A closed shop (its owner is dead) gets a hanging sign over its header. Still browsable.
+  function closedSign(shop) {
+    const who = (layout.closed || {})[shop.name];
+    if (!who) return "";
+    const away = [...new Set(items.filter((i) => i.movedFrom === shop.name).map((i) => i.shop))].map((n) => shops.find((s) => s.name === n)).filter(Boolean);
+    return `<div class="closed-sign" role="status"><span class="cs-board"><b>Closed</b><span>${esc(who)} is dead. Back soon.</span></span>
+      <p class="cs-note">Nothing here can be bought or made until ${esc(who)} returns.${away.map((o) => ` Some pieces are on sale at <a href="${tabHref(o, `From ${shop.name}`)}">${esc(o.name)}</a> for now.`).join("")}</p></div>`;
+  }
+  const isClosed = (shop) => !!(layout.closed || {})[shop.name];
   function shopHead(shop) {
+    return `<div class="${isClosed(shop) ? "is-closed" : ""}">${shopHeadInner(shop)}${closedSign(shop)}</div>`;
+  }
+  function shopHeadInner(shop) {
     if (!shop.partner) return `<div class="shop-head no-partner">${two(shop.category)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}"></div>`;
     return `<div class="shop-head">${two(shop.partner)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}">
       <p class="cat"><span>${esc(shop.category[0])}</span> <span>${esc(shop.category[1])}</span></p></div>`;
@@ -312,8 +332,8 @@
       // One block per section (Drinks, Food…). Only drinks carry the "Legal Disclaimer" joke.
       const secs = sectionsOf(shop);
       body = `<div class="menu-layout"><div>` + secs.map((sec) => {
-        const cards = items.filter((i) => i.shop === shop.name && sectionOf(shop, i) === sec).map((it) => `<div class="bracket drink">
-          <a href="${itemHref(shop, it)}"><h3>${esc(it.name)}</h3></a>
+        const cards = items.filter((i) => i.shop === shop.name && sectionOf(shop, i) === sec).map((it) => `<div class="bracket drink"${off(it)}>
+          <a href="${itemHref(shop, it)}"><h3>${nameOf(it)}</h3></a>
           <p class="contains">Contains:</p><ul>${it.materials.map((m) => `<li>${m.qty} ${esc(m.name)}</li>`).join("")}</ul>
           ${/^drinks?$/i.test(sec) ? `<p class="disclaimer">Legal Disclaimer: ${esc(it.description)}</p>` : `<p class="disclaimer plain">${esc(it.description)}</p>`}</div>`).join("");
         return (secs.length > 1 ? `<h2 class="group-title menu-sec">${esc(sec)}</h2>` : "") + cards;
@@ -326,11 +346,12 @@
       body += `</div>`;
     } else {
       const list = entries(shop, section);
-      let html = "", run = [];
+      const from = items.find((i) => i.shop === shop.name && i.movedFrom && sectionOf(shop, i) === section);
+      let html = from ? `<div class="bracket moved-note"><p><b>${esc(from.movedFrom)}</b> is closed while ${esc(layout.closed[from.movedFrom])} is dead, so these are on sale here until it reopens.</p></div>` : "", run = [];
       const flush = () => { if (run.length) { html += `<div class="list">${run.join("")}</div>`; run = []; } };
       for (const e of list) {
         if (e.group) { flush(); html += groupBlock(shop, e); continue; }
-        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${nameOf(e)}</span>${rowSub(e)}</span></a>`);
+        run.push(`<a class="li" href="${itemHref(shop, e)}"${off(e)}${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${nameOf(e)}</span>${rowSub(e)}</span></a>`);
       }
       flush();
       body = html || "<p>No items in this shop yet.</p>";
@@ -356,7 +377,7 @@
     const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
     const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}"><img class="${shop.portrait ? "" : "logo"}" src="assets/img/${esc(shop.portrait || shop.logo)}" alt=""><div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
     return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
-      <div class="item-head"><h1>${nameOf(it)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.perk ? `<p class="lede">${esc(it.perk)}</p>` : ""}${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
+      <div class="item-head"><h1>${nameOf(it)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.perk ? `<p class="lede">${esc(it.perk)}</p>` : ""}${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${it.unavailable ? `<div class="off-note"><b>Unavailable.</b> ${offWhy(it)}</div>` : ""}${it.movedFrom ? `<div class="note">Usually sold at ${esc(it.movedFrom)}, which is closed for now.</div>` : ""}${elHead(it)}</div>
       ${says}
       <div class="desc">${description(it.description)}</div>
       <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => {
@@ -379,7 +400,7 @@
   }
 
   // ---- Index: A–Z list with search and filters ----
-  const ixState = { q: "", letter: "", f: { type: new Set(), rarity: new Set(), shop: new Set(), element: new Set(), attuned: new Set(), flags: new Set() } };
+  const ixState = { q: "", letter: "", f: { type: new Set(), rarity: new Set(), shop: new Set(), element: new Set(), attuned: new Set(), flags: new Set(), avail: new Set() } };
   function renderIndex() {
     document.title = "Index · Mug & Market";
     const shopLabel = (s) => s.partner ? s.name : s.category.join(" ");
@@ -392,6 +413,7 @@
       attuned: (x) => x.it.attuned ? "Needs attunement" : "No attunement",
       element: (x) => elementsOf(x.it).map(cap),
       flags: (x) => [x.it.isNew && "New", x.it.featured && "Featured"].filter(Boolean),
+      avail: (x) => x.it.unavailable ? "Unavailable" : "Available now",
     };
     const facets = [
       ["type", "Type", [...new Set(all.map(facetValue.type))].sort()],
@@ -399,6 +421,7 @@
       ["shop", "Shop", shops.map(shopLabel)],
       ["element", "Element", ELEMENTS.filter((e) => all.some((x) => elementsOf(x.it).includes(e))).map(cap)],
       ["attuned", "Attunement", ["Needs attunement", "No attunement"]],
+      ...(all.some((x) => x.it.unavailable) ? [["avail", "Availability", ["Available now", "Unavailable"]]] : []),
       ...(all.some((x) => x.it.isNew || x.it.featured) ? [["flags", "Highlights", ["New", "Featured"].filter((v) => all.some((x) => facetValue.flags(x).includes(v)))]] : []),
     ];
     const chip = (key, v) => {
@@ -434,8 +457,8 @@
         const l = it.name[0].toUpperCase();
         if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
         // Weapons and armour carry the same damage or AC stack as their row in the shop
-        const g = it.group && it.groupStat && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === shop.name) && x.layout === "stat");
-        html += `<a class="ix${g ? " has-stat" : ""}" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${nameOf(it)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span>${g ? statHtml(splitStat(it.groupStat), g.statLabel) : ""}</a>`;
+        const g = it.group && it.groupStat && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === (it.movedFrom || shop.name)) && x.layout === "stat");
+        html += `<a class="ix${g ? " has-stat" : ""}" href="${itemHref(shop, it)}"${off(it)}${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${nameOf(it)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span>${g ? statHtml(splitStat(it.groupStat), g.statLabel) : ""}</a>`;
       }
       box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
       document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
@@ -535,6 +558,10 @@
     const rest = shop && hash.startsWith(shop.id + "--") ? hash.slice(shop.id.length + 2) : "";
     const section = rest.startsWith("tab-") ? rest.slice(4) : null;
     const it = rest && !section && items.find((x) => x.shop === shop.name && x.id === rest);
+    if (rest && !section && !it) { // an item that has moved shop (its shop is closed): follow it
+      const moved = items.find((x) => x.id === rest && x.movedFrom === shop.name);
+      if (moved) { location.replace(itemHref(shopOf(moved), moved)); return; }
+    }
     if (lastView) scrollMemory[lastView] = window.scrollY;
     for (const a of tabs.querySelectorAll("a")) {
       const on = shop ? a.dataset.id === shop.id : a.dataset.id === (hash === "index" ? "index" : "home");
@@ -571,7 +598,7 @@
       document.getElementById("splash")?.remove();
       return;
     }
-    tabs.innerHTML = `<a href="#home" data-id="home">All shops</a><a href="#index" data-id="index">Index</a>` + shops.map((s) => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.partner ? s.name : s.category.join(" "))}</a>`).join("");
+    tabs.innerHTML = `<a href="#home" data-id="home">All shops</a><a href="#index" data-id="index">Index</a>` + shops.map((s) => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}"${isClosed(s) ? ' class="is-closed" title="Closed"' : ""}>${esc(s.partner ? s.name : s.category.join(" "))}</a>`).join("");
     window.addEventListener("hashchange", route);
     route();
     lift();
