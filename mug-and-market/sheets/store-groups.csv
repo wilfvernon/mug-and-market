@@ -1,8 +1,16 @@
 Group,Shop,Layout,Stat label,Attuned,Intro,Quote by,Quote,Disclaimer,Aside title,Aside text,Aside link
 Potions of Resistance,Ink Inc.,damage,,FALSE,"All Potions of Resistance have the following effect:
 **When you drink this potion you gain resistance to** the relevant element’s **damage for 1 hour.**",,,,Need a Vial?,**Vials** available from Ink Inc for only **1 Quartz** apiece. These handcrafted containers can hold up to 4 ounces of liquid - perfect for storing any potion you might need!,Vial
-Barrier Tattoos,Ink Inc.,tiers,Armour Class,TRUE,"Barrier Tattoos function as a replacement for your AC. You have to take your armour off to gain the benefit, but they work perfectly alongside Shields!",Ta Tow,"I don’t know how to use normal armour, so I made this instead!","Barrier Tattoos do not augment the natural defenses of Monks, Barbarians or other warriors with similar traits. Customers should double-check their abilities before purchase.",,,
+Barrier Tattoos,Ink Inc.,stat,AC,TRUE,"Replaces your armour, and works with a shield. **Uncommon** adds your Dex, **Rare** adds Dex (max +2), **Very Rare** adds nothing.",Ta Tow,"I don’t know how to use normal armour, so I made this instead!","Barrier Tattoos do not augment the natural defenses of Monks, Barbarians or other warriors with similar traits. Customers should double-check their abilities before purchase.",,,
 Absorption Tattoos,Ink Inc.,damage,,TRUE,"All Absorption Tattoos have the following effects, depending on the element:
 **Damage Resistance:** While the tattoo is on your skin, you have resistance to damage of the same type as the tattoo’s element.
 **Damage Absorption:** When you take damage of the same type as the tattoo’s element, you can use your reaction to gain immunity against that instance of the damage, and you regain a number of hit points equal to half the damage you would have taken. Once this reaction is used, it can’t be used again until the next dawn.",,,,,,
 Spots,Ink Inc.,yinyang,,FALSE,You can bear only one Darkened Spot or Lightened Spot at a time.,,,,,,
+Maces,Bolvard's Anvil,stat,Damage,FALSE,**Bludgeoning** · Mastery: **Sap**,,,,,,
+Swords,Bolvard's Anvil,stat,Damage,FALSE,"**Greatswords** · Slashing · Heavy, Two-Handed · Mastery: **Graze**",,,,,,
+Medium Armour,Bolvard's Anvil,stat,AC,FALSE,Add your **Dexterity modifier (max +2)**.,,,,,,
+Heavy Armour,Bolvard's Anvil,stat,AC,FALSE,"No Dex bonus. **Strength 15**, **Disadvantage on Stealth** unless noted.",,,,,,
+Shields,Bolvard's Anvil,stat,AC,FALSE,**+2 AC** while you hold one. One shield at a time.,,,,,,
+Weapons,Nimbus Niceties,stat,Damage,FALSE,**Piercing** · Thrown,,,,,,
+Axes,Slashin' Stevens,stat,Damage,FALSE,"**Slashing** · Handaxe **1d6** (Light, Thrown) or Greataxe **1d12** (Heavy, Two-Handed)",,,,,,
+Halberds,Slashin' Stevens,stat,Damage,FALSE,"**Slashing** · Heavy, Reach, Two-Handed · Mastery: **Cleave**",,,,,,
