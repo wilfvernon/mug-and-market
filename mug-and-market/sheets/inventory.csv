@@ -660,7 +660,7 @@ Once you use this property, you can't do so again until you finish a Short or Lo
 
 Annihilation. When you touch a creature bearing a Lightened Spot, you and that creature each take 8d8 Force damage. This damage can’t be reduced or prevented.
 
-Assimilation. When you touch a creature bearing a Darkened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Darkened,,,Force,,FALSE,FALSE
+Assimilation. When you touch a creature bearing a Darkened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Darkened,,,Force,Melt into ink and slip away,FALSE,FALSE
 Lightened Spot,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
 27x Ooze Gel
 23x Angelic Mist",FALSE,,"This magical tattoo radiates a faint golden light. You can bear only one Darkened Spot or Lightened Spot at a time.
@@ -669,7 +669,7 @@ Radiant Revenge. When you are reduced to 0 Hit Points, the tattoo releases a bur
 
 Annihilation. When you touch a creature bearing a Darkened Spot, you and that creature each take 8d8 Force damage. This damage can’t be reduced or prevented.
 
-Assimilation. When you touch a creature bearing a Lightened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Lightened,,,"Radiant, Force",,FALSE,FALSE
+Assimilation. When you touch a creature bearing a Lightened Spot, you and that creature each regain 2d4 Hit Points. Once this property is used, it can’t be used by either creature until they finish a Long Rest.",TRUE,Rare,Ink Inc.,Tattoos,Spots,Lightened,,,"Radiant, Force",A spark of light for your darkest moment,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
