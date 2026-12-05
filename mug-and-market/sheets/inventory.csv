@@ -134,7 +134,7 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Magical Strikes. While the tattoo is on your skin, your unarmed strikes are considered magical for the purpose of overcoming immunity and resistance to nonmagical attacks, and you gain a +1 bonus to attack and damage rolls with unarmed strikes.
 
-Eldritch Maul. As a bonus action, you can empower the tattoo for 1 minute. For the duration, each of your melee attacks with a weapon or an unarmed strike can reach a target up to 15 feet away from you, as inky tendrils launch toward the target. In addition, your melee attacks deal an extra 1d6 force damage on a hit. Once used, this bonus action can’t be used again until the next dawn.",TRUE,Uncommon,Ink Inc.,Tattoos,,,,,Force,+1 unarmed strikes · 15 ft reach
+Eldritch Maul. As a bonus action, you can empower the tattoo for 1 minute. For the duration, each of your melee attacks with a weapon or an unarmed strike can reach a target up to 15 feet away from you, as inky tendrils launch toward the target. In addition, your melee attacks deal an extra 1d6 force damage on a hit. Once used, this bonus action can’t be used again until the next dawn.",TRUE,Uncommon,Ink Inc.,Tattoos,,,,,Force,+1 unarmed strikes with 15 ft reach
 Forgery Kit,FALSE,FALSE,Adventuring kit,David / Ta Tow,"1x Toolbox
 1x Ink",FALSE,,"If you have proficiency with a tool, add your Proficiency Bonus to any ability check you make that uses the tool. If you have proficiency in a skill that’s used with that check, you have Advantage on the check too.",TRUE,Common,Ink Inc.,Supplies,,,,,,Fake documents and seals
 Ghost Step Tattoo,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
@@ -178,7 +178,7 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Necrotic Resistance. You have resistance to necrotic damage.
 
-Life Ward. When you would be reduced to 0 hit points, you drop to 1 hit point instead. Once used, this property can’t be used again until the next dawn.",TRUE,Very Rare,Ink Inc.,Tattoos,,,,,Necrotic,Resist necrotic · cheat death once a day
+Life Ward. When you would be reduced to 0 hit points, you drop to 1 hit point instead. Once used, this property can’t be used again until the next dawn.",TRUE,Very Rare,Ink Inc.,Tattoos,,,,,Necrotic,"Resist necrotic, cheat death once a day"
 Masquerade Tattoo,FALSE,FALSE,Magical Item,David / Ta Tow,"1 x Ink
 1 x Nightshade
 2 x Fairy Dust
@@ -231,14 +231,14 @@ If your attunement to the tattoo ends, the tattoo vanishes, and the needle reapp
 
 Shadow Essence. You gain darkvision with a range of 60 feet, and you have advantage on Dexterity (Stealth) checks.
 
-Shadowy Defense. When you take damage, you can use your reaction to become insubstantial for a moment, halving the damage you take. Then the reaction can’t be used again until the next sunset",TRUE,Rare,Ink Inc.,Tattoos,,,,,,Darkvision · Stealth · shrug off a hit
+Shadowy Defense. When you take damage, you can use your reaction to become insubstantial for a moment, halving the damage you take. Then the reaction can’t be used again until the next sunset",TRUE,Rare,Ink Inc.,Tattoos,,,,,,"Darkvision, Stealth, shrug off a hit"
 Vial,FALSE,FALSE,Component,David / Ta Tow,1x Quartz,FALSE,,A Vial holds up to 4 ounces.,TRUE,Common,Ink Inc.,Supplies,,,,,,Holds up to 4 ounces
 Devil's Due,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Viol
 25x Undying Energy
 20x Nightshade
 10x Boltwood",TRUE,,"While playing this viol, you can cast Hold Person once without expending a spell slot. While a creature is Paralyzed by this casting of the spell, it takes 2d6 Necrotic damage at the start of each of its turns as music crescendos around it.
 
-You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,Hold Person that hurts · necrotic spells
+You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,"Hold Person that hurts, necrotic spells"
 Ear Horn of Hearing,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Horn
 2x Air Elemental Essence",FALSE,,"While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.",TRUE,Common,Nimbus Niceties,Wearables,,,,,,Hear normally while deafened
 Ring,FALSE,FALSE,Component,Harry / Ozmeros,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,A plain gold signet band
@@ -286,7 +286,7 @@ Devotee’s Censer,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x Flail
 Damage Type: Bludgeoning
 Description: The rounded head of this flail is perforated with tiny holes, arranged in symbols and patterns. The flail counts as a holy symbol for you. When you hit with an attack using this magic flail, the target takes an extra 1d8 radiant damage.
 
-As a bonus action, you can speak the command word to cause the flail to emanate a thin cloud of incense out to 10 feet for 1 minute. At the start of each of your turns, you and any other creatures in the incense each regain 1d4 hit points. This property can't be used again until the next dawn.",TRUE,Rare,Bolvard's Anvil,Maces,Maces,,1d8 +1d8 Radiant,,Radiant,Holy symbol · healing incense
+As a bonus action, you can speak the command word to cause the flail to emanate a thin cloud of incense out to 10 feet for 1 minute. At the start of each of your turns, you and any other creatures in the incense each regain 1d4 hit points. This property can't be used again until the next dawn.",TRUE,Rare,Bolvard's Anvil,Maces,Maces,,1d8 +1d8 Radiant,,Radiant,Holy symbol with healing incense
 Driftglobe,FALSE,FALSE,Magical Item,Karl / Bolvard,"11x Sunstone 
 11x Air Elemental Essence",FALSE,,"This small sphere of thick glass weighs 1 pound. If you are within 60 feet of it, you can speak its command word and cause it to emanate the Light or Daylight spell. Once used, the Daylight effect can't be used again until the next dawn.
 
@@ -317,7 +317,7 @@ When you hit with an attack using this magic sword, the target takes an extra 1d
 
 In freezing temperatures, the blade sheds bright light in a 10-foot radius and dim light for an additional 10 feet.
 
-When you draw this weapon, you can extinguish all non-magical flames within 30 feet of you. This property can be used no more than once per hour.",TRUE,Very Rare,Bolvard's Anvil,Swords,Swords,,2d6 +1d6 Cold,,Cold,Fire resistance · puts out flames
+When you draw this weapon, you can extinguish all non-magical flames within 30 feet of you. This property can be used no more than once per hour.",TRUE,Very Rare,Bolvard's Anvil,Swords,Swords,,2d6 +1d6 Cold,,Cold,"Fire resistance, puts out flames"
 Greatsword of Wounding,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x great sword
 22 x undying energy
 22 x bestial venom
@@ -355,7 +355,7 @@ Alarm. The weapon magically awakens each subject who is sleeping naturally when 
 
 Supernatural Readiness. Each subject has Advantage on its Initiative rolls.",TRUE,Uncommon,Bolvard's Anvil,Maces,Maces,,1d6,,,Advantage on Initiative
 Necklace of Adaptation,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Amulet
-34x Air Elemental Essence",TRUE,,"While wearing this necklace, you can breathe normally in any environment, and you have Advantage on saving throws made to avoid or end the Poisoned condition.",TRUE,Uncommon,Nimbus Niceties,Wearables,,,,,,Breathe anywhere · resist poison
+34x Air Elemental Essence",TRUE,,"While wearing this necklace, you can breathe normally in any environment, and you have Advantage on saving throws made to avoid or end the Poisoned condition.",TRUE,Uncommon,Nimbus Niceties,Wearables,,,,,,"Breathe anywhere, resist poison"
 Nimbus Coronet,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Helm
 1x Potion of Flying
 15x Giant Blood
@@ -368,7 +368,7 @@ Invoking the Rune. As an action, you can invoke the circlet’s rune to assume a
 
 While in cloud form, you have a flying speed of 60 feet and resistance to bludgeoning, piercing, and slashing damage.
 
-Once the rune has been invoked, it can’t be invoked again until the next dawn.",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,No falling damage · cloud step
+Once the rune has been invoked, it can’t be invoked again until the next dawn.",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,"No falling damage, cloud step"
 Ring of Feather Falling,FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Ring
 50x Feather
 10x Air Elemental Essence",TRUE,,"When you fall while wearing this ring, you descend 60 feet per round and take no damage from falling.",TRUE,Rare,Mortal Coil,Rings,,,,,,"Drift down, never take fall damage"
@@ -402,7 +402,7 @@ Blood Pact Ring,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 - You have Advantage on saving throws to avoid or end the Charmed condition.
 - When a creature you can see hits your bonded partner with an attack, you can use your Reaction to take the damage from the attack instead of your bonded partner.
 
-You can’t be bonded to more than one creature at a time.",TRUE,Rare,Mortal Coil,Rings,,,,,,A bonded pair · telepathy · take hits for them
+You can’t be bonded to more than one creature at a time.",TRUE,Rare,Mortal Coil,Rings,,,,,,"A bonded pair: telepathy, take hits for them"
 Demon Armour (Plate),FALSE,FALSE,Armour,William / Hugo,"1 x plate
 66 x infernal vapour",TRUE,,"AC: 18 (+1)
 While wearing this armor, you gain a +1 bonus to AC, and you can understand and speak Abyssal. In addition, the armor’s clawed gauntlets turn unarmed strikes with your hands into magic weapons that deal slashing damage, with a +1 bonus to attack rolls and damage rolls and a damage die of 1d8.
@@ -410,12 +410,12 @@ While wearing this armor, you gain a +1 bonus to AC, and you can understand and 
 Curse. Once you don this cursed armor, you can’t doff it unless you are targeted by the remove curse spell or similar magic. While wearing the armor, you have disadvantage on attack rolls against demons and on saving throws against their spells and special abilities.
 
 
-Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,+1 AC · clawed gauntlets · cursed
+Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",TRUE,Very Rare,Bolvard's Anvil,Armour,Heavy Armour,,19,,,"+1 AC, clawed gauntlets, cursed"
 Elven Chain (Shirt),FALSE,FALSE,Armour,William / Hugo,"1 x chain shirt
 25 x fairy dust
 25 x starflower",FALSE,,"AC: 13 + Dex (max 2) +1
 Made of interlocking metal rings, a chain shirt is worn between layers of clothing or leather. This armor offers modest protection to the wearer's upper body and allows the sound of the rings rubbing against one another to be muffled by outer layers.
-You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",TRUE,Rare,Bolvard's Anvil,Armour,Medium Armour,,14,,,+1 AC · always proficient
+You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",TRUE,Rare,Bolvard's Anvil,Armour,Medium Armour,,14,,,"+1 AC, always proficient"
 Mace +1,FALSE,FALSE,Weapon,William / Hugo,"1 x mace
 20 x mithral
 22 x claw",FALSE,,"Damage: 1d6 +1
@@ -423,7 +423,7 @@ Damage type: Bludgeoning
 It's a better mace",TRUE,Uncommon,Bolvard's Anvil,Maces,Maces,,1d6+1,,,+1 to hit and damage
 Mithral Plate,FALSE,FALSE,Armour,William / Hugo,"1 x plate
 40 x mithral",FALSE,,"AC: 18
-Mithral is a light, flexible metal. If the armor normally imposes disadvantage on Dexterity (Stealth) checks or has a Strength requirement, the mithral version of the armor doesn't.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,,18,,,No Strength need · no Stealth penalty
+Mithral is a light, flexible metal. If the armor normally imposes disadvantage on Dexterity (Stealth) checks or has a Strength requirement, the mithral version of the armor doesn't.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,,18,,,"No Strength need, no Stealth penalty"
 Morningstar,FALSE,FALSE,Weapon,William / Hugo,"1 x mace
 2 x claw
 2 x tin",FALSE,,Damage: 1d8 Piercing,TRUE,Common,Bolvard's Anvil,Maces,Maces,,1d8,,,"Piercing, not bludgeoning"
@@ -433,7 +433,7 @@ Plate consists of shaped, interlocking metal plates to cover the entire body. A 
 Ring of Free Action,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Earth Elemental Essence
 20x Animated Greenery
-20x Invisible Essence",TRUE,,"While you wear this ring, Difficult Terrain doesn’t cost you extra movement. In addition, magic can neither reduce any of your Speeds nor cause you to have the Paralyzed or Restrained condition.",TRUE,Rare,Mortal Coil,Rings,,,,,,Ignore difficult terrain · can't be held
+20x Invisible Essence",TRUE,,"While you wear this ring, Difficult Terrain doesn’t cost you extra movement. In addition, magic can neither reduce any of your Speeds nor cause you to have the Paralyzed or Restrained condition.",TRUE,Rare,Mortal Coil,Rings,,,,,,"Ignore difficult terrain, can't be held"
 Sentinel Shield,FALSE,FALSE,Armour,William / Hugo,"1 x shield
 1 x eyes of the eagle
 1 x eyes of minute seeing",FALSE,,"AC: 2
@@ -474,7 +474,7 @@ Elemental Resistance. While attuned to this item, you can use a Bonus Action to 
 Elemental Transmutation. When you deal damage with a spell, you can change its damage type to the damage type you chose for your Resistance.",TRUE,Very Rare,Mortal Coil,Rings,,,,,"Acid, Cold, Fire, Lightning, Thunder",Pick an element to resist and use
 Ring of Regeneration,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 1x Potion of Superior Healing
-50x Animated Greenery",TRUE,,"While wearing this ring, you regain 1d6 Hit Points every 10 minutes if you have at least 1 Hit Point. If you lose a body part, the ring causes the missing part to regrow and return to full functionality after 1d6 + 1 days if you have at least 1 Hit Point the whole time.",TRUE,Very Rare,Mortal Coil,Rings,,,,,,Heal over time · regrow limbs
+50x Animated Greenery",TRUE,,"While wearing this ring, you regain 1d6 Hit Points every 10 minutes if you have at least 1 Hit Point. If you lose a body part, the ring causes the missing part to regrow and return to full functionality after 1d6 + 1 days if you have at least 1 Hit Point the whole time.",TRUE,Very Rare,Mortal Coil,Rings,,,,,,"Heal over time, regrow limbs"
 Timewarped Mace,FALSE,FALSE,Weapon,Karl / Bolvard,"1x Mace
 30x Aberrant Extract
 20x Undying Energy
@@ -501,7 +501,7 @@ Shield of Missile Attraction,FALSE,FALSE,Armour,Karl / Bolvard,"1x Shield
 
 Curse: This Shield is cursed. Attuning to it curses you until you are targeted by a Remove Curse spell or similar magic. Removing the Shield fails to end the curse on you. Whenever an attack with a Ranged weapon targets a creature within 10 feet of you, the curse causes you to become the target instead.
 
-AC: 2 | Category: Shield",TRUE,Rare,Bolvard's Anvil,Shields,Shields,,+2,,,Resists ranged attacks · draws them in · cursed
+AC: 2 | Category: Shield",TRUE,Rare,Bolvard's Anvil,Shields,Shields,,+2,,,"Resists ranged attacks but draws them in, cursed"
 Shield of Time Slipping,FALSE,FALSE,Armour,Karl / Bolvard,"1x Shield
 30x Aberrant Extract
 20x Invisible Essence
@@ -531,7 +531,7 @@ Cleansing Radiance. The shield has 3 charges and regains all expended charges da
 
 Shield Bash. When you take the Attack action on your turn, you can replace one of your attacks with a shield bash. Choose one creature within 5 feet of yourself. The target must succeed on a Strength saving throw (DC 8 plus your Proficiency Bonus and Strength modifier) or take 2d6 Bludgeoning damage and be knocked Prone. On a successful save, the target takes half as much damage only. Once you use this property, you can't use it again until the start of your next turn.
 
-AC: 2 | Category: Shield",TRUE,Very Rare,Bolvard's Anvil,Shields,Shields,,+2,,,Darkvision · ends conditions
+AC: 2 | Category: Shield",TRUE,Very Rare,Bolvard's Anvil,Shields,Shields,,+2,,,"Darkvision, ends conditions"
 Bloodcoin,FALSE,FALSE,Magical Item,Harry / Ozmeros,"500x Gold Piece
 13x Giant Blood
 13x Undying Energy",FALSE,,"While holding a Bloodcoin, you can use a Bonus Action to sacrifice up to half of your remaining Hit Points. Choose one creature within 150 feet that is not Unconscious and is also holding a Bloodcoin. That creature regains Hit Points equal to half the damage you take from this feature.",TRUE,Uncommon,Nimbus Niceties,Trinkets,,,,I got bit so you don’t have to!,,Give your Hit Points to a partner
@@ -542,7 +542,7 @@ Spear +1,FALSE,FALSE,Weapon,Harry / Ozmeros,"1x Spear
 27x Air Elemental Essence
 29x Amber",FALSE,,"You have a +1 bonus to attack and damage rolls made with this magic weapon.
 
-Damage: 1d6+1 Piercing | Thrown (20/60), Versatile (1d8) | Mastery: Sap",TRUE,Uncommon,Nimbus Niceties,Weapons,Weapons,,1d6+1,,,+1 · thrown or two-handed (1d8)
+Damage: 1d6+1 Piercing | Thrown (20/60), Versatile (1d8) | Mastery: Sap",TRUE,Uncommon,Nimbus Niceties,Weapons,Weapons,,1d6+1,,,"+1, thrown or two-handed (1d8)"
 Javelin of Lightning,FALSE,FALSE,Weapon,Harry / Ozmeros,"1x Javelin
 17x Boltwood
 23x Air Elemental Essence",FALSE,,"Each time you make an attack roll with this magic weapon and hit, you can have it deal Lightning damage instead of Piercing damage.
@@ -594,7 +594,7 @@ Curse. This weapon is cursed, and becoming attuned to it extends the curse to yo
 
 Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
 
-While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,+1 · more HP · cursed
+While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,"+1, more HP, cursed"
 Timewarped Axe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 30x Aberrant Extract
 20x Undying Energy
@@ -645,11 +645,11 @@ Whenever another creature damages you while the weapon is in your possession, yo
 
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
-Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,+1 · more HP · cursed
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,"+1, more HP, cursed"
 Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
 15x Fire Flower
 10x Bone
-5x Angelic Mist",FALSE,,"A hearty stew served in a carved wooden bowl. Eating this stew takes 1 minute. For the next 8 hours, you have Advantage on saving throws against extreme cold. When you fail a Strength, Wisdom or Constitution saving throw during that time, you can reroll it and must use the new roll. Once you do, the stew's effects end.",TRUE,Uncommon,Cogsta Coffee,Food,,,,"A Nomadic favourite, perfect for the Ice-Crowned Highlands!",,Warm for 8 hours · one reroll
+5x Angelic Mist",FALSE,,"A hearty stew served in a carved wooden bowl. Eating this stew takes 1 minute. For the next 8 hours, you have Advantage on saving throws against extreme cold. When you fail a Strength, Wisdom or Constitution saving throw during that time, you can reroll it and must use the new roll. Once you do, the stew's effects end.",TRUE,Uncommon,Cogsta Coffee,Food,,,,"A Nomadic favourite, perfect for the Ice-Crowned Highlands!",,"Warm for 8 hours, one reroll"
 Darkened Spot,FALSE,FALSE,Magical Item,David / Ta Tow,"5x Ink
 27x Ooze Gel
 23x Aberrant Extract",FALSE,,"This magical tattoo allows you to temporarily transform into an inky black substance. You can bear only one Darkened Spot or Lightened Spot at a time.
