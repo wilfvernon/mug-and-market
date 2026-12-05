@@ -189,6 +189,12 @@
         const st = splitStat(it.groupStat);
         return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${rowSub(it, g.attuned)}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
+    } else if (g.layout === "tray") {
+      // Jewellery tray: small tiles, each with a ring drawn in its rarity colour; an element tints the stone
+      const ring = (it) => { const e = elementsOf(it)[0];
+        return `<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="12" fill="none" stroke="var(--rc)" stroke-width="3.5"/><circle cx="20" cy="23" r="12" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1" /><path d="M14 9h12l-6 7z" fill="${e ? `var(--tile-${e})` : "var(--gold)"}" stroke="#141210" stroke-width="1"/></svg>`; };
+      body = `<div class="tray">${b.members.slice().sort(byRarity).map((it) =>
+        `<a class="tray-tile" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}">${ring(it)}<span><span class="n">${esc(it.name)}</span>${rowSub(it, g.attuned)}</span></a>`).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
@@ -206,7 +212,7 @@
     const aside = g.aside ? `<div class="bracket"><h3>${esc(g.aside.title)}</h3><p>${rich(g.aside.text)}</p>${g.aside.link ? `<p><a href="#${shop.id}--${esc(g.aside.link)}">See the ${esc(g.aside.title.replace(/^Need an? |\?$/g, ""))}</a></p>` : ""}</div>` : "";
     return `<section class="group" id="${esc(shop.id)}-${esc(g.id)}">
       ${b.members.every((m) => sectionOf(shop, m) === g.title) ? "" : `<h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>`}
-      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : `<div class="bracket">${intro}${quote}${disc}</div>`}
+      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : (intro || quote || disc ? `<div class="bracket">${intro}${quote}${disc}</div>` : "")}
       ${body}${aside}</section>`;
   }
 
