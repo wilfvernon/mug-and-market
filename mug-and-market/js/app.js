@@ -170,6 +170,17 @@
     if (base === null) return parseFloat(main) || 0;
     return base + extra.reduce((t, x) => t + avg(x.dice), 0);
   }
+  // Quad layout: which corner each label takes, and a small symbol for each
+  // Elements in the classical diagram (fire and air above, water and earth below); alignments on their two axes.
+  const QUAD_ORDER = ["air", "fire", "water", "earth", "lawful", "good", "evil", "chaotic"];
+  const tri = (down, bar) => `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="${down ? "M3 5h18L12 21z" : "M12 3l9 16H3z"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>${bar ? `<path d="M${down ? "6 11h12" : "6 13h12"}" stroke="currentColor" stroke-width="1.6"/>` : ""}</svg>`;
+  const QUAD_GLYPH = {
+    fire: tri(false, false), air: tri(false, true), water: tri(true, false), earth: tri(true, true),
+    lawful: `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 12h15M12 4.5v15" stroke="currentColor" stroke-width="1"/></svg>`,
+    chaotic: `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`,
+    good: `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.4"/></svg>`,
+    evil: `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a9 9 0 1 0 0 18a7 7 0 1 1 0-18z" fill="currentColor"/></svg>`,
+  };
   function groupBlock(shop, b) {
     const g = b.group;
     const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");
@@ -191,6 +202,13 @@
         const st = splitStat(it.groupStat);
         return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it)}</span>${rowSub(it, g.attuned)}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
+    } else if (g.layout === "quad") {
+      // Four of a kind (elements, alignments): a 2×2 of coloured tiles meeting at a gold diamond
+      const order = (it) => { const i = QUAD_ORDER.indexOf((it.label || "").toLowerCase()); return i < 0 ? 99 : i; };
+      const tiles = b.members.slice().sort((a, c) => order(a) - order(c) || a.label.localeCompare(c.label));
+      body = `<div class="quad${tiles.length === 4 ? " full" : ""}">${tiles.map((it) => { const k = (it.label || "").toLowerCase();
+        return `<a class="quad-tile q-${esc(k)}" href="${itemHref(shop, it)}">${QUAD_GLYPH[k] || ""}<span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`; }).join("")}
+        ${tiles.length === 4 ? `<span class="quad-gem" aria-hidden="true"></span>` : ""}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
