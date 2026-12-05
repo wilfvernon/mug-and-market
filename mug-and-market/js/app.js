@@ -154,9 +154,9 @@
   // Dice stack without a label: "1d10" over "+1", extra elemental dice below in their colour.
   // Plain numbers (AC) keep the small label above.
   function statHtml(st, label) {
-    const d = st.main.match(/^(\d+d\d+)\s*(\+\s*\d+)?$/i);
+    const d = st.main.match(/^(\d+d\d+(?:\s*\/\s*\d+d\d+)?)\s*(\+\s*\d+)?$/i); // "1d6/1d12" for Handaxe-or-Greataxe
     if (!d) return `<span class="stat"><small>${esc(label || "")}</small>${esc(st.main)}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)} ${esc(cap(x.el))}</span>`).join("")}</span>`;
-    return `<span class="stat dice" title="${esc(label || "")}">${esc(d[1].toLowerCase())}${d[2] ? `<span class="plus">${esc(d[2].replace(/\s+/g, ""))}</span>` : ""}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)}</span>`).join("")}</span>`;
+    return `<span class="stat dice" title="${esc(label || "")}">${esc(d[1].toLowerCase().replace(/\s+/g, ""))}${d[2] ? `<span class="plus">${esc(d[2].replace(/\s+/g, ""))}</span>` : ""}${st.extra.map((x) => `<span class="plus" style="color:var(--dmg-${x.el})">+${esc(x.dice)}</span>`).join("")}</span>`;
   }
   // Sort key: average damage including any extra elemental dice (1d6 +2d6 Fire → 10.5), otherwise the leading number
   function statValue(v) {
