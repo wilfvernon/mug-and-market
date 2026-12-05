@@ -203,7 +203,7 @@
       const order = (it) => { const i = QUAD_ORDER.indexOf((it.label || "").toLowerCase()); return i < 0 ? 99 : i; };
       const tiles = b.members.slice().sort((a, c) => order(a) - order(c) || a.label.localeCompare(c.label));
       body = `<div class="quad${tiles.length === 4 ? " full" : ""}">${tiles.map((it) => { const k = (it.label || "").toLowerCase();
-        return `<a class="quad-tile q-${esc(k)}" href="${itemHref(shop, it)}">${QUAD_GLYPH[k] || ""}<span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`; }).join("")}</div>`;
+        return `<a class="quad-tile q-${esc(k)}" href="${itemHref(shop, it)}">${QUAD_GLYPH[k] || ""}<span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`; }).join("")}${tiles.length === 4 ? `<span class="quad-ring" aria-hidden="true"></span>` : ""}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
