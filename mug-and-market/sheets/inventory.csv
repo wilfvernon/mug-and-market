@@ -240,7 +240,7 @@ Devil's Due,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Viol
 
 You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,Hold Person with a painful encore,FALSE,FALSE
 Ear Horn of Hearing,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Horn
-2x Air Elemental Essence",FALSE,,"While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.",TRUE,Common,Nimbus Niceties,Wearables,,,,,,"Pardon? Ah, much better",FALSE,FALSE
+2x Air Elemental Essence",FALSE,,"While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.",TRUE,Common,Nimbus Niceties,Wearables,,,,,,Pardon?,FALSE,FALSE
 Ring,FALSE,FALSE,Component,Harry / Ozmeros,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,A gold band for sealing letters,FALSE,FALSE
 Ring of Animal Influence,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 18x Fur
@@ -625,7 +625,7 @@ Expresso (Potion of Speed),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 30x Animated Greenery",FALSE,,"Expressos will grant the customer the effect of the Haste spell for one minute after consumption. Do not consume in abundance. Side effects may include post-mania lethargy, delusions of grandeur, and a desire to purchase more Expressos.",TRUE,Very Rare,Cogsta Coffee,Drinks,,,,,,Haste in a cup,FALSE,FALSE
 Ventissimo (Potion of Growth),FALSE,FALSE,Potion,Wilf / 9B4R,"1x Vial
 30x Giant Blood
-5x Ruby",FALSE,,"Ventissimos will greatly increase the customer’s size for a duration anywhere between 1 and 4 hours, as if under the Enlarge effect of the Enlarge/Reduce spell. We do not advise Mechaliths or Goliaths who are enlarged to consume a Ventissimo if they do not wish to become Huge.",TRUE,Uncommon,Cogsta Coffee,Drinks,,,,,,"Our biggest size, literally",FALSE,FALSE
+5x Ruby",FALSE,,"Ventissimos will greatly increase the customer’s size for a duration anywhere between 1 and 4 hours, as if under the Enlarge effect of the Enlarge/Reduce spell. We do not advise Mechaliths or Goliaths who are enlarged to consume a Ventissimo if they do not wish to become Huge.",TRUE,Uncommon,Cogsta Coffee,Drinks,,,,,,Our biggest size,FALSE,FALSE
 Halberd of Warning,FALSE,FALSE,Weapon,Lydia / Steven,"1x Halberd
 1x Eyes of the Eagle
 10x Invisible Essence",TRUE,,"As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.
