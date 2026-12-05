@@ -17,6 +17,7 @@ const ITEMS_TAB = 'Craftable items';
 const SHOPS = ["Ink Inc.", "Mortal Coil", "Bolvard's Anvil", "Nimbus Niceties", "Slashin' Stevens", "Cogsta Coffee"];
 const RARITIES = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Legendary', 'Artifact'];
 const TYPES = ['Magical Item', 'Weapon', 'Armour', 'Potion', 'Component', 'Adventuring kit'];
+const ELEMENTS = ['Acid', 'Cold', 'Fire', 'Force', 'Lightning', 'Necrotic', 'Poison', 'Psychic', 'Radiant', 'Thunder'];
 
 // The columns the editor works with, by header text. Other columns are left untouched.
 const FIELDS = {
@@ -24,7 +25,7 @@ const FIELDS = {
   crafter: 'Who can Craft it', ingredients: 'Ingredients', attuned: 'Attunement',
   note: 'Pre-Requisite', description: 'Description', inStore: 'In store page',
   rarity: 'Rarity', shop: 'Shop', section: 'Section', group: 'Group',
-  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote'
+  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote', element: 'Element'
 };
 const BOOLEAN_FIELDS = ['craftable', 'inStock', 'attuned', 'inStore'];
 
@@ -92,7 +93,7 @@ function getData() {
 
   return {
     user: Session.getActiveUser().getEmail(), canEdit,
-    items, shops: SHOPS, rarities: RARITIES, types: TYPES,
+    items, shops: SHOPS, rarities: RARITIES, types: TYPES, elements: ELEMENTS,
     materials: [...materials].sort(), groups
   };
 }
@@ -103,6 +104,9 @@ function problems_(it) {
   if (!String(it.name || '').trim()) p.push('Item name is required.');
   if (!SHOPS.includes(it.shop) && it.inStore) p.push('Pick a shop.');
   if (it.rarity && !RARITIES.includes(it.rarity)) p.push('Rarity must be one of: ' + RARITIES.join(', ') + '.');
+  String(it.element || '').split(',').map(e => e.trim()).filter(Boolean).forEach(e => {
+    if (!ELEMENTS.includes(e)) p.push('Element "' + e + '" should be one of: ' + ELEMENTS.join(', ') + '.');
+  });
   String(it.ingredients || '').split('\n').filter(l => l.trim()).forEach(l => {
     if (!/^\s*\d+\s*x\s*\S/i.test(l)) p.push('Ingredient line "' + l.trim() + '" should look like "5x Ink".');
   });

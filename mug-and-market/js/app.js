@@ -76,6 +76,44 @@
     const gold = /^gold pieces?$/i.test(m.name);
     return { name: gold ? (m.qty === 1 ? "Gold Piece" : "Gold Pieces") : m.name, c: gold ? "var(--gold-pieces)" : rarityVar(m.rarity) };
   }
+  // ---- crafting links: materials that are themselves store items, and what an item is used to make ----
+  const normName = (s) => s.toLowerCase().replace(/[’`]/g, "'").replace(/,\s*\+/, " +").replace(/\s+/g, " ").trim();
+  let byName = null;
+  function storeItemsNamed(name) {
+    if (!byName) {
+      byName = new Map();
+      for (const it of items) if (shops.some((s) => s.name === it.shop)) byName.set(normName(it.name), it);
+    }
+    const k = normName(name);
+    // "Axe" in Steven's recipes means either axe
+    if (k === "axe") return ["handaxe", "greataxe"].map((n) => byName.get(n)).filter(Boolean);
+    const hit = byName.get(k);
+    return hit ? [hit] : [];
+  }
+  const shopOf = (it) => shops.find((s) => s.name === it.shop);
+  const linkTo = (it) => `<a href="${itemHref(shopOf(it), it)}">${esc(it.name)}</a>`;
+  function usedIn(it) {
+    const out = [];
+    for (const o of items) {
+      if (o === it || !shopOf(o)) continue;
+      const m = o.materials.find((m) => storeItemsNamed(m.name).includes(it));
+      if (m) out.push({ it: o, qty: m.qty });
+    }
+    return out.sort((a, b) => byRarity(a.it, b.it) || a.it.name.localeCompare(b.it.name));
+  }
+  // ---- elements: from the sheet's "Element" column (e.g. "Cold, Fire"), in the order written ----
+  const ELEMENTS = ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder"];
+  const elementsOf = (it) => (it.elements || []).filter((e) => ELEMENTS.includes(e));
+  // Stacked blocks: equal solid bands, top to bottom (or left to right for the item-page rule)
+  const elStrip = (els, dir = "180deg") => `linear-gradient(${dir}, ${els.map((e, i) => `var(--tile-${e}) ${(i * 100 / els.length).toFixed(2)}% ${((i + 1) * 100 / els.length).toFixed(2)}%`).join(", ")})`;
+  const elAttr = (it) => { const e = elementsOf(it); return e.length ? ` data-el style="--strip:${elStrip(e)};` : ` style="`; };
+  const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  function elHead(it) {
+    const els = elementsOf(it);
+    if (!els.length) return "";
+    return `<div class="el-chips">${els.map((e) => `<a class="el-chip${LIGHT_TILES.includes(e) ? " lt" : ""}" href="#index" data-el-filter="${e}" style="background:var(--tile-${e})">${cap(e)}</a>`).join("")}</div>
+      <div class="el-rule" style="background:${elStrip(els, "90deg")}"></div>`;
+  }
   const matSpans = (list) => list.map((m) => { const x = matColour(m); return `<span style="color:${x.c}">${esc(x.name)}:</span><span style="color:${x.c}">${m.qty}</span>`; }).join("");
 
   // ---- sections (subtabs) and groups: both come from the sheet ----
@@ -125,9 +163,9 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       body = `<div class="yy">${half(dark, "dark")}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
-      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
+      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
-      body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}">
+      body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}">
           <span class="n">${esc(it.label)}</span>
           <span class="ac"><small>${esc(g.statLabel || "")}</small>${esc(it.groupStat || "")}</span>
           <span class="tm">${matSpans(it.materials)}</span></a>`).join("");
@@ -206,7 +244,7 @@
       const flush = () => { if (run.length) { html += `<div class="list">${run.join("")}</div>`; run = []; } };
       for (const e of list) {
         if (e.group) { flush(); html += groupBlock(shop, e); continue; }
-        run.push(`<a class="li" href="${itemHref(shop, e)}" style="--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span><span class="meta" style="display:block">${meta(e)}</span></span></a>`);
+        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span><span class="meta" style="display:block">${meta(e)}</span></span></a>`);
       }
       flush();
       body = html || "<p>No items in this shop yet.</p>";
@@ -232,10 +270,15 @@
     const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
     const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}">${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : ""}<div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
     return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
-      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
+      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
       ${says}
       <div class="desc">${description(it.description)}</div>
-      <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => { const x = matColour(m); return `<div class="m" style="--mc:${x.c}">${esc(x.name)}:</div><div class="q" style="--mc:${x.c}">${m.qty}</div>`; }).join("")}</div></section>
+      <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => {
+        const x = matColour(m), links = storeItemsNamed(m.name).filter((o) => o !== it);
+        const label = links.length ? links.map(linkTo).join(" or ") : esc(x.name);
+        return `<div class="m" style="--mc:${x.c}">${label}${links.length ? "" : ":"}</div><div class="q" style="--mc:${x.c}">${m.qty}</div>`; }).join("")}</div></section>
+      ${(() => { const u = usedIn(it); return u.length ? `<section class="mats used"><h2>Used to make</h2><div class="rows">${u.map(({ it: o, qty }) =>
+        `<div class="m" style="--mc:${rarityVar(o.rarity)}">${linkTo(o)}${o.shop !== it.shop ? ` <small>${esc(shopOf(o).name)}</small>` : ""}</div><div class="q" style="--mc:${rarityVar(o.rarity)}">${qty}</div>`).join("")}</div></section>` : ""; })()}
       <nav class="pager" aria-label="More from ${esc(shop.name)}">
         ${prev ? `<a href="${itemHref(shop, prev)}" rel="prev"><span>‹ ${esc(prev.name)}</span></a>` : "<span></span>"}
         ${next ? `<a href="${itemHref(shop, next)}" rel="next"><span>${esc(next.name)} ›</span></a>` : ""}
@@ -250,7 +293,7 @@
   }
 
   // ---- Index: A–Z list with search and filters ----
-  const ixState = { q: "", letter: "", f: { type: new Set(), rarity: new Set(), shop: new Set(), attuned: new Set() } };
+  const ixState = { q: "", letter: "", f: { type: new Set(), rarity: new Set(), shop: new Set(), element: new Set(), attuned: new Set() } };
   function renderIndex() {
     document.title = "Index · Mug & Market";
     const shopLabel = (s) => s.partner ? s.name : s.category.join(" ");
@@ -261,16 +304,18 @@
       rarity: (x) => x.it.rarity,
       shop: (x) => shopLabel(x.shop),
       attuned: (x) => x.it.attuned ? "Needs attunement" : "No attunement",
+      element: (x) => elementsOf(x.it).map(cap),
     };
     const facets = [
       ["type", "Type", [...new Set(all.map(facetValue.type))].sort()],
       ["rarity", "Rarity", RARITY_ORDER.filter((r) => all.some((x) => x.it.rarity === r))],
       ["shop", "Shop", shops.map(shopLabel)],
+      ["element", "Element", ELEMENTS.filter((e) => all.some((x) => elementsOf(x.it).includes(e))).map(cap)],
       ["attuned", "Attunement", ["Needs attunement", "No attunement"]],
     ];
     const chip = (key, v) => {
-      const style = key === "rarity" ? ` style="--rc:${rarityVar(v)}"` : "";
-      return `<button type="button" class="chip${key === "rarity" ? " rar" : ""}" data-k="${key}" data-v="${esc(v)}" aria-pressed="${ixState.f[key].has(v)}"${style}>${esc(v)}</button>`;
+      const style = key === "rarity" ? ` style="--rc:${rarityVar(v)}"` : key === "element" ? ` style="--tab:var(--tile-${v.toLowerCase()})"` : "";
+      return `<button type="button" class="chip${key === "rarity" ? " rar" : key === "element" ? " el" : ""}" data-k="${key}" data-v="${esc(v)}" aria-pressed="${ixState.f[key].has(v)}"${style}>${esc(v)}</button>`;
     };
     app.innerHTML = `<div class="panel enter">
       ${two(["Item", "Index"])}
@@ -289,7 +334,7 @@
     const draw = () => {
       const q = ixState.q.trim().toLowerCase();
       const base = all.filter((x) => {
-        for (const k of Object.keys(ixState.f)) if (ixState.f[k].size && !ixState.f[k].has(facetValue[k](x))) return false;
+        for (const k of Object.keys(ixState.f)) if (ixState.f[k].size && ![].concat(facetValue[k](x)).some((v) => ixState.f[k].has(v))) return false;
         return !q || [x.it.name, x.shop.name, x.it.rarity, x.it.type, ...x.it.materials.map((m) => m.name)].some((t) => (t || "").toLowerCase().includes(q));
       });
       const first = (x) => x.it.name[0].toUpperCase();
@@ -300,7 +345,7 @@
       for (const { it, shop } of hits) {
         const l = it.name[0].toUpperCase();
         if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
-        html += `<a class="ix" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</span></a>`;
+        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</span></a>`;
       }
       box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
       document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
@@ -332,6 +377,15 @@
     });
     draw();
   }
+
+  // Element chips on item pages open the Index filtered to that element
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-el-filter]");
+    if (!a) return;
+    for (const x of Object.values(ixState.f)) x.clear();
+    ixState.letter = ""; ixState.q = "";
+    ixState.f.element.add(cap(a.dataset.elFilter));
+  });
 
   // Show the cog on each picture until it has loaded, then fade it in.
   function watchImages() {
