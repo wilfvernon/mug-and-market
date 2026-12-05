@@ -181,11 +181,12 @@
       }).join("");
       body = `<div class="tiles">${tiles}</div>`;
     } else if (g.layout === "stat") {
+      const same = new Set(b.members.map((m) => m.groupStat)).size === 1; // e.g. every shield is +2: say it once in the note instead
       // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
       body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
         const st = splitStat(it.groupStat);
         return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
-          ${statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
+          ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
       const [dark, light] = b.members.slice().sort((a, c) => a.label.localeCompare(c.label));
