@@ -714,17 +714,52 @@ Mariner's Plate Armour,,,Armour,Karl / Bolvard,"40x Bronze
 1x Potion of Water Breathing",TRUE,,"AC: 18
 Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.
 
-While wearing this armor, you have a swimming speed equal to your walking speed. In addition, whenever you start your turn underwater with 0 hit points, the armor causes you to rise 60 feet toward the surface. The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,Mariner's Armour,18,,,"Get wet, punch dolphins.",FALSE,FALSE
+While wearing this armor, you have a Swim Speed equal to your Speed. In addition, if you start your turn underwater with 0 Hit Points, you immediately regain 1d4 Hit Points. The armor can’t heal anyone again until the next dawn.
+
+The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,Mariner's Armour,18,,,"Get wet, punch dolphins.",FALSE,FALSE
 Mariner's Half Plate Armour,,,Armour,Karl / Bolvard,"20x Bronze
 20x Silver
 10x Mithral
 1x Potion of Water Breathing",TRUE,,"AC:15 + Dex modifier (max 2)
-While wearing this armor, you have a swimming speed equal to your walking speed. In addition, whenever you start your turn underwater with 0 hit points, the armor causes you to rise 60 feet toward the surface. The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Medium Armour,Mariner's Armour,15+Dex (Max 2),,,"Get wet, punch dolphins, but probably get punched back.",FALSE,FALSE
-Half Plate,,,Armour,Karl / Bolvard,"20x Bronze
-20x Silver",FALSE,,AC:15 + Dex modifier (max 2),TRUE,,Bolvard's Anvil,Armour,Medium Armour,,15+Dex (Max 2),,,,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
+
+Half plate consists of shaped metal plates that cover most of the wearer’s body. It does not include leg protection beyond simple greaves that are attached with leather straps.
+
+
+While wearing this armor, you have a Swim Speed equal to your Speed. In addition, if you start your turn underwater with 0 Hit Points, you immediately regain 1d4 Hit Points. The armor can’t heal anyone again until the next dawn.
+
+The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Medium Armour,Mariner's Armour,15+Dex (Max 2),,,"Get wet, punch dolphins.",FALSE,FALSE
+Mariner's Chain Mail Armour,,,Armour,Karl / Bolvard,"1x Chainmail
+10x Mithral
+1x Potion of Water Breathing",TRUE,,"AC:16
+Made of interlocking metal rings, chain mail includes a layer of quilted fabric worn underneath the mail to prevent chafing and to cushion the impact of blows. The suit includes gauntlets.
+
+While wearing this armor, you have a Swim Speed equal to your Speed. In addition, if you start your turn underwater with 0 Hit Points, you immediately regain 1d4 Hit Points. The armor can’t heal anyone again until the next dawn.
+
+The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,Mariner's Armour,16,,,"Get wet, punch dolphins.",,
+Mariner's Chain Shirt Armour,,,Armour,Karl / Bolvard,"20x Iron
+10x Mithral
+1x Potion of Water Breathing
+",TRUE,,"AC: 13 + Dex modifier (max 2)
+
+Made of interlocking metal rings, a chain shirt is worn between layers of clothing or leather. This armor offers modest protection to the wearer’s upper body and allows the sound of the rings rubbing against one another to be muffled by outer layers.
+
+While wearing this armor, you have a Swim Speed equal to your Speed. In addition, if you start your turn underwater with 0 Hit Points, you immediately regain 1d4 Hit Points. The armor can’t heal anyone again until the next dawn.
+
+The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Medium Armour,Mariner's Armour,13 + Dex modifier (max 2),,,"Get wet, punch dolphins.",FALSE,FALSE
+Mariner's Breast Plate Armour,,,Armour,Karl / Bolvard,"20x Iron
+20x Tin
+10x Mithral
+1x Potion of Water Breathing
+",TRUE,,"AC: 14 + Dex Modifier (max 2)
+This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer’s vital organs while leaving the wearer relatively unencumbered.
+
+While wearing this armor, you have a Swim Speed equal to your Speed. In addition, if you start your turn underwater with 0 Hit Points, you immediately regain 1d4 Hit Points. The armor can’t heal anyone again until the next dawn.
+
+The armor is decorated with fish and shell motifs.
+",TRUE,Uncommon,Bolvard's Anvil,Armour,Medium Armour,Mariner's Armour,14+ Dex Modifier (Max 2),,,"Get wet, punch dolphins.",FALSE,FALSE
+Breast Plate,,,Armour,Karl / Bolvard,"20x Iron
+20x Tin",FALSE,,"AC: 14 + Dex Modifier (max 2)
+This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer’s vital organs while leaving the wearer relatively unencumbered.",TRUE,,Bolvard's Anvil,Armour,Medium Armour,,14+ Dex Modifier (Max 2),,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
