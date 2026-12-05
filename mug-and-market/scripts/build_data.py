@@ -45,8 +45,17 @@ def read_csv(name):
     return [{h: v for h, v in zip(headers, r)} for r in rows[1:]]
 
 
+SHEET_ERRORS = re.compile(r"^#(ERROR!|NAME\?|VALUE!|REF!|N/A|DIV/0!|NUM!|NULL!)$")
+SHEET_ERROR_CELLS = []
+
+
 def cell(row, header):
-    return (row.get(key(header)) or "").strip()
+    v = (row.get(key(header)) or "").strip()
+    if SHEET_ERRORS.match(v):
+        # e.g. a cell starting with "+" or "=" that Sheets read as a formula
+        SHEET_ERROR_CELLS.append((row.get(key("Item")) or row.get(key("Group")) or "?", header, v))
+        return ""
+    return v
 
 
 def key(name):
@@ -348,6 +357,8 @@ def main():
             "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"), "elements": elements,
             "perk": cell(row, "Perk"),
         })
+    for name, header, v in dict.fromkeys(SHEET_ERROR_CELLS):
+        report.add("Cells showing a sheet error (left blank; start the text with ' if it begins with + or =)", f'{name}, {header}: {v}')
     for raw, where in sorted(missing.items()):
         if not re.fullmatch(r"gold pieces?", raw, re.I):
             report.add("Materials with no rarity (shown as Common; add them to Other materials)", f'"{raw}" (first used in {where})')
