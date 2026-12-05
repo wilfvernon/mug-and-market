@@ -185,7 +185,7 @@
       // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
       body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
         const st = splitStat(it.groupStat);
-        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}${it.attuned && !g.attuned ? ` <span class="att">(Attuned)</span>` : ""}</span>${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
+        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${it.attuned && !g.attuned ? `<span class="att">(Attuned)</span>` : ""}${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
