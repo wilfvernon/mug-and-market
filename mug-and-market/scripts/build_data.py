@@ -35,7 +35,7 @@ OUT = ROOT / "data" / "items.json"
 LAYOUT = ROOT / "data" / "layout.json"
 FIRST_SEEN = SHEETS / "first-seen.json"   # when each item first appeared, for the "New" tag
 NEW_DAYS = 30                             # how long an item counts as new
-FEATURED_MAX = 3                          # the home page shows at most this many featured items
+FEATURED_MAX = 5                          # the home page shows this many featured items
 
 RARITIES = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"]
 

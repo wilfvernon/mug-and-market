@@ -145,7 +145,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
         <div class="grid two">
           <label class="check"><input type="checkbox" name="inStore"${it.inStore ? " checked" : ""}> Show in the store</label>
           <label class="check"><input type="checkbox" name="attuned"${it.attuned ? " checked" : ""}> Needs attunement</label>
-          <label class="check"><input type="checkbox" name="featured"${it.featured ? " checked" : ""}> Always feature on the home page (max 3; new items fill any space)</label>
+          <label class="check"><input type="checkbox" name="featured"${it.featured ? " checked" : ""}> Always feature on the home page (5 spaces; new items fill the rest)</label>
         </div>
         <fieldset class="els"><legend>Element <span class="hint">(colours the edge of the item's row on the site)</span></legend><div class="grid two">${(data.elements || []).map((e) => `<label class="check"><input type="checkbox" name="el" value="${esc(e)}"${String(it.element || "").split(",").map((x) => x.trim().toLowerCase()).includes(e.toLowerCase()) ? " checked" : ""}> ${esc(e)}</label>`).join("")}</div></fieldset>
         <label class="f"><span><b>Perk</b> (one short line under the name in lists; leave blank for items in a set)</span><input type="text" name="perk" maxlength="60" value="${esc(it.perk || "")}" placeholder="e.g. Advantage on Initiative"></label>
