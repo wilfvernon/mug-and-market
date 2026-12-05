@@ -301,7 +301,7 @@
     const i = list.findIndex((x) => x.id === it.id);
     const prev = list[i - 1], next = list[i + 1];
     const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
-    const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}">${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : ""}<div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
+    const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}"><img class="${shop.portrait ? "" : "logo"}" src="assets/img/${esc(shop.portrait || shop.logo)}" alt=""><div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
     return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
       <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.perk ? `<p class="lede">${esc(it.perk)}</p>` : ""}${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
       ${says}
