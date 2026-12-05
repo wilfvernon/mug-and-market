@@ -286,7 +286,7 @@ Devotee’s Censer,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x Flail
 Damage Type: Bludgeoning
 Description: The rounded head of this flail is perforated with tiny holes, arranged in symbols and patterns. The flail counts as a holy symbol for you. When you hit with an attack using this magic flail, the target takes an extra 1d8 radiant damage.
 
-As a bonus action, you can speak the command word to cause the flail to emanate a thin cloud of incense out to 10 feet for 1 minute. At the start of each of your turns, you and any other creatures in the incense each regain 1d4 hit points. This property can't be used again until the next dawn.",TRUE,Rare,Bolvard's Anvil,Maces,Maces,,1d8 +1d8 Radiant,,Radiant,Radiant smites and healing smoke,FALSE,FALSE
+As a bonus action, you can speak the command word to cause the flail to emanate a thin cloud of incense out to 10 feet for 1 minute. At the start of each of your turns, you and any other creatures in the incense each regain 1d4 hit points. This property can't be used again until the next dawn.",TRUE,Rare,Bolvard's Anvil,Maces,Maces,,1d8 +1d8 Radiant,,Radiant,Radiant hits and healing smoke,FALSE,FALSE
 Driftglobe,FALSE,FALSE,Magical Item,Karl / Bolvard,"11x Sunstone 
 11x Air Elemental Essence",FALSE,,"This small sphere of thick glass weighs 1 pound. If you are within 60 feet of it, you can speak its command word and cause it to emanate the Light or Daylight spell. Once used, the Daylight effect can't be used again until the next dawn.
 
@@ -594,7 +594,7 @@ Curse. This weapon is cursed, and becoming attuned to it extends the curse to yo
 
 Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.
 
-While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,"Rage on tap, curse attached",FALSE,FALSE
+While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",TRUE,Rare,Slashin' Stevens,Axes,Axes,,1d6/1d12+1,,,"More HP, less self-control",FALSE,FALSE
 Timewarped Axe,FALSE,FALSE,Weapon,Lydia / Steven,"1x Axe
 30x Aberrant Extract
 20x Undying Energy
@@ -645,7 +645,7 @@ Whenever another creature damages you while the weapon is in your possession, yo
 
 While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.
 
-Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,"Rage on tap, curse attached",FALSE,FALSE
+Damage: 1d10+1 Slashing | Heavy, Reach, Two-Handed | Mastery: Cleave",TRUE,Rare,Slashin' Stevens,Halberds,Halberds,,1d10+1,,,"More HP, less self-control",FALSE,FALSE
 Warmhearth Stew,FALSE,FALSE,Potion,Wilf / 9B4R,"2x Oak
 15x Fire Flower
 10x Bone
