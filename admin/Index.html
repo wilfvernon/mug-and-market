@@ -124,7 +124,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     });
   }
 
-  const blank = { row: null, name: "", shop: "", section: "", rarity: "Common", type: "Magical Item", attuned: false, inStore: true, note: "", description: "", ingredients: "", group: "", groupLabel: "", groupStat: "", quote: "", element: "", perk: "", crafter: "", craftable: false, inStock: false };
+  const blank = { row: null, name: "", shop: "", section: "", rarity: "Common", type: "Magical Item", attuned: false, inStore: true, note: "", description: "", ingredients: "", group: "", groupLabel: "", groupStat: "", quote: "", element: "", perk: "", crafter: "", craftable: false, inStock: false, featured: false, isNew: false };
 
   function edit(it) {
     current = { ...it };
@@ -145,6 +145,8 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
         <div class="grid two">
           <label class="check"><input type="checkbox" name="inStore"${it.inStore ? " checked" : ""}> Show in the store</label>
           <label class="check"><input type="checkbox" name="attuned"${it.attuned ? " checked" : ""}> Needs attunement</label>
+          <label class="check"><input type="checkbox" name="featured"${it.featured ? " checked" : ""}> Featured on the home page (max 3)</label>
+          <label class="check"><input type="checkbox" name="isNew"${it.isNew ? " checked" : ""}> Keep the "New" tag on</label>
         </div>
         <fieldset class="els"><legend>Element <span class="hint">(colours the edge of the item's row on the site)</span></legend><div class="grid two">${(data.elements || []).map((e) => `<label class="check"><input type="checkbox" name="el" value="${esc(e)}"${String(it.element || "").split(",").map((x) => x.trim().toLowerCase()).includes(e.toLowerCase()) ? " checked" : ""}> ${esc(e)}</label>`).join("")}</div></fieldset>
         <label class="f"><span><b>Perk</b> (one short line under the name in lists; leave blank for items in a set)</span><input type="text" name="perk" maxlength="60" value="${esc(it.perk || "")}" placeholder="e.g. Advantage on Initiative"></label>
@@ -200,7 +202,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   function collect() {
     const f = $("f"), out = {};
     for (const k of ["name", "shop", "section", "rarity", "type", "note", "description", "group", "groupLabel", "groupStat", "quote", "crafter", "perk"]) out[k] = f[k].value.trim();
-    for (const k of ["inStore", "attuned", "craftable", "inStock"]) out[k] = f[k].checked;
+    for (const k of ["inStore", "attuned", "craftable", "inStock", "featured", "isNew"]) out[k] = f[k].checked;
     out.element = [...f.querySelectorAll('input[name="el"]:checked')].map((x) => x.value).join(", ");
     const lines = [], problems = [], unknown = [];
     for (const r of $("ings").querySelectorAll(".ing")) {

@@ -25,9 +25,9 @@ const FIELDS = {
   crafter: 'Who can Craft it', ingredients: 'Ingredients', attuned: 'Attunement',
   note: 'Pre-Requisite', description: 'Description', inStore: 'In store page',
   rarity: 'Rarity', shop: 'Shop', section: 'Section', group: 'Group',
-  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote', element: 'Element', perk: 'Perk'
+  groupLabel: 'Group label', groupStat: 'Group stat', quote: 'Quote', element: 'Element', perk: 'Perk', featured: 'Featured', isNew: 'New'
 };
-const BOOLEAN_FIELDS = ['craftable', 'inStock', 'attuned', 'inStore'];
+const BOOLEAN_FIELDS = ['craftable', 'inStock', 'attuned', 'inStore', 'featured', 'isNew'];
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
