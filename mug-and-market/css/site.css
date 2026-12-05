@@ -462,3 +462,6 @@ img.shown { animation: fade .35s ease-out; }
 .tide-row:hover .n { text-decoration: underline; text-underline-offset: 3px; }
 .tide-row:active { background: rgba(255, 255, 255, .06); }
 .tide-row[aria-current] { background: rgba(255, 255, 255, .1); }
+/* +Dex and its cap use the same label face as "(Attuned)" */
+.stat.ac-dex .plus, .tide-row .stat.ac-dex .plus { margin-top: 3px; font: 400 15px/1.1 var(--f-label); }
+.stat.ac-dex .dex-max, .tide-row .stat.ac-dex .dex-max { margin-top: 1px; font: 400 13px/1.1 var(--f-label); letter-spacing: 0; text-transform: none; }
