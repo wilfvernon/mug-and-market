@@ -410,11 +410,7 @@ img.shown { animation: fade .35s ease-out; }
 .is-closed { position: relative; }
 .is-closed .shop-head .logo { filter: grayscale(1) brightness(.7) drop-shadow(0 3px 6px rgba(0, 0, 0, .5)); }
 .is-closed .shop-head .two, .is-closed .shop-head .cat { opacity: .55; }
-.closed-sign .cs-board { position: absolute; top: 34px; right: 6%; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 9px; background: #8e2f2a; border: 3px solid var(--gold-dark); box-shadow: 0 8px 18px rgba(0, 0, 0, .55); transform: rotate(-5deg); transform-origin: 50% -26px; color: var(--cream); pointer-events: none; }
-.closed-sign .cs-board::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 100%; height: 26px; background:
-  linear-gradient(to top right, transparent calc(50% - 1px), var(--gold) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
-  linear-gradient(to top left, transparent calc(50% - 1px), var(--gold) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat; margin-bottom: 3px; }
-.closed-sign .cs-board::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + 26px); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--gold); }
+.closed-sign .cs-board { position: absolute; top: 34px; right: 6%; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 8px 16px 9px; background: #8e2f2a; border: 3px solid var(--gold-dark); box-shadow: 0 8px 18px rgba(0, 0, 0, .55); transform: rotate(-5deg); color: var(--cream); pointer-events: none; }
 .closed-sign b { font: 400 30px/1 var(--f-title); letter-spacing: .12em; text-transform: uppercase; }
 .closed-sign .cs-board span { margin-top: 3px; font: 600 11px/1.2 var(--f-body); letter-spacing: .04em; white-space: nowrap; }
 .closed-sign .cs-note { margin: -4px 0 18px; padding: 10px 12px; border-left: 4px solid #b23b33; background: rgba(178, 59, 51, .16); font-size: 15px; line-height: 1.4; }
