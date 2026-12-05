@@ -251,14 +251,27 @@
         <span class="n">${nameOf(it)}</span>${rowSub(it)}</a>`; }).join("")}</div>${dots}</div>`;
   }
   // Carousel dots follow the swipe (phones only; desktop shows all three side by side)
+  // Auto-advance: every 6 seconds while the carousel is on screen. Stops for good once someone touches,
+  // scrolls, clicks or tabs into it, and never runs for people who ask their device to reduce motion.
+  let featTimer = null;
   function watchFeatured() {
+    clearInterval(featTimer); featTimer = null;
     const row = app.querySelector(".featured"), dots = app.querySelectorAll(".feat-dots span");
     if (!row || !dots.length) return;
-    row.addEventListener("scroll", () => {
-      const cards = [...row.children];
-      const i = cards.reduce((best, c, j) => Math.abs(c.offsetLeft - row.scrollLeft) < Math.abs(cards[best].offsetLeft - row.scrollLeft) ? j : best, 0);
-      dots.forEach((d, j) => d.classList.toggle("on", j === i));
-    }, { passive: true });
+    const cards = [...row.children];
+    const current = () => cards.reduce((best, c, j) => Math.abs(c.offsetLeft - cards[0].offsetLeft - row.scrollLeft) < Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - row.scrollLeft) ? j : best, 0);
+    row.addEventListener("scroll", () => { const i = current(); dots.forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false, stopped = false;
+    const stop = () => { stopped = true; clearInterval(featTimer); featTimer = null; };
+    for (const ev of ["pointerdown", "touchstart", "wheel", "keydown", "focusin"]) row.addEventListener(ev, stop, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.6 }).observe(row);
+    featTimer = setInterval(() => {
+      if (stopped || !visible || document.hidden || !row.isConnected || row.scrollWidth <= row.clientWidth + 4) return;
+      const next = (current() + 1) % cards.length;
+      row.scrollTo({ left: cards[next].offsetLeft - cards[0].offsetLeft, behavior: "smooth" });
+    }, 6000);
   }
 
   function shopHead(shop) {
