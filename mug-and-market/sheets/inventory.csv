@@ -241,8 +241,8 @@ Devil's Due,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Viol
 You can also change the damage type of Bard spells to Necrotic while attuned to this viol.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,Necrotic,Hold Person with a painful encore,FALSE,FALSE
 Ear Horn of Hearing,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Horn
 2x Air Elemental Essence",FALSE,,"While held up to your ear, this horn suppresses the effects of the deafened condition on you, allowing you to hear normally.",TRUE,Common,Nimbus Niceties,Wearables,,,,,,Pardon?,FALSE,FALSE
-Ring,FALSE,FALSE,Component,Harry / Ozmeros,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,A gold band for sealing letters,FALSE,FALSE
-Ring of Animal Influence,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring,FALSE,FALSE,Component,William / Hugo,5x Gold,FALSE,,"A plain gold band with a distinctive design carved into it. When you press this ring into warm sealing wax, you leave an identifying mark.",TRUE,Common,Mortal Coil,Rings,,,,,,A gold band for sealing letters,FALSE,FALSE
+Ring of Animal Influence,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 18x Fur
 18x Feather
 18x Scale
@@ -250,27 +250,27 @@ Ring of Animal Influence,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 Animal Friendship 
 Fear (affects Beasts only) 
 Speak with Animals",TRUE,Rare,Mortal Coil,Rings,,,,,,"Charm, frighten or chat with animals",FALSE,FALSE
-Ring of Evasion,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Evasion,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Feather
 20x Invisible Essence
 20x Fairy Dust",TRUE,,"This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. When you fail a Dexterity saving throw while wearing the ring, you can take a Reaction to expend 1 charge to succeed on that save instead.",TRUE,Rare,Mortal Coil,Rings,,,,,,Three free passes on Dex saves,FALSE,FALSE
 Ring of Jumping,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 15x Air Elemental Essence
 10x Starflower",TRUE,,"While wearing this ring, you can cast Jump from it, but can target only yourself when you do so.",TRUE,Uncommon,Mortal Coil,Rings,,,,,,"Jump, whenever you like",FALSE,FALSE
-Ring of Mind Shielding,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Mind Shielding,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Moonstone
 5x Sapphire",TRUE,,"While wearing this ring, you are immune to magic that allows other creatures to read your thoughts, determine whether you are lying, know your alignment, or know your creature type. Creatures can telepathically communicate with you only if you allow it.
 
 You can take a Magic action to cause the ring to become imperceptible until you take another Magic action to make it perceptible, until you remove the ring, or until you die.
 
 If you die while wearing the ring, your soul enters it, unless it already houses a soul. You can remain in the ring or depart for the afterlife. As long as your soul is in the ring, you can telepathically communicate with any creature wearing it. A wearer can’t prevent this telepathic communication.",TRUE,Uncommon,Mortal Coil,Rings,,,,,,No one reads your mind,FALSE,FALSE
-Ring of Protection,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Protection,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 50x Earth Elemental Essence
 30x Starflower",TRUE,,You gain a +1 bonus to Armor Class and saving throws while wearing this ring.,TRUE,Rare,Mortal Coil,Rings,,,,,,+1 to AC and saving throws,FALSE,FALSE
-Ring of Swimming,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Swimming,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 15x Water Elemental Essence
 15x Water Lily",FALSE,,You have a Swim Speed of 40 feet while wearing this ring.,TRUE,Uncommon,Mortal Coil,Rings,,,,,,Cheaper than swimming lessons,FALSE,FALSE
-Ring of Warmth,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Warmth,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Fire Elemental Essence
 20x Sunstone",TRUE,,"If you take Cold damage while wearing this ring, the ring reduces the damage you take by 2d8.
 
@@ -287,11 +287,11 @@ Damage Type: Bludgeoning
 Description: The rounded head of this flail is perforated with tiny holes, arranged in symbols and patterns. The flail counts as a holy symbol for you. When you hit with an attack using this magic flail, the target takes an extra 1d8 radiant damage.
 
 As a bonus action, you can speak the command word to cause the flail to emanate a thin cloud of incense out to 10 feet for 1 minute. At the start of each of your turns, you and any other creatures in the incense each regain 1d4 hit points. This property can't be used again until the next dawn.",TRUE,Rare,Bolvard's Anvil,Maces,Maces,,1d8 +1d8 Radiant,,Radiant,Radiant hits and healing smoke,FALSE,FALSE
-Driftglobe,FALSE,FALSE,Magical Item,Karl / Bolvard,"11x Sunstone 
+Driftglobe,FALSE,FALSE,Magical Item,Harry / Ozmeros,"11x Sunstone 
 11x Air Elemental Essence",FALSE,,"This small sphere of thick glass weighs 1 pound. If you are within 60 feet of it, you can speak its command word and cause it to emanate the Light or Daylight spell. Once used, the Daylight effect can't be used again until the next dawn.
 
 You can speak another command word as an action to make the illuminated globe rise into the air and float no more than 5 feet off the ground. The globe hovers in this way until you or another creature grasps it. If you move more than 60 feet from the hovering globe, it follows you until it is within 60 feet of you. It takes the shortest route to do so. If prevented from moving, the globe sinks gently to the ground and becomes inactive, and its light winks out.",TRUE,Uncommon,Nimbus Niceties,Trinkets,,,,,,A lantern that follows you,FALSE,FALSE
-"Elemental Essence Shard, Air",FALSE,FALSE,Magical Item,Karl / Bolvard,"1x Crystal
+"Elemental Essence Shard, Air",FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Crystal
 55x Air Elemental Essence ",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
 When you use a Metamagic option on a spell while you are holding or wearing the shard, you can immediately fly up to 60 feet without provoking opportunity attacks.",TRUE,Rare,Nimbus Niceties,Trinkets,,,,,,Flies you up when you use Metamagic,FALSE,FALSE
@@ -325,7 +325,7 @@ Greatsword of Wounding,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x great sword
 Damage Type: Slashing
 Properties: Heavy, Two-Handed
 When you hit a creature with an attack using this magic weapon, the target takes an extra 2d6 Necrotic damage and must succeed on a DC 15 Constitution saving throw or be unable to regain Hit Points for 1 hour. The target repeats the save at the end of each of its turns, ending the effect on itself on a success.",TRUE,Rare,Bolvard's Anvil,Swords,Swords,,2d6 +2d6 Necrotic,,Necrotic,Wounds that refuse to heal,FALSE,FALSE
-Ioun Stone of Agility,FALSE,FALSE,Magical Item,Karl / Bolvard,"21 x Quartz
+Ioun Stone of Agility,FALSE,FALSE,Magical Item,Harry / Ozmeros,"21 x Quartz
 60x Feather
 50x Air Elemental Essence",TRUE,,"Your Dexterity score increases by 2, to a maximum of 20, whilst this deep red sphere orbits your head. ",TRUE,Very Rare,Nimbus Niceties,Wearables,,,,,,A circling stone for quicker hands,FALSE,FALSE
 Mace,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x helve
