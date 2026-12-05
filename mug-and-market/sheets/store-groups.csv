@@ -14,3 +14,6 @@ Shields,Bolvard's Anvil,stat,AC,FALSE,**+2 AC** while you hold one. One shield a
 Weapons,Nimbus Niceties,stat,Damage,FALSE,"**Piercing**, Thrown",,,,,,
 Axes,Slashin' Stevens,stat,Damage,FALSE,"**Slashing**: Handaxe **1d6** (Light, Thrown) or Greataxe **1d12** (Heavy, Two-Handed)",,,,,,
 Halberds,Slashin' Stevens,stat,Damage,FALSE,"**Slashing**: Heavy, Reach, Two-Handed, Mastery: **Cleave**",,,,,,
+,,,,,,,,,,,
+Elemental Essence Shards,Nimbus Niceties,quad,,TRUE,"Attune as a **Sorcerer** and use one as a spellcasting focus. When you use **Metamagic** while holding it, the shard's element adds its own effect.",,,,,,
+Outer Essence Shards,Nimbus Niceties,list,,TRUE,"Crystals from the **Outer Planes**. Attune as a **Sorcerer**, then use **Metamagic** to call on the plane's nature.",,,,,,

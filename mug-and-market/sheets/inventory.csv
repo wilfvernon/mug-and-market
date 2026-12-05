@@ -294,7 +294,7 @@ You can speak another command word as an action to make the illuminated globe ri
 "Elemental Essence Shard, Air",FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Crystal
 55x Air Elemental Essence ",TRUE,,"This crackling crystal contains the essence of an elemental plane. As an action, you can attach the shard to a Tiny object (such as a weapon or a piece of jewellery) or detach it. It falls off if your attunement to it ends. You can use the shard as a spellcasting focus while you hold or wear it.
 
-When you use a Metamagic option on a spell while you are holding or wearing the shard, you can immediately fly up to 60 feet without provoking opportunity attacks.",TRUE,Rare,Nimbus Niceties,Curios,,,,,,Flies you up when you use Metamagic,FALSE,FALSE
+When you use a Metamagic option on a spell while you are holding or wearing the shard, you can immediately fly up to 60 feet without provoking opportunity attacks.",TRUE,Rare,Nimbus Niceties,Shards,Elemental Essence Shards,Air,,,,Flies you up when you use Metamagic,FALSE,FALSE
 Flame Tongue Greatsword,FALSE,FALSE,Weapon,Karl / Bolvard,"1 x great sword
 33 x fire elemental
 33 x fire flower",TRUE,,"Damage: 2d6 (+2d6 Fire)
