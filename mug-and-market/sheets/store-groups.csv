@@ -17,3 +17,5 @@ Halberds,Slashin' Stevens,stat,Damage,FALSE,"**Slashing**: Heavy, Reach, Two-Han
 ,,,,,,,,,,,
 Elemental Essence Shards,Nimbus Niceties,quad,,TRUE,"Attune as a **Sorcerer** and use one as a spellcasting focus. When you use **Metamagic** while holding it, the shard's element adds its own effect.",,,,,,
 Outer Essence Shards,Nimbus Niceties,list,,TRUE,"Crystals from the **Outer Planes**. Attune as a **Sorcerer**, then use **Metamagic** to call on the plane's nature.",,,,,,
+Mariner's Armour,Bolvard's Anvil,tide,AC,FALSE,"Each suit gives you a **Swim Speed** equal to your Speed. Start your turn underwater on **0 Hit Points** and you regain **1d4**, once per dawn.
+Decorated with fish and shell motifs.",,,,,,
