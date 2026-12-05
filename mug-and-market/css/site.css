@@ -143,13 +143,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .new-tag { display: inline-block; vertical-align: 0.2em; margin-left: 6px; padding: 2px 6px 1px; background: var(--gold); color: var(--ink); font: 700 10px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
 .item-head h1 .new-tag { font-size: 12px; vertical-align: 0.5em; }
 /* Featured items on the home page */
-.featured { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; margin: 4px -18px 0; padding: 8px 18px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; scrollbar-width: none; }
+/* On phones the carousel sits in its own dark well, so cards slide in and out of a frame instead of off the panel */
+.feat-wrap { margin: 10px 0 24px; padding: 6px 0 12px; background: rgba(10, 9, 8, .55); border: 1px solid #3a3632; }
+.featured { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; margin: 0; padding: 10px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
 .featured::-webkit-scrollbar { display: none; }
 .featured > .feat { scroll-snap-align: start; }
-.feat-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0 22px; }
+.feat-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0 0; }
 .feat-dots span { width: 7px; height: 7px; border: 1px solid var(--gold-dark); transform: rotate(45deg); }
 .feat-dots span.on { background: var(--gold); border-color: var(--gold); }
-@media (min-width: 760px) { .featured { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-columns: auto; margin: 4px 0 24px; padding: 8px 6px; overflow: visible; } .feat-dots { display: none; } }
+@media (min-width: 760px) { .feat-wrap { margin: 4px 0 24px; padding: 0; background: none; border: 0; } .featured { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-columns: auto; padding: 8px 6px; overflow: visible; } .feat-dots { display: none; } }
 .feat { position: relative; display: block; margin: 0; padding: 12px 14px 13px 18px; background: rgba(20, 18, 16, .6); border: 1px solid #5b5650; text-decoration: none; color: var(--cream); }
 .feat-strip { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
 .feat-shop { display: block; margin-bottom: 4px; font: 600 11px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }

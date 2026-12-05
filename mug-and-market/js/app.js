@@ -243,10 +243,10 @@
     const list = items.filter((it) => it.featured && shopOf(it)).sort((a, b) => (a.featuredRank ?? 9) - (b.featuredRank ?? 9));
     if (!list.length) return "";
     const dots = list.length > 1 ? `<div class="feat-dots" aria-hidden="true">${list.map((_, i) => `<span${i ? "" : ' class="on"'}></span>`).join("")}</div>` : "";
-    return `${two(["Featured", "Items"], "h2", "two h2")}<div class="featured" tabindex="0" aria-label="Featured items, scroll sideways">${list.map((it) => { const shop = shopOf(it), els = elementsOf(it);
+    return `${two(["Featured", "Items"], "h2", "two h2")}<div class="feat-wrap"><div class="featured" tabindex="0" aria-label="Featured items, scroll sideways">${list.map((it) => { const shop = shopOf(it), els = elementsOf(it);
       return `<a class="feat bracket" href="${itemHref(shop, it)}" style="--rc:${rarityVar(it.rarity)};--shop:${esc(shop.colour)}">${els.length ? `<span class="feat-strip" style="background:${elStrip(els)}"></span>` : ""}
         <span class="feat-shop">${esc(shop.partner ? shop.name : shop.category.join(" "))}</span>
-        <span class="n">${nameOf(it)}</span>${rowSub(it)}</a>`; }).join("")}</div>${dots}`;
+        <span class="n">${nameOf(it)}</span>${rowSub(it)}</a>`; }).join("")}</div>${dots}</div>`;
   }
   // Carousel dots follow the swipe (phones only; desktop shows all three side by side)
   function watchFeatured() {
