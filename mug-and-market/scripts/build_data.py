@@ -346,6 +346,7 @@ def main():
             "description": cell(row, "Description").replace("\r\n", "\n"),
             "materials": materials, "section": sec, "group": group, "groupLabel": label,
             "groupStat": cell(row, "Group stat"), "quote": cell(row, "Quote"), "elements": elements,
+            "perk": cell(row, "Perk"),
         })
     for raw, where in sorted(missing.items()):
         if not re.fullmatch(r"gold pieces?", raw, re.I):

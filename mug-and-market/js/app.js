@@ -30,6 +30,8 @@
   const byRarity = (a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) || a.name.localeCompare(b.name);
   const two = (pair, tag = "h1", cls = "two") => `<${tag} class="${cls}"><span>${esc(pair[0])}</span>${pair[1] ? `<span>${esc(pair[1])}</span>` : ""}</${tag}>`;
   const meta = (it) => `<span class="rar">${esc(it.rarity)}</span>${it.attuned ? " · (Attuned)" : ""}`;
+  // Second and third lines of a list row: "(Attuned)" then the short perk. Rarity is carried by the name's colour.
+  const rowSub = (it, hideAtt) => `${it.attuned && !hideAtt ? `<span class="att">(Attuned)</span>` : ""}${it.perk ? `<span class="perk">${esc(it.perk)}</span>` : ""}`;
   const itemHref = (shop, it) => `#${shop.id}--${it.id}`;
 
   // ---- description formatting ----
@@ -185,7 +187,7 @@
       // Compact rows: name and a short perk (Group label) on the left, the stat (Group stat) in a badge on the right
       body = `<div class="list">${b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
         const st = splitStat(it.groupStat);
-        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${it.attuned && !g.attuned ? `<span class="att">(Attuned)</span>` : ""}${it.groupLabel ? `<span class="perk">${esc(it.groupLabel)}</span>` : ""}</span>
+        return `<a class="li stat-row" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.name)}</span>${rowSub(it, g.attuned)}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "yinyang" && b.members.length === 2) {
       // A matched pair: first member on a black tile, second on a white one
@@ -194,7 +196,7 @@
           <span class="dt">${esc(it.label)}</span><span class="tm">${matSpans(it.materials)}</span></a>`;
       body = `<div class="yy">${half(dark, "dark")}${half(light, "light")}</div>`;
     } else if (g.layout !== "tiers") { // "list", or anything unrecognised
-      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span><span class="meta" style="display:block">${meta(it)}</span></span></a>`).join("")}</div>`;
+      body = `<div class="list">${b.members.slice().sort(byRarity).map((it) => `<a class="li" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${esc(it.label)}</span>${rowSub(it, g.attuned)}</span></a>`).join("")}</div>`;
     } else if (g.layout === "tiers") {
       body = b.members.slice().sort(byRarity).map((it) => `<a class="tier" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}">
           <span class="n">${esc(it.label)}</span>
@@ -275,7 +277,7 @@
       const flush = () => { if (run.length) { html += `<div class="list">${run.join("")}</div>`; run = []; } };
       for (const e of list) {
         if (e.group) { flush(); html += groupBlock(shop, e); continue; }
-        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span><span class="meta" style="display:block">${meta(e)}</span></span></a>`);
+        run.push(`<a class="li" href="${itemHref(shop, e)}"${elAttr(e)}--rc:${rarityVar(e.rarity)}"><span><span class="n">${esc(e.name)}</span>${rowSub(e)}</span></a>`);
       }
       flush();
       body = html || "<p>No items in this shop yet.</p>";
@@ -301,7 +303,7 @@
     const q = it.quote ? { who: shop.partner ? shop.partner[0] : shop.name, text: it.quote } : null;
     const says = q ? `<div class="bracket says" style="--shop:${esc(shop.colour)}">${shop.portrait ? `<img src="assets/img/${esc(shop.portrait)}" alt="">` : ""}<div class="quote" style="margin:0"><b>${esc(q.who)} says:</b>“${esc(q.text)}”</div></div>` : "";
     return `<div style="--rc:${rarityVar(it.rarity)}">${back || ""}
-      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
+      <div class="item-head"><h1>${esc(it.name)}</h1><div class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</div>${it.perk ? `<p class="lede">${esc(it.perk)}</p>` : ""}${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}${elHead(it)}</div>
       ${says}
       <div class="desc">${description(it.description)}</div>
       <section class="mats"><h2>Materials</h2><div class="rows">${it.materials.map((m) => {
@@ -376,7 +378,7 @@
       for (const { it, shop } of hits) {
         const l = it.name[0].toUpperCase();
         if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
-        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="meta">${meta(it)}${it.type ? ` · <span class="type">${esc(it.type)}</span>` : ""}</span></a>`;
+        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${esc(it.name)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span></a>`;
       }
       box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
       document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
