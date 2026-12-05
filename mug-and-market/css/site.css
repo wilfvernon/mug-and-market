@@ -172,7 +172,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .feat .perk { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .feat:hover .n { text-decoration: underline; text-underline-offset: 3px; }
 /* Quad: four tiles in a 2×2, each in its element's colours, split by a thin gold cross */
-.quad { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--gold-dark); border: 1px solid var(--gold-dark); }
+.quad { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 3px; background: var(--gold-dark); border: 1px solid var(--gold-dark); }
 .quad:not(.full) { background: none; border: 0; gap: 8px; }
 .quad-tile { display: grid; align-content: start; gap: 8px; padding: 14px 14px 16px; min-height: 140px; text-decoration: none; background: var(--qb); color: var(--qt); }
 .quad-tile .glyph { width: 26px; height: 26px; opacity: .85; }
@@ -181,6 +181,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .quad-tile .tm span { color: inherit !important; }
 .quad-tile .tm span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
 .quad-tile:hover { filter: brightness(1.08); }
+.quad.full .quad-tile:nth-child(even) { padding-left: 28px; }  /* keep text clear of the centre ring */
+.quad.full .quad-tile:nth-child(odd) { padding-right: 24px; }
+/* A thin gold ring where the lines cross, like the circle round the four elements in alchemy diagrams */
+.quad-ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px solid var(--gold-dark); border-radius: 50%; pointer-events: none; }
 .q-air { --qb: #dfe9ea; --qt: #24323a; }
 .q-fire { --qb: #eb6b34; --qt: #fff6e2; }
 .q-water { --qb: #2f6f9f; --qt: #fff6e2; }
