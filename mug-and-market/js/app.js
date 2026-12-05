@@ -210,13 +210,14 @@
         return `<a class="li stat-row" href="${itemHref(shop, it)}"${off(it)}${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it)}</span>${rowSub(it, g.attuned)}</span>
           ${same ? "" : statHtml(st, g.statLabel)}</a>`; }).join("")}</div>`;
     } else if (g.layout === "tide") {
-      // Under the sea: one panel of water, lightest armour near the surface and the heaviest sunk to the bottom.
-      // Medium or heavy is read from the stat: anything that adds Dex is medium.
-      const rows = b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c)).map((it) => {
-        const st = splitStat(it.groupStat), medium = /dex/i.test(it.groupStat || "");
-        return `<a class="tide-row" href="${itemHref(shop, it)}"${off(it)} style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it, it.label)}</span><span class="wt">${medium ? "Medium" : "Heavy"}</span></span>${statHtml(st, g.statLabel)}</a>`;
-      }).join("");
-      body = `<div class="tide"><span class="tide-wash" aria-hidden="true"></span><span class="tide-bubbles" aria-hidden="true"></span>${intro ? `<div class="tide-note">${intro}</div>` : ""}${rows}</div>`;
+      // Under the sea: lightest armour near the surface, heaviest sunk to the bottom. Each row is a slice of the
+      // same sea, so the water darkens from row to row. Medium or heavy is read from the stat (adds Dex = medium).
+      const list = b.members.slice().sort((a, c) => statValue(a.groupStat) - statValue(c.groupStat) || byRarity(a, c));
+      const sea = (t) => { const top = [31, 122, 138], deep = [6, 33, 46]; return `rgb(${top.map((v, k) => Math.round(v + (deep[k] - v) * t)).join(",")})`; };
+      body = `<div class="list tide">${list.map((it, i) => {
+        const medium = /dex/i.test(it.groupStat || "");
+        return `<a class="li tide-row" href="${itemHref(shop, it)}"${off(it)} style="--rc:${rarityVar(it.rarity)};--sea-a:${sea(i / list.length)};--sea-b:${sea((i + 1) / list.length)}"><span><span class="n">${nameOf(it, it.label)}</span><span class="wt">${medium ? "Medium" : "Heavy"}</span></span>${statHtml(splitStat(it.groupStat), g.statLabel)}</a>`;
+      }).join("")}</div>`;
     } else if (g.layout === "quad") {
       // Four of a kind (the classical elements): a 2×2 of coloured tiles split by a thin gold cross
       const order = (it) => { const i = QUAD_ORDER.indexOf((it.label || "").toLowerCase()); return i < 0 ? 99 : i; };
@@ -240,7 +241,7 @@
     const aside = g.aside ? `<div class="bracket"><h3>${esc(g.aside.title)}</h3><p>${rich(g.aside.text)}</p>${g.aside.link ? `<p><a href="#${shop.id}--${esc(g.aside.link)}">See the ${esc(g.aside.title.replace(/^Need an? |\?$/g, ""))}</a></p>` : ""}</div>` : "";
     return `<section class="group" id="${esc(shop.id)}-${esc(g.id)}">
       ${b.members.every((m) => sectionOf(shop, m) === g.title) ? "" : `<h2 class="group-title">${esc(g.title)}${g.attuned ? "<small>(Attuned)</small>" : ""}</h2>`}
-      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : g.layout === "tide" ? (quote || disc ? `<div class="bracket">${quote}${disc}</div>` : "") : `<div class="bracket">${intro}${quote}${disc}</div>`}
+      ${g.layout === "stat" ? (intro ? `<div class="group-note">${intro}</div>` : "") : g.layout === "tide" ? (intro ? `<div class="group-note">${intro}</div>` : "") + (quote || disc ? `<div class="bracket">${quote}${disc}</div>` : "") : `<div class="bracket">${intro}${quote}${disc}</div>`}
       ${body}${aside}</section>`;
   }
 
