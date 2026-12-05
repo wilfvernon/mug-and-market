@@ -708,9 +708,20 @@ Broom of Flying,,,Magical Item,Harry / Ozmeros,"10x Willow
 1x Potion of Flying",TRUE,,"This wooden broom functions like a mundane broom until you stand astride it and take a Magic action to make it hover beneath you, at which time it can be ridden in the air. It has a Fly Speed of 50 feet. It can carry up to 400 pounds, but its Fly Speed becomes 30 feet while carrying over 200 pounds. The broom stops hovering when you land or when you're no longer riding it.
 
 As a Magic action, you can send the broom to travel alone to a destination within 1 mile of you if you name the location and are familiar with it. The broom comes back to you when you take a Magic action and use a command word if the broom is still within 1 mile of you.",TRUE,Uncommon,Nimbus Niceties,Curios,,,,,,A broom you can ride,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
-,,,,,,,,,,,,,,,,,,,FALSE,FALSE
+Mariner's Plate Armour,,,Armour,Karl / Bolvard,"40x Bronze
+40x Silver
+10x Mithral
+1x Potion of Water Breathing",TRUE,,"AC: 18
+Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.
+
+While wearing this armor, you have a swimming speed equal to your walking speed. In addition, whenever you start your turn underwater with 0 hit points, the armor causes you to rise 60 feet toward the surface. The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Heavy Armour,Mariner's Armour,18,,,"Get wet, punch dolphins.",FALSE,FALSE
+Mariner's Half Plate Armour,,,Armour,Karl / Bolvard,"20x Bronze
+20x Silver
+10x Mithral
+1x Potion of Water Breathing",TRUE,,"AC:15 + Dex modifier (max 2)
+While wearing this armor, you have a swimming speed equal to your walking speed. In addition, whenever you start your turn underwater with 0 hit points, the armor causes you to rise 60 feet toward the surface. The armor is decorated with fish and shell motifs.",TRUE,Uncommon,Bolvard's Anvil,Armour,Medium Armour,Mariner's Armour,15+Dex (Max 2),,,"Get wet, punch dolphins, but probably get punched back.",FALSE,FALSE
+Half Plate,,,Armour,Karl / Bolvard,"20x Bronze
+20x Silver",FALSE,,AC:15 + Dex modifier (max 2),TRUE,,Bolvard's Anvil,Armour,Medium Armour,,15+Dex (Max 2),,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
