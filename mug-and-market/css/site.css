@@ -146,7 +146,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 /* Showcase: the café painting with the featured items laid over its lower half */
 .showcase { position: relative; margin: 4px 0 26px; border: 2px solid var(--gold-dark); background: #141210; }
 .showcase .art-link .art { display: block; border: 0; aspect-ratio: 3 / 2; }
-.showcase .art-link span { top: 10px; right: 10px; bottom: auto; }
+.showcase .art-link span { top: auto; right: auto; bottom: 10px; left: 10px; }  /* bottom left, clear of the café sign */
 /* The band under the painting: the same painting, blurred and dimmed, so it reads as part of the picture */
 .feat-wrap { position: relative; overflow: hidden; padding: 12px 0 12px; border-top: 1px solid var(--gold-dark); }
 .feat-wrap::before { content: ""; position: absolute; inset: -30px; background: url("../assets/img/cafe-painting.webp") center 85% / cover no-repeat; filter: blur(16px) brightness(.42) saturate(1.3); }
