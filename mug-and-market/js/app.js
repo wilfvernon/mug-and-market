@@ -300,16 +300,19 @@
     const who = (layout.closed || {})[shop.name];
     if (!who) return "";
     const away = [...new Set(items.filter((i) => i.movedFrom === shop.name).map((i) => i.shop))].map((n) => shops.find((s) => s.name === n)).filter(Boolean);
-    return `<div class="closed-sign" role="status"><span class="cs-board"><b>Closed</b><span>${esc(who)} is dead. Back soon.</span></span>
+    return `<div class="closed-sign" role="status">
       <p class="cs-note">Nothing here can be bought or made until ${esc(who)} returns.${away.map((o) => ` Some pieces are on sale at <a href="${tabHref(o, `From ${shop.name}`)}">${esc(o.name)}</a> for now.`).join("")}</p></div>`;
   }
   const isClosed = (shop) => !!(layout.closed || {})[shop.name];
+  // The logo, with the Closed board hung over its middle when the owner is dead
+  const shopLogo = (shop) => `<span class="logo-wrap"><img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}">${isClosed(shop)
+    ? `<span class="cs-board" aria-hidden="true"><b>Closed</b><span>${esc(layout.closed[shop.name])} is dead. Back soon.</span></span>` : ""}</span>`;
   function shopHead(shop) {
     return `<div class="${isClosed(shop) ? "is-closed" : ""}">${shopHeadInner(shop)}${closedSign(shop)}</div>`;
   }
   function shopHeadInner(shop) {
-    if (!shop.partner) return `<div class="shop-head no-partner">${two(shop.category)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}"></div>`;
-    return `<div class="shop-head">${two(shop.partner)}<img class="logo" src="assets/img/${esc(shop.logo)}" alt="${esc(shop.name)}">
+    if (!shop.partner) return `<div class="shop-head no-partner">${two(shop.category)}${shopLogo(shop)}</div>`;
+    return `<div class="shop-head">${two(shop.partner)}${shopLogo(shop)}
       <p class="cat"><span>${esc(shop.category[0])}</span> <span>${esc(shop.category[1])}</span></p></div>`;
   }
 
