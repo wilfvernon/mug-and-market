@@ -216,7 +216,7 @@
         const st = splitStat(it.groupStat), medium = /dex/i.test(it.groupStat || "");
         return `<a class="tide-row" href="${itemHref(shop, it)}"${off(it)} style="--rc:${rarityVar(it.rarity)}"><span><span class="n">${nameOf(it, it.label)}</span><span class="wt">${medium ? "Medium" : "Heavy"}</span></span>${statHtml(st, g.statLabel)}</a>`;
       }).join("");
-      body = `<div class="tide"><span class="tide-bubbles" aria-hidden="true"></span>${intro ? `<div class="tide-note">${intro}</div>` : ""}${rows}</div>`;
+      body = `<div class="tide"><span class="tide-wash" aria-hidden="true"></span><span class="tide-bubbles" aria-hidden="true"></span>${intro ? `<div class="tide-note">${intro}</div>` : ""}${rows}</div>`;
     } else if (g.layout === "quad") {
       // Four of a kind (the classical elements): a 2×2 of coloured tiles split by a thin gold cross
       const order = (it) => { const i = QUAD_ORDER.indexOf((it.label || "").toLowerCase()); return i < 0 ? 99 : i; };
