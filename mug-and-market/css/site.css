@@ -131,11 +131,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .tile:hover { border-color: var(--gold-dark); }
 /* Stat rows: a list row with the group's stat (e.g. Armour Class) in a small badge on the right */
 .stat-row { grid-template-columns: 1fr auto auto; padding-top: 8px; padding-bottom: 8px; }
-.stat-row .stat { min-width: 40px; text-align: right; font: 400 22px/1 var(--f-title); color: var(--cream); white-space: nowrap; }
-.stat-row .stat .plus { display: block; margin-top: 3px; font: 700 12px/1 var(--f-body); }
-.stat-row .stat.dice { font-size: 21px; }
-.stat-row .stat.dice .plus { margin-top: 2px; font: inherit; }
-.stat-row .stat small { display: block; margin-bottom: 3px; font: 600 10px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.stat-row .stat, .ix .stat { min-width: 40px; text-align: right; font: 400 22px/1 var(--f-title); color: var(--cream); white-space: nowrap; }
+.stat-row .stat .plus, .ix .stat .plus { display: block; margin-top: 3px; font: 700 12px/1 var(--f-body); }
+.stat-row .stat.dice, .ix .stat.dice { font-size: 21px; }
+.stat-row .stat.dice .plus, .ix .stat.dice .plus { margin-top: 2px; font: inherit; }
+.stat-row .stat small, .ix .stat small { display: block; margin-bottom: 3px; font: 600 10px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
 .group-note { margin: 2px 0 10px; padding-left: 10px; border-left: 2px solid var(--gold-dark); font-size: 14px; line-height: 1.45; color: var(--muted); }
 .group-note p { margin: 0; }
 .group-note b, .group-note strong { color: var(--cream); font-weight: 600; }
@@ -287,6 +287,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 14px max(12px, env(safe-area-
 .ix .meta { grid-column: 1 / -1; font-size: 15px; }
 .ix .sub { grid-column: 1 / -1; }
 .ix .sub:empty { display: none; }
+.ix.has-stat .sub { grid-column: 1; }
+.ix .stat { grid-column: 2; grid-row: 2 / span 2; justify-self: end; align-self: start; padding-top: 4px; }
 .empty { color: var(--muted); padding: 16px 0; }
 
 /* Image loading: a spinning Cogsta cog until each picture arrives, then a short fade */
@@ -387,6 +389,9 @@ img.shown { animation: fade .35s ease-out; }
   .ix .sub { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; }
   .ix .sub .att, .ix .sub .perk { margin-top: 0; }
   .ix .shop { grid-column: 3; font-size: 14px; }
+  .ix { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto 64px; }
+  .ix.has-stat .sub { grid-column: 2; }
+  .ix .stat { grid-column: 4; grid-row: 1; align-self: center; padding-top: 0; }
 
   /* Drinks page: menu and plushies side by side */
   .menu-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }

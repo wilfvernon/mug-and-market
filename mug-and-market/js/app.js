@@ -433,7 +433,9 @@
       for (const { it, shop } of hits) {
         const l = it.name[0].toUpperCase();
         if (l !== cur) { cur = l; html += `<h2 class="letter">${esc(l)}</h2>`; }
-        html += `<a class="ix" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${nameOf(it)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span></a>`;
+        // Weapons and armour carry the same damage or AC stack as their row in the shop
+        const g = it.group && it.groupStat && layout.groups.find((x) => x.title === it.group && (!x.shop || x.shop === shop.name) && x.layout === "stat");
+        html += `<a class="ix${g ? " has-stat" : ""}" href="${itemHref(shop, it)}"${elAttr(it)}--rc:${rarityVar(it.rarity)}"><span class="n">${nameOf(it)}</span><span class="shop">${esc(shopLabel(shop))}</span><span class="sub">${rowSub(it)}</span>${g ? statHtml(splitStat(it.groupStat), g.statLabel) : ""}</a>`;
       }
       box.innerHTML = html || `<p class="empty">Nothing matches. Try fewer filters.</p>`;
       document.getElementById("letters").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) =>
