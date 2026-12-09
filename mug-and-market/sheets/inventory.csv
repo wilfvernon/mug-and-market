@@ -254,7 +254,7 @@ Ring of Evasion,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
 20x Feather
 20x Invisible Essence
 20x Fairy Dust",TRUE,,"This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. When you fail a Dexterity saving throw while wearing the ring, you can take a Reaction to expend 1 charge to succeed on that save instead.",TRUE,Rare,Mortal Coil,Rings,,,,,,Three free passes on Dex saves,FALSE,FALSE
-Ring of Jumping,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
+Ring of Jumping,TRUE,FALSE,Magical Item,William / Hugo,"1x Ring
 15x Air Elemental Essence
 10x Starflower",TRUE,,"While wearing this ring, you can cast Jump from it, but can target only yourself when you do so.",TRUE,Uncommon,Mortal Coil,Rings,,,,,,"Jump, whenever you like",FALSE,FALSE
 Ring of Mind Shielding,FALSE,FALSE,Magical Item,William / Hugo,"1x Ring
@@ -356,7 +356,7 @@ Alarm. The weapon magically awakens each subject who is sleeping naturally when 
 Supernatural Readiness. Each subject has Advantage on its Initiative rolls.",TRUE,Uncommon,Bolvard's Anvil,Maces,Maces,,1d6,,,No more surprise attacks,FALSE,FALSE
 Necklace of Adaptation,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Amulet
 34x Air Elemental Essence",TRUE,,"While wearing this necklace, you can breathe normally in any environment, and you have Advantage on saving throws made to avoid or end the Poisoned condition.",TRUE,Uncommon,Nimbus Niceties,Wearables,,,,,,"Fresh air, wherever you are",FALSE,FALSE
-Nimbus Coronet,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Helm
+Cumulus Coronet,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Helm
 1x Potion of Flying
 15x Giant Blood
 15x Air Elemental Essence
@@ -373,12 +373,12 @@ Ring of Feather Falling,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Ring
 50x Feather
 10x Air Elemental Essence",TRUE,,"When you fall while wearing this ring, you descend 60 feet per round and take no damage from falling.",TRUE,Rare,Mortal Coil,Rings,,,,,,Floats you gently down,FALSE,FALSE
 Thundercrack Globe,FALSE,FALSE,Magical Item,Harry / Ozmeros,"1x Orb
-30x Dragon's Breath 
+30x Dragon's Breath
 25x Air Elemental Essence",FALSE,,"This Globe contains volatile air elemental essence encased in reinforced alchemical glass. A twist of its casing triggers a 6-second countdown.
 
 The Globe can be activated as a Bonus Action. It can then be thrown up to 60 feet using the Attack action. When thrown, or on the start of your next turn if not thrown, the Globe will detonate.
 
-When the Thundercrack Globe detonates, all creatures within 15 feet of it must make a DC 13 Strength save or be knocked prone.",TRUE,Rare,Nimbus Niceties,Curios,,,,,,Everyone near it hits the floor,FALSE,FALSE
+When the Thundercrack Globe detonates, all creatures within 15 feet of it must make a DC 13 Strength save or be knocked prone.",TRUE,Uncommon,Nimbus Niceties,Curios,,,,,,Everyone near it hits the floor,FALSE,FALSE
 Adamantine Breastplate,FALSE,FALSE,Armour,William / Hugo,"1 x breast plate
 40 x adamantine",FALSE,,"AC: 14 + Dex modifier (max 2)
 This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any critical hit against you becomes a normal hit.
