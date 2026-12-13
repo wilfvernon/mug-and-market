@@ -832,3 +832,16 @@ This armor consists of a fitted metal chest piece worn with supple leather. Alth
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
 ,,,,,,,,,,,,,,,,,,,FALSE,FALSE
+Rimecleaver Greataxe,FALSE,FALSE,Weapon,,"1x Greataxe
+1x Elemental Essence Shard, Water
+1x Potion of Climbing
+20x Adamantine
+23x Starflower",TRUE,Available as Greataxe,"Forged around a heart of winter, this axe splits ice as easily as it cuts flesh. 
+
+Biting Frost. When you hit a creature with this magic weapon, the attack deals an additional 1d10 Cold damage.
+
+Ice Axe. While holding Rimecleaver, you have Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks made to climb. While you also hold another axe in your other hand, you instead have a Climb Speed equal to your Speed.
+
+Icebreaker. This weapon deals Force damage instead of Slashing damage to ice and to creatures covered in or made of ice. Additionally, whenever you hit an object made of ice with it, the hit is a Critical Hit.
+
+Heart of Winter. Once per Long Rest, when you hit a creature with Rimecleaver, you can use the axe to unleash the power of the frigid cold. The creature must succeed on a DC 15 Constitution saving throw or become encapsulated in ice until the end of your next turn. While encapsulated in ice, the creature's Speed is 0 and it can't take Reactions. On a successful save, the creature suffers no effects.",TRUE,Very Rare,Slashin' Stevens,Axes,Axes,Rimecleaver,1d6/1d12 + 1d10 Cold,,,,,
